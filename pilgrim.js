@@ -26,7 +26,7 @@ function drawInfo() {
 }
 function card(tok, b) {
   const n = { accepted: 1, arrived: 2, onboard: 3, completed: 4 }[b.status] || 0, live = LIVE.includes(b.status), d = b.driver;
-  return html`<article class="panel"><div><p class="state">${t('s_' + b.status)}</p><p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t('persons', { n: b.party })}</p></div>
+  return html`<article class="panel"><div><p class="state">${t('s_' + b.status)}</p><p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? 'person' : 'persons', { n: b.party })}</p></div>
   ${b.status !== 'cancelled' && b.status !== 'absent' ? html`<ol class="prog">${[1, 2, 3, 4].map(i => html`<li class="${i <= n ? 'on' : ''}">${t('st' + i)}</li>`)}</ol>` : ''}
   ${b.ahead != null && b.status === 'waiting' ? html`<p>${b.ahead ? t('ahead', { n: b.ahead }) : t('next')}</p>` : ''}
   ${T['r_' + b.reason] ? html`<p>${t('r_' + b.reason)}</p>` : ''}

@@ -35,7 +35,7 @@ const T = {
   late: ['चालक को देर हो रही है। चाहें तो दूसरा चालक मांगें।', 'ਚਾਲਕ ਨੂੰ ਦੇਰ ਹੋ ਰਹੀ ਹੈ। ਚਾਹੋ ਤਾਂ ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ।', 'The driver is running late. You can ask for another one.'], rematch: ['दूसरा चालक मांगें', 'ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ', 'Get another driver'],
   cancel: ['बुकिंग रद्द करें', 'ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ', 'Cancel booking'], sure: ['पक्का रद्द करें?', 'ਪੱਕਾ ਰੱਦ ਕਰੀਏ?', 'Tap again to cancel'], close: ['हटाएं', 'ਹਟਾਓ', 'Remove'],
   st1: ['चालक तय', 'ਚਾਲਕ ਤੈਅ', 'Driver confirmed'], st2: ['पहुंच गया', 'ਪਹੁੰਚ ਗਿਆ', 'Reached you'], st3: ['सवारी में', 'ਸਵਾਰੀ ਵਿੱਚ', 'On the way'], st4: ['पूरी', 'ਪੂਰੀ', 'Done'],
-  persons: ['{n} लोग', '{n} ਲੋਕ', '{n} people'], offline: ['नेटवर्क नहीं है, दोबारा कोशिश हो रही है', 'ਨੈੱਟਵਰਕ ਨਹੀਂ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ', 'No network, trying again'],
+  person: ['1 व्यक्ति', '1 ਵਿਅਕਤੀ', '1 person'], persons: ['{n} लोग', '{n} ਲੋਕ', '{n} people'], offline: ['नेटवर्क नहीं है, दोबारा कोशिश हो रही है', 'ਨੈੱਟਵਰਕ ਨਹੀਂ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ', 'No network, trying again'],
   driver_link: ['चालक लॉगिन', 'ਚਾਲਕ ਲੌਗਇਨ', 'Driver login'], control_link: ['नियंत्रण कक्ष लॉगिन', 'ਕੰਟਰੋਲ ਰੂਮ ਲੌਗਇਨ', 'Control room login'],
   // driver
   d_title: ['चालक', 'ਚਾਲਕ', 'Driver'], vehicle: ['वाहन नंबर', 'ਵਾਹਨ ਨੰਬਰ', 'Vehicle number'], pin: ['पिन', 'ਪਿੰਨ', 'PIN'], login: ['लॉगिन', 'ਲੌਗਇਨ', 'Log in'], logout: ['लॉगआउट', 'ਲੌਗਆਉਟ', 'Log out'],

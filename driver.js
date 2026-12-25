@@ -22,7 +22,7 @@ const leg = (k, s) => html`<div class="leg"><small>${t(k)}</small><b>${label(s)}
 function draw() {
   $('#login').hidden = !!token; const el = $('#job'); if (!token || !me || !info) return put(el, '');
   $('#mode').hidden = info.mode === 'live'; $('#mode .wrap').textContent = t(info.mode === 'paused' ? 'paused_strip' : 'trial');
-  const b = me.booking, extra = b && html`<p><b>${t('persons', { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t('needs_help')}</p>` : ''}`; let h;
+  const b = me.booking, extra = b && html`<p><b>${t(b.party === 1 ? 'person' : 'persons', { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t('needs_help')}</p>` : ''}`; let h;
   if (b?.status === 'offered') h = html`<section class="offer"><h2>${t('new_ride')}<span id="left"></span></h2>${leg('from', stop(b.from))}${leg('to', stop(b.to))}${extra}<button class="btn ok big wide" data-do="yes">${t('accept')}</button><button class="btn wide" data-do="no">${t('decline')}</button></section>`;
   else if (b) {
     const s = b.status, call = html`<a class="btn" href="tel:+91${b.phone}">${t('call_pilgrim')} ${b.phone}</a>`;
