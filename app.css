@@ -52,3 +52,13 @@ td .btn{min-height:40px;font-size:15px;padding:4px 12px}td select{min-height:40p
 @media(min-width:821px){.hero .wrap{min-height:min(calc(200px + 39.4vw),960px);align-content:start}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:22px 28px;gap:14px}.hero{background:#a82c06}.hero svg.art{height:396px}.hero .space{display:block;height:246px}footer nav{margin-left:0}}
 @media(max-width:400px){.panel{padding:16px}.two{gap:10px}}
+/* location and map */
+.map{height:320px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:#dfe7ea;z-index:0;box-shadow:0 10px 30px #3a0f0f40}.map .leaflet-control-attribution{font-size:12px}
+.leaflet-marker-icon.pin{display:flex;flex-direction:column;align-items:center;width:0;height:0;white-space:nowrap}.pin i{flex:none;display:block;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 5px #0007}.pin b{margin-top:2px;padding:0 8px;border-radius:6px;background:#fff;color:var(--ink);font:700 14px/1.5 Mukta,"Mukta Mahee",sans-serif;box-shadow:0 1px 4px #0005}
+.pin.me i{background:#1c6dd0}.pin.auto i{width:42px;height:35px;margin-top:-18px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 3px #0006)}.pin.free i{background:var(--ok)}.pin.busy i{background:var(--marigold)}.pin.lost i{background:#857570}
+.pin.glide{transition:transform 1.2s linear}@media(prefers-reduced-motion:reduce){.pin.glide{transition:none}}
+.where,.ask{display:grid;gap:14px}.at{background:#dff3e5;border-radius:12px;padding:12px 16px}.at small{display:block;font-size:15px}.at b{font-size:21px;line-height:1.25;color:#0d5529}
+.go{display:grid;gap:10px;background:#ffe9b8;border-radius:12px;padding:16px}.go b{font-size:24px;line-height:1.2;color:var(--maroon)}
+.near li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.near span{white-space:nowrap;font-weight:600}
+.eta{font-size:19px;font-weight:700}.hint.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:7px}
+.leg span{font-weight:700}.drv .map{height:300px;margin:0}.ctl .map{height:400px;margin:20px 0 0;box-shadow:none;border:1px solid var(--line)}

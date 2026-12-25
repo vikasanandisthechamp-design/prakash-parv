@@ -13,7 +13,7 @@ const T = {
   more_people: ['{n} से अधिक लोग हों तो दूसरी सवारी भी बुक करें।', '{n} ਤੋਂ ਵੱਧ ਲੋਕ ਹੋਣ ਤਾਂ ਦੂਜੀ ਸਵਾਰੀ ਵੀ ਬੁੱਕ ਕਰੋ।', 'For more than {n} people, book a second ride.'],
   assist: ['बुजुर्ग या दिव्यांग यात्री साथ हैं', 'ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ ਨਾਲ ਹਨ', 'An elderly or disabled person is travelling'],
   name: ['आपका नाम', 'ਤੁਹਾਡਾ ਨਾਮ', 'Your name'], phone: ['मोबाइल नंबर', 'ਮੋਬਾਈਲ ਨੰਬਰ', 'Mobile number'],
-  privacy: ['नाम और नंबर केवल आपके चालक और नियंत्रण कक्ष को दिखेगा।', 'ਨਾਮ ਅਤੇ ਨੰਬਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚਾਲਕ ਅਤੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਦਿਖੇਗਾ।', 'Only your driver and the control room see your name and number.'],
+  privacy: ['नाम और नंबर केवल आपके चालक और नियंत्रण कक्ष को दिखेगा। आपकी लोकेशन सहेजी नहीं जाती, केवल पिकअप स्थान से दूरी सहेजी जाती है।', 'ਨਾਮ ਅਤੇ ਨੰਬਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚਾਲਕ ਅਤੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਦਿਖੇਗਾ। ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾਂਦੀ, ਸਿਰਫ਼ ਪਿਕਅੱਪ ਥਾਂ ਤੋਂ ਦੂਰੀ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।', 'Only your driver and the control room see your name and number. Your location is not stored, only how far you were from the pickup point.'],
   book_btn: ['सवारी बुक करें', 'ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book ride'], another: ['एक और सवारी बुक करें', 'ਇੱਕ ਹੋਰ ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book another ride'],
   drivers_now: ['इस मार्ग पर अभी {n} चालक ड्यूटी पर हैं', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ {n} ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹਨ', '{n} drivers on duty on this route now'],
   no_drivers: ['इस मार्ग पर अभी कोई चालक ड्यूटी पर नहीं है। बुक करने पर आप कतार में रहेंगे।', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ ਕੋਈ ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਨਹੀਂ। ਬੁੱਕ ਕਰਨ ਤੇ ਤੁਸੀਂ ਕਤਾਰ ਵਿੱਚ ਰਹੋਗੇ।', 'No driver is on duty on this route now. You will wait in the queue if you book.'],
@@ -36,6 +36,20 @@ const T = {
   cancel: ['बुकिंग रद्द करें', 'ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ', 'Cancel booking'], sure: ['पक्का रद्द करें?', 'ਪੱਕਾ ਰੱਦ ਕਰੀਏ?', 'Tap again to cancel'], close: ['हटाएं', 'ਹਟਾਓ', 'Remove'],
   st1: ['चालक तय', 'ਚਾਲਕ ਤੈਅ', 'Driver confirmed'], st2: ['पहुंच गया', 'ਪਹੁੰਚ ਗਿਆ', 'Reached you'], st3: ['सवारी में', 'ਸਵਾਰੀ ਵਿੱਚ', 'On the way'], st4: ['पूरी', 'ਪੂਰੀ', 'Done'],
   person: ['1 व्यक्ति', '1 ਵਿਅਕਤੀ', '1 person'], persons: ['{n} लोग', '{n} ਲੋਕ', '{n} people'], offline: ['नेटवर्क नहीं है, दोबारा कोशिश हो रही है', 'ਨੈੱਟਵਰਕ ਨਹੀਂ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ', 'No network, trying again'],
+  // location
+  m: ['मी', 'ਮੀ', 'm'], km: ['किमी', 'ਕਿਮੀ', 'km'],
+  loc_why: ['बुकिंग केवल पिकअप स्थान पर पहुंचकर होती है। लोकेशन चालू करें, हम बताएंगे कि आप सही जगह पर हैं या नहीं।', 'ਬੁਕਿੰਗ ਸਿਰਫ਼ ਪਿਕਅੱਪ ਥਾਂ ਤੇ ਪਹੁੰਚ ਕੇ ਹੁੰਦੀ ਹੈ। ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ, ਅਸੀਂ ਦੱਸਾਂਗੇ ਕਿ ਤੁਸੀਂ ਸਹੀ ਥਾਂ ਤੇ ਹੋ ਜਾਂ ਨਹੀਂ।', 'You can book only when you are at a pickup point. Share your location and we will check.'],
+  loc_btn: ['मेरी लोकेशन देखें', 'ਮੇਰੀ ਲੋਕੇਸ਼ਨ ਵੇਖੋ', 'Check my location'], loc_wait: ['आपकी लोकेशन देखी जा रही है…', 'ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਵੇਖੀ ਜਾ ਰਹੀ ਹੈ…', 'Finding your location…'],
+  loc_denied: ['लोकेशन बंद है। फोन और ब्राउज़र की सेटिंग में इस साइट के लिए लोकेशन की अनुमति दें, फिर दोबारा दबाएं।', 'ਲੋਕੇਸ਼ਨ ਬੰਦ ਹੈ। ਫ਼ੋਨ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਸੈਟਿੰਗ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਲੋਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਦੁਬਾਰਾ ਦਬਾਓ।', 'Location is off. Allow location for this site in your phone and browser settings, then try again.'],
+  loc_failed: ['लोकेशन नहीं मिली। खुली जगह पर जाकर दोबारा दबाएं।', 'ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ। ਖੁੱਲ੍ਹੀ ਥਾਂ ਤੇ ਜਾ ਕੇ ਦੁਬਾਰਾ ਦਬਾਓ।', 'We could not find your location. Step into the open and try again.'],
+  loc_weak: ['लोकेशन सटीक नहीं है। फोन में “सटीक लोकेशन” चालू करें या खुली जगह पर जाएं।', 'ਲੋਕੇਸ਼ਨ ਸਹੀ ਨਹੀਂ ਹੈ। ਫ਼ੋਨ ਵਿੱਚ “ਸਟੀਕ ਲੋਕੇਸ਼ਨ” ਚਾਲੂ ਕਰੋ ਜਾਂ ਖੁੱਲ੍ਹੀ ਥਾਂ ਤੇ ਜਾਓ।', 'Your location is not exact enough. Turn on “Precise location” on your phone or step into the open.'],
+  no_points: ['पिकअप स्थान अभी तय हो रहे हैं। बुकिंग जल्द शुरू होगी।', 'ਪਿਕਅੱਪ ਥਾਵਾਂ ਹਾਲੇ ਤੈਅ ਹੋ ਰਹੀਆਂ ਹਨ। ਬੁਕਿੰਗ ਜਲਦੀ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।', 'Pickup points are still being set. Booking opens soon.'],
+  at_point: ['आप यहां हैं', 'ਤੁਸੀਂ ਇੱਥੇ ਹੋ', 'You are at'], go_first: ['पहले {p} पहुंचें', 'ਪਹਿਲਾਂ {p} ਪਹੁੰਚੋ', 'First reach {p}'],
+  go_why: ['यह {d} दूर है। वहां पहुंचते ही बुकिंग खुल जाएगी और ई-रिक्शा वहीं आएगा।', 'ਇਹ {d} ਦੂਰ ਹੈ। ਉੱਥੇ ਪਹੁੰਚਦੇ ਹੀ ਬੁਕਿੰਗ ਖੁੱਲ੍ਹ ਜਾਵੇਗੀ ਅਤੇ ਈ-ਰਿਕਸ਼ਾ ਉੱਥੇ ਹੀ ਆਵੇਗਾ।', 'It is {d} away. Booking opens when you get there, and the e-rickshaw will come to you there.'],
+  way: ['रास्ता देखें', 'ਰਸਤਾ ਵੇਖੋ', 'Directions'], others: ['दूसरे पिकअप स्थान', 'ਹੋਰ ਪਿਕਅੱਪ ਥਾਵਾਂ', 'Other pickup points'], you: ['आप', 'ਤੁਸੀਂ', 'You'],
+  auto_far: ['ई-रिक्शा {d} दूर है, लगभग {n} मिनट', 'ਈ-ਰਿਕਸ਼ਾ {d} ਦੂਰ ਹੈ, ਲਗਭਗ {n} ਮਿੰਟ', 'The e-rickshaw is {d} away, about {n} min'], drop_far: ['पहुंचने में {d} बाकी, लगभग {n} मिनट', 'ਪਹੁੰਚਣ ਵਿੱਚ {d} ਬਾਕੀ, ਲਗਭਗ {n} ਮਿੰਟ', '{d} to go, about {n} min'],
+  seen_now: ['लाइव लोकेशन', 'ਲਾਈਵ ਲੋਕੇਸ਼ਨ', 'Live location'], seen_ago: ['{n} मिनट पुरानी लोकेशन। चालक का फोन अभी लोकेशन नहीं भेज रहा।', '{n} ਮਿੰਟ ਪੁਰਾਣੀ ਲੋਕੇਸ਼ਨ। ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਹੁਣ ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਭੇਜ ਰਿਹਾ।', 'Location from {n} min ago. The driver’s phone is not sending it now.'], seen_none: ['चालक की लोकेशन अभी नहीं मिल रही।', 'ਚਾਲਕ ਦੀ ਲੋਕੇਸ਼ਨ ਹੁਣ ਨਹੀਂ ਮਿਲ ਰਹੀ।', 'The driver’s location is not available now.'],
+  stay_near: ['पिकअप स्थान पर ही रहें।', 'ਪਿਕਅੱਪ ਥਾਂ ਤੇ ਹੀ ਰਹੋ।', 'Please stay at the pickup point.'],
   driver_link: ['चालक लॉगिन', 'ਚਾਲਕ ਲੌਗਇਨ', 'Driver login'], control_link: ['नियंत्रण कक्ष लॉगिन', 'ਕੰਟਰੋਲ ਰੂਮ ਲੌਗਇਨ', 'Control room login'],
   // driver
   d_title: ['चालक', 'ਚਾਲਕ', 'Driver'], vehicle: ['वाहन नंबर', 'ਵਾਹਨ ਨੰਬਰ', 'Vehicle number'], pin: ['पिन', 'ਪਿੰਨ', 'PIN'], login: ['लॉगिन', 'ਲੌਗਇਨ', 'Log in'], logout: ['लॉगआउट', 'ਲੌਗਆਉਟ', 'Log out'],
@@ -52,9 +66,13 @@ const T = {
   problem: ['वाहन खराब या रास्ता बंद', 'ਵਾਹਨ ਖ਼ਰਾਬ ਜਾਂ ਰਸਤਾ ਬੰਦ', 'Breakdown or road closed'], confirm_tap: ['पक्का करने के लिए दोबारा दबाएं', 'ਪੱਕਾ ਕਰਨ ਲਈ ਦੁਬਾਰਾ ਦਬਾਓ', 'Tap again to confirm'],
   drive_to: ['यहां पहुंचाएं', 'ਇੱਥੇ ਪਹੁੰਚਾਓ', 'Take them to'], finish: ['सवारी पूरी हुई', 'ਸਵਾਰੀ ਪੂਰੀ ਹੋਈ', 'Ride complete'], needs_help: ['बुजुर्ग या दिव्यांग यात्री, बैठने में मदद करें', 'ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ, ਬੈਠਣ ਵਿੱਚ ਮਦਦ ਕਰੋ', 'Elderly or disabled pilgrim, please help them board'],
   no_fare: ['यात्री से किराया न लें', 'ਯਾਤਰੀ ਤੋਂ ਕਿਰਾਇਆ ਨਾ ਲਵੋ', 'Do not take any fare'],
+  d_share: ['यात्री आपकी लोकेशन लाइव देख रहे हैं। यह पेज खुला और स्क्रीन चालू रखें।', 'ਯਾਤਰੀ ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਲਾਈਵ ਵੇਖ ਰਹੇ ਹਨ। ਇਹ ਪੇਜ ਖੁੱਲ੍ਹਾ ਅਤੇ ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖੋ।', 'The pilgrim sees you live. Keep this page open and the screen on.'],
+  d_nogps: ['लोकेशन नहीं मिल रही, इसलिए नई सवारी नहीं आएगी। फोन की लोकेशन चालू करें।', 'ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲ ਰਹੀ, ਇਸ ਲਈ ਨਵੀਂ ਸਵਾਰੀ ਨਹੀਂ ਆਵੇਗੀ। ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ।', 'No location, so no new rides will come. Turn on phone location.'],
+  away: ['{d} दूर', '{d} ਦੂਰ', '{d} away'], not_drop: ['आप उतरने के स्थान से {d} दूर हैं। फिर भी पूरी करें?', 'ਤੁਸੀਂ ਉਤਰਨ ਦੀ ਥਾਂ ਤੋਂ {d} ਦੂਰ ਹੋ। ਫਿਰ ਵੀ ਪੂਰੀ ਕਰੀਏ?', 'You are {d} from the drop point. Tap again to finish'],
   // errors
+  e_need_location: ['बुक करने के लिए लोकेशन चालू करें।', 'ਬੁੱਕ ਕਰਨ ਲਈ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ।', 'Turn on location to book.'], e_weak_location: ['लोकेशन सटीक नहीं है। खुली जगह पर जाकर दोबारा कोशिश करें।', 'ਲੋਕੇਸ਼ਨ ਸਹੀ ਨਹੀਂ ਹੈ। ਖੁੱਲ੍ਹੀ ਥਾਂ ਤੇ ਜਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'Your location is not exact enough. Step into the open and try again.'], e_not_at_pickup: ['आप पिकअप स्थान पर नहीं हैं। पहले वहां पहुंचें।', 'ਤੁਸੀਂ ਪਿਕਅੱਪ ਥਾਂ ਤੇ ਨਹੀਂ ਹੋ। ਪਹਿਲਾਂ ਉੱਥੇ ਪਹੁੰਚੋ।', 'You are not at the pickup point. Reach it first.'], e_pickup_not_set: ['यह पिकअप स्थान अभी चालू नहीं है।', 'ਇਹ ਪਿਕਅੱਪ ਥਾਂ ਹਾਲੇ ਚਾਲੂ ਨਹੀਂ ਹੈ।', 'This pickup point is not open yet.'],
   e_paused: ['बुकिंग अभी रुकी है।', 'ਬੁਕਿੰਗ ਹਾਲੇ ਰੁਕੀ ਹੈ।', 'Booking is paused.'], e_bad_name: ['अपना नाम लिखें।', 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ।', 'Enter your name.'], e_bad_phone: ['10 अंकों का सही मोबाइल नंबर लिखें।', '10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।', 'Enter a correct 10-digit mobile number.'],
-  e_bad_stop_pick: ['कहां से और कहां तक चुनें।', 'ਕਿੱਥੋਂ ਅਤੇ ਕਿੱਥੇ ਤੱਕ ਚੁਣੋ।', 'Choose where from and where to.'], e_route_closed: ['यह मार्ग अभी बंद है।', 'ਇਹ ਰੂਟ ਹੁਣ ਬੰਦ ਹੈ।', 'This route is closed now.'], e_too_many: ['इस नंबर से पहले ही अधिकतम बुकिंग चल रही हैं।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਵੱਧ ਤੋਂ ਵੱਧ ਬੁਕਿੰਗ ਹਨ।', 'This number already has the most rides allowed.'],
+  e_bad_stop_pick: ['कहां जाना है, चुनें।', 'ਕਿੱਥੇ ਜਾਣਾ ਹੈ, ਚੁਣੋ।', 'Choose where you want to go.'], e_route_closed: ['यह मार्ग अभी बंद है।', 'ਇਹ ਰੂਟ ਹੁਣ ਬੰਦ ਹੈ।', 'This route is closed now.'], e_too_many: ['इस नंबर से पहले ही अधिकतम बुकिंग चल रही हैं।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਵੱਧ ਤੋਂ ਵੱਧ ਬੁਕਿੰਗ ਹਨ।', 'This number already has the most rides allowed.'],
   e_blocked: ['इस नंबर से बुकिंग बंद है। नियंत्रण कक्ष से बात करें।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਬੁਕਿੰਗ ਬੰਦ ਹੈ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Booking is blocked for this number. Speak to the control room.'], e_too_late: ['यह बुकिंग अब नहीं बदली जा सकती।', 'ਇਹ ਬੁਕਿੰਗ ਹੁਣ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।', 'This booking can no longer be changed.'], e_not_late: ['चालक अभी समय पर है।', 'ਚਾਲਕ ਹਾਲੇ ਸਮੇਂ ਤੇ ਹੈ।', 'The driver is still on time.'],
   e_bad_login: ['नंबर या पिन गलत है।', 'ਨੰਬਰ ਜਾਂ ਪਿੰਨ ਗ਼ਲਤ ਹੈ।', 'The login details are wrong.'], e_locked: ['बहुत बार गलत लिखा गया। 15 मिनट बाद कोशिश करें।', 'ਬਹੁਤ ਵਾਰ ਗ਼ਲਤ ਲਿਖਿਆ ਗਿਆ। 15 ਮਿੰਟ ਬਾਅਦ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'Too many wrong tries. Try again in 15 minutes.'],
   e_offer_gone: ['यह सवारी अब आपके पास नहीं है।', 'ਇਹ ਸਵਾਰੀ ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ਨਹੀਂ ਹੈ।', 'This ride is no longer with you.'], e_need_gps: ['फोन की लोकेशन चालू करें, फिर दबाएं।', 'ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਦਬਾਓ।', 'Turn on phone location, then press again.'], e_too_far: ['आप अभी स्थान से दूर हैं। वहां पहुंचकर दबाएं।', 'ਤੁਸੀਂ ਹਾਲੇ ਥਾਂ ਤੋਂ ਦੂਰ ਹੋ। ਉੱਥੇ ਪਹੁੰਚ ਕੇ ਦਬਾਓ।', 'You are still far from the stop. Press when you are there.'],
@@ -97,3 +115,20 @@ function i18n(redraw) {
   const paint = () => { document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); document.querySelectorAll('[data-owner]').forEach(e => e.textContent = CONFIG.owner[lang]); };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); paint(); redraw(); }); paint();
 }
+
+// ---- where this phone is
+const metres = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742000 * Math.asin(Math.sqrt(h)); };
+const far = m => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' ' + t('m') : (m / 1000).toFixed(m < 9950 ? 1 : 0) + ' ' + t('km');
+// state: off, asking, denied, failed or on. A still phone may send no new position for minutes, so fresh() asks again.
+const geo = {
+  pos: null, state: 'off', watch: null, change: () => { },
+  set(state) { this.state = state; this.change(); },
+  got(p) { this.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, at: Date.now() }; this.set('on'); return this.pos; },
+  lost(e) { if (e.code === 1) { this.pos = null; this.stop(); this.set('denied'); } else if (!this.pos || Date.now() - this.pos.at > 60000) this.set('failed'); },
+  start() {
+    if (!navigator.geolocation) return this.set('denied'); if (this.watch != null) return;
+    if (!this.pos) this.set('asking'); this.watch = navigator.geolocation.watchPosition(p => this.got(p), e => this.lost(e), { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+  },
+  stop() { if (this.watch != null) navigator.geolocation.clearWatch(this.watch); this.watch = null; },
+  fresh(age) { if (this.pos && Date.now() - this.pos.at < age) return Promise.resolve(this.pos); if (!navigator.geolocation) return Promise.resolve(null); return new Promise(ok => navigator.geolocation.getCurrentPosition(p => ok(this.got(p)), e => { this.lost(e); ok(null); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 })); },
+};
