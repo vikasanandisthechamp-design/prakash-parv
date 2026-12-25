@@ -1,0 +1,14 @@
+// The only file to edit when the service moves to its real server.
+window.CONFIG = {
+  apiUrl: 'https://lsbnybjliwjixchxlgxv.supabase.co',            // e.g. https://xxxx.supabase.co  (empty = same address as these pages)
+  apiKey: 'sb_publishable_vheXeGeBHp5dHSSzqfZHLg_ZniIwDfR',            // the publishable key; never a secret or service key
+  owner: { hi: 'जिला प्रशासन, पटना', pa: 'ਜ਼ਿਲ੍ਹਾ ਪ੍ਰਸ਼ਾਸਨ, ਪਟਨਾ', en: 'District Administration, Patna' },
+  // From press reports up to 24 Dec 2026. The administration should confirm before launch.
+  programme: [
+    { d: '9–16', hi: 'मुख्य समारोह, तख्त श्री हरिमंदिर जी', pa: 'ਮੁੱਖ ਸਮਾਗਮ, ਤਖ਼ਤ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਜੀ', en: 'Main celebrations, Takht Sri Harmandir Ji' },
+    { d: '9–10', hi: 'अंतरराष्ट्रीय सिख सम्मेलन, ज्ञान भवन', pa: 'ਅੰਤਰਰਾਸ਼ਟਰੀ ਸਿੱਖ ਸੰਮੇਲਨ, ਗਿਆਨ ਭਵਨ', en: 'International Sikh conference, Gyan Bhawan' },
+    { d: '10', hi: 'सभ्याचार कार्यक्रम, गांधी मैदान', pa: 'ਸੱਭਿਆਚਾਰਕ ਪ੍ਰੋਗਰਾਮ, ਗਾਂਧੀ ਮੈਦਾਨ', en: 'Sabhyachar cultural programme, Gandhi Maidan' },
+    { d: '15', hi: 'ड्रोन शो, कंगन घाट', pa: 'ਡਰੋਨ ਸ਼ੋਅ, ਕੰਗਣ ਘਾਟ', en: 'Drone show, Kangan Ghat' },
+    { d: '16', hi: 'आतिशबाजी, तड़के', pa: 'ਆਤਿਸ਼ਬਾਜ਼ੀ, ਤੜਕੇ', en: 'Fireworks, early hours' },
+  ],
+};

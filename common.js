@@ -1,0 +1,99 @@
+'use strict';
+const T = {
+  title: ['प्रकाश पर्व निःशुल्क सवारी', 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮੁਫ਼ਤ ਸਵਾਰੀ', 'Prakash Parv free rides'],
+  welcome: ['बिहार है तैयार, जी आयां नूं', 'ਬਿਹਾਰ ਹੈ ਤਿਆਰ, ਜੀ ਆਇਆਂ ਨੂੰ', 'Bihar hai taiyar, ji aayan nu'],
+  event: ['श्री गुरु गोबिंद सिंह जी महाराज का 360वां प्रकाश पर्व, पटना साहिब, जनवरी 2027', 'ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਦਾ 360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ, ਜਨਵਰੀ 2027', '360th Prakash Parv of Sri Guru Gobind Singh Ji Maharaj, Patna Sahib, January 2027'],
+  trial: ['परीक्षण संस्करण। असली सवारी अभी उपलब्ध नहीं है।', 'ਪਰਖ ਸੰਸਕਰਣ। ਅਸਲ ਸਵਾਰੀ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ।', 'Trial version. Real rides are not running yet.'],
+  paused_strip: ['बुकिंग अभी रुकी हुई है।', 'ਬੁਕਿੰਗ ਹਾਲੇ ਰੁਕੀ ਹੋਈ ਹੈ।', 'Booking is paused right now.'],
+  book_head: ['ई-रिक्शा बुलाएं', 'ਈ-ਰਿਕਸ਼ਾ ਬੁਲਾਓ', 'Book an e-rickshaw'],
+  free: ['किराया नहीं लगेगा', 'ਕੋਈ ਕਿਰਾਇਆ ਨਹੀਂ', 'No fare to pay'],
+  from: ['कहां से', 'ਕਿੱਥੋਂ', 'From'], to: ['कहां तक', 'ਕਿੱਥੇ ਤੱਕ', 'To'],
+  choose: ['स्थान चुनें', 'ਥਾਂ ਚੁਣੋ', 'Choose a stop'],
+  people: ['कितने लोग', 'ਕਿੰਨੇ ਲੋਕ', 'How many people'],
+  more_people: ['{n} से अधिक लोग हों तो दूसरी सवारी भी बुक करें।', '{n} ਤੋਂ ਵੱਧ ਲੋਕ ਹੋਣ ਤਾਂ ਦੂਜੀ ਸਵਾਰੀ ਵੀ ਬੁੱਕ ਕਰੋ।', 'For more than {n} people, book a second ride.'],
+  assist: ['बुजुर्ग या दिव्यांग यात्री साथ हैं', 'ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ ਨਾਲ ਹਨ', 'An elderly or disabled person is travelling'],
+  name: ['आपका नाम', 'ਤੁਹਾਡਾ ਨਾਮ', 'Your name'], phone: ['मोबाइल नंबर', 'ਮੋਬਾਈਲ ਨੰਬਰ', 'Mobile number'],
+  privacy: ['नाम और नंबर केवल आपके चालक और नियंत्रण कक्ष को दिखेगा।', 'ਨਾਮ ਅਤੇ ਨੰਬਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚਾਲਕ ਅਤੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਦਿਖੇਗਾ।', 'Only your driver and the control room see your name and number.'],
+  book_btn: ['सवारी बुक करें', 'ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book ride'], another: ['एक और सवारी बुक करें', 'ਇੱਕ ਹੋਰ ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book another ride'],
+  drivers_now: ['इस मार्ग पर अभी {n} चालक ड्यूटी पर हैं', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ {n} ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹਨ', '{n} drivers on duty on this route now'],
+  no_drivers: ['इस मार्ग पर अभी कोई चालक ड्यूटी पर नहीं है। बुक करने पर आप कतार में रहेंगे।', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ ਕੋਈ ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਨਹੀਂ। ਬੁੱਕ ਕਰਨ ਤੇ ਤੁਸੀਂ ਕਤਾਰ ਵਿੱਚ ਰਹੋਗੇ।', 'No driver is on duty on this route now. You will wait in the queue if you book.'],
+  draft: ['प्रस्तावित मार्ग, प्रशासन की पुष्टि बाकी', 'ਪ੍ਰਸਤਾਵਿਤ ਰੂਟ, ਪ੍ਰਸ਼ਾਸਨ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ', 'Proposed route, not yet confirmed by the administration'],
+  closed: ['बंद', 'ਬੰਦ', 'Closed'], routes_head: ['निःशुल्क मार्ग', 'ਮੁਫ਼ਤ ਰੂਟ', 'Free routes'],
+  notices: ['सूचनाएं', 'ਸੂਚਨਾਵਾਂ', 'Notices'], programme: ['कार्यक्रम, जनवरी 2027', 'ਪ੍ਰੋਗਰਾਮ, ਜਨਵਰੀ 2027', 'Programme, January 2027'],
+  programme_note: ['समाचार रिपोर्टों पर आधारित। समय बदल सकता है।', 'ਖ਼ਬਰਾਂ ਤੇ ਆਧਾਰਿਤ। ਸਮਾਂ ਬਦਲ ਸਕਦਾ ਹੈ।', 'Based on press reports. Timings can change.'],
+  help: ['मदद', 'ਮਦਦ', 'Help'], emergency: ['आपातकाल', 'ਐਮਰਜੈਂਸੀ', 'Emergency'], control: ['नियंत्रण कक्ष', 'ਕੰਟਰੋਲ ਰੂਮ', 'Control room'],
+  no_helpline: ['नंबर जल्द जोड़ा जाएगा', 'ਨੰਬਰ ਜਲਦੀ ਜੋੜਿਆ ਜਾਵੇਗਾ', 'Number to be added'],
+  s_waiting: ['चालक खोजा जा रहा है', 'ਚਾਲਕ ਲੱਭਿਆ ਜਾ ਰਿਹਾ ਹੈ', 'Finding a driver'], s_offered: ['चालक से पूछा जा रहा है', 'ਚਾਲਕ ਨੂੰ ਪੁੱਛਿਆ ਜਾ ਰਿਹਾ ਹੈ', 'Asking a driver'],
+  s_accepted: ['चालक आ रहा है', 'ਚਾਲਕ ਆ ਰਿਹਾ ਹੈ', 'Your driver is coming'], s_arrived: ['चालक पहुंच गया है', 'ਚਾਲਕ ਪਹੁੰਚ ਗਿਆ ਹੈ', 'Your driver has reached'],
+  s_onboard: ['आप सवारी में हैं', 'ਤੁਸੀਂ ਸਵਾਰੀ ਵਿੱਚ ਹੋ', 'You are on the ride'], s_completed: ['सवारी पूरी हुई। धन्यवाद।', 'ਸਵਾਰੀ ਪੂਰੀ ਹੋਈ। ਧੰਨਵਾਦ।', 'Ride complete. Thank you.'],
+  s_cancelled: ['बुकिंग रद्द हुई', 'ਬੁਕਿੰਗ ਰੱਦ ਹੋਈ', 'Booking cancelled'], s_absent: ['चालक ने प्रतीक्षा की, पर आप नहीं मिले', 'ਚਾਲਕ ਨੇ ਉਡੀਕ ਕੀਤੀ, ਪਰ ਤੁਸੀਂ ਨਹੀਂ ਮਿਲੇ', 'The driver waited but did not find you'],
+  r_route_closed: ['यह मार्ग अभी बंद कर दिया गया है।', 'ਇਹ ਰੂਟ ਹੁਣੇ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।', 'This route has just been closed.'], r_control: ['नियंत्रण कक्ष ने रद्द की।', 'ਕੰਟਰੋਲ ਰੂਮ ਨੇ ਰੱਦ ਕੀਤੀ।', 'The control room cancelled it.'],
+  ahead: ['आपसे आगे {n} बुकिंग', 'ਤੁਹਾਡੇ ਤੋਂ ਅੱਗੇ {n} ਬੁਕਿੰਗ', '{n} bookings ahead of you'], next: ['अगली बारी आपकी है', 'ਅਗਲੀ ਵਾਰੀ ਤੁਹਾਡੀ ਹੈ', 'You are next'],
+  code: ['बैठते समय चालक को यह कोड बताएं', 'ਬੈਠਣ ਵੇਲੇ ਚਾਲਕ ਨੂੰ ਇਹ ਕੋਡ ਦੱਸੋ', 'Tell the driver this code when you board'],
+  check_vehicle: ['वाहन नंबर मिला लें', 'ਵਾਹਨ ਨੰਬਰ ਮਿਲਾ ਲਵੋ', 'Check the vehicle number'],
+  call_driver: ['चालक को फोन करें', 'ਚਾਲਕ ਨੂੰ ਫ਼ੋਨ ਕਰੋ', 'Call driver'], see_map: ['चालक को नक्शे पर देखें', 'ਚਾਲਕ ਨੂੰ ਨਕਸ਼ੇ ਤੇ ਵੇਖੋ', 'See driver on map'],
+  late: ['चालक को देर हो रही है। चाहें तो दूसरा चालक मांगें।', 'ਚਾਲਕ ਨੂੰ ਦੇਰ ਹੋ ਰਹੀ ਹੈ। ਚਾਹੋ ਤਾਂ ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ।', 'The driver is running late. You can ask for another one.'], rematch: ['दूसरा चालक मांगें', 'ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ', 'Get another driver'],
+  cancel: ['बुकिंग रद्द करें', 'ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ', 'Cancel booking'], sure: ['पक्का रद्द करें?', 'ਪੱਕਾ ਰੱਦ ਕਰੀਏ?', 'Tap again to cancel'], close: ['हटाएं', 'ਹਟਾਓ', 'Remove'],
+  st1: ['चालक तय', 'ਚਾਲਕ ਤੈਅ', 'Driver confirmed'], st2: ['पहुंच गया', 'ਪਹੁੰਚ ਗਿਆ', 'Reached you'], st3: ['सवारी में', 'ਸਵਾਰੀ ਵਿੱਚ', 'On the way'], st4: ['पूरी', 'ਪੂਰੀ', 'Done'],
+  persons: ['{n} लोग', '{n} ਲੋਕ', '{n} people'], offline: ['नेटवर्क नहीं है, दोबारा कोशिश हो रही है', 'ਨੈੱਟਵਰਕ ਨਹੀਂ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ', 'No network, trying again'],
+  driver_link: ['चालक लॉगिन', 'ਚਾਲਕ ਲੌਗਇਨ', 'Driver login'], control_link: ['नियंत्रण कक्ष लॉगिन', 'ਕੰਟਰੋਲ ਰੂਮ ਲੌਗਇਨ', 'Control room login'],
+  // driver
+  d_title: ['चालक', 'ਚਾਲਕ', 'Driver'], vehicle: ['वाहन नंबर', 'ਵਾਹਨ ਨੰਬਰ', 'Vehicle number'], pin: ['पिन', 'ਪਿੰਨ', 'PIN'], login: ['लॉगिन', 'ਲੌਗਇਨ', 'Log in'], logout: ['लॉगआउट', 'ਲੌਗਆਉਟ', 'Log out'],
+  pin_help: ['पिन जिला परिवहन कार्यालय से मिलेगा।', 'ਪਿੰਨ ਜ਼ਿਲ੍ਹਾ ਟਰਾਂਸਪੋਰਟ ਦਫ਼ਤਰ ਤੋਂ ਮਿਲੇਗਾ।', 'The District Transport Office gives you the PIN.'],
+  on_duty: ['ड्यूटी शुरू करें', 'ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰੋ', 'Start duty'], off_duty: ['ड्यूटी बंद करें', 'ਡਿਊਟੀ ਬੰਦ ਕਰੋ', 'End duty'],
+  is_on: ['आप ड्यूटी पर हैं', 'ਤੁਸੀਂ ਡਿਊਟੀ ਤੇ ਹੋ', 'You are on duty'], is_off: ['आप ड्यूटी पर नहीं हैं', 'ਤੁਸੀਂ ਡਿਊਟੀ ਤੇ ਨਹੀਂ ਹੋ', 'You are off duty'],
+  wait_ride: ['सवारी आते ही फोन बजेगा। यह पेज खुला रखें।', 'ਸਵਾਰੀ ਆਉਂਦੇ ਹੀ ਫ਼ੋਨ ਵੱਜੇਗਾ। ਇਹ ਪੇਜ ਖੁੱਲ੍ਹਾ ਰੱਖੋ।', 'The phone rings when a ride comes. Keep this page open.'],
+  missed: ['तीन सवारी का जवाब नहीं मिला, इसलिए ड्यूटी बंद हो गई।', 'ਤਿੰਨ ਸਵਾਰੀਆਂ ਦਾ ਜਵਾਬ ਨਹੀਂ ਮਿਲਿਆ, ਇਸ ਲਈ ਡਿਊਟੀ ਬੰਦ ਹੋ ਗਈ।', 'Three rides were not answered, so your duty ended.'],
+  done_today: ['आज की सवारी', 'ਅੱਜ ਦੀਆਂ ਸਵਾਰੀਆਂ', 'Rides today'], my_route: ['आपका मार्ग', 'ਤੁਹਾਡਾ ਰੂਟ', 'Your route'], any_route: ['सभी मार्ग', 'ਸਾਰੇ ਰੂਟ', 'All routes'],
+  new_ride: ['नई सवारी', 'ਨਵੀਂ ਸਵਾਰੀ', 'New ride'], accept: ['हां, मैं आ रहा/रही हूं', 'ਹਾਂ, ਮੈਂ ਆ ਰਿਹਾ/ਰਹੀ ਹਾਂ', 'Yes, I am coming'], decline: ['नहीं', 'ਨਹੀਂ', 'No'],
+  go_pick: ['यात्री को लेने जाएं', 'ਯਾਤਰੀ ਨੂੰ ਲੈਣ ਜਾਓ', 'Go to the pilgrim'], open_map: ['नक्शा खोलें', 'ਨਕਸ਼ਾ ਖੋਲ੍ਹੋ', 'Open map'], call_pilgrim: ['यात्री को फोन करें', 'ਯਾਤਰੀ ਨੂੰ ਫ਼ੋਨ ਕਰੋ', 'Call pilgrim'],
+  reached: ['मैं पहुंच गया/गई', 'ਮੈਂ ਪਹੁੰਚ ਗਿਆ/ਗਈ', 'I have reached'], ask_code: ['यात्री से 4 अंकों का कोड पूछें', 'ਯਾਤਰੀ ਤੋਂ 4 ਅੰਕਾਂ ਦਾ ਕੋਡ ਪੁੱਛੋ', 'Ask the pilgrim for the 4-digit code'],
+  start: ['सवारी शुरू करें', 'ਸਵਾਰੀ ਸ਼ੁਰੂ ਕਰੋ', 'Start ride'], absent: ['यात्री नहीं मिला', 'ਯਾਤਰੀ ਨਹੀਂ ਮਿਲਿਆ', 'Pilgrim not found'], absent_in: ['यात्री न मिले तो {n} मिनट प्रतीक्षा करें', 'ਯਾਤਰੀ ਨਾ ਮਿਲੇ ਤਾਂ {n} ਮਿੰਟ ਉਡੀਕ ਕਰੋ', 'If the pilgrim is not there, wait {n} minutes'],
+  problem: ['वाहन खराब या रास्ता बंद', 'ਵਾਹਨ ਖ਼ਰਾਬ ਜਾਂ ਰਸਤਾ ਬੰਦ', 'Breakdown or road closed'], confirm_tap: ['पक्का करने के लिए दोबारा दबाएं', 'ਪੱਕਾ ਕਰਨ ਲਈ ਦੁਬਾਰਾ ਦਬਾਓ', 'Tap again to confirm'],
+  drive_to: ['यहां पहुंचाएं', 'ਇੱਥੇ ਪਹੁੰਚਾਓ', 'Take them to'], finish: ['सवारी पूरी हुई', 'ਸਵਾਰੀ ਪੂਰੀ ਹੋਈ', 'Ride complete'], needs_help: ['बुजुर्ग या दिव्यांग यात्री, बैठने में मदद करें', 'ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ, ਬੈਠਣ ਵਿੱਚ ਮਦਦ ਕਰੋ', 'Elderly or disabled pilgrim, please help them board'],
+  no_fare: ['यात्री से किराया न लें', 'ਯਾਤਰੀ ਤੋਂ ਕਿਰਾਇਆ ਨਾ ਲਵੋ', 'Do not take any fare'],
+  // errors
+  e_paused: ['बुकिंग अभी रुकी है।', 'ਬੁਕਿੰਗ ਹਾਲੇ ਰੁਕੀ ਹੈ।', 'Booking is paused.'], e_bad_name: ['अपना नाम लिखें।', 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ।', 'Enter your name.'], e_bad_phone: ['10 अंकों का सही मोबाइल नंबर लिखें।', '10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।', 'Enter a correct 10-digit mobile number.'],
+  e_bad_stop_pick: ['कहां से और कहां तक चुनें।', 'ਕਿੱਥੋਂ ਅਤੇ ਕਿੱਥੇ ਤੱਕ ਚੁਣੋ।', 'Choose where from and where to.'], e_route_closed: ['यह मार्ग अभी बंद है।', 'ਇਹ ਰੂਟ ਹੁਣ ਬੰਦ ਹੈ।', 'This route is closed now.'], e_too_many: ['इस नंबर से पहले ही अधिकतम बुकिंग चल रही हैं।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਵੱਧ ਤੋਂ ਵੱਧ ਬੁਕਿੰਗ ਹਨ।', 'This number already has the most rides allowed.'],
+  e_blocked: ['इस नंबर से बुकिंग बंद है। नियंत्रण कक्ष से बात करें।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਬੁਕਿੰਗ ਬੰਦ ਹੈ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Booking is blocked for this number. Speak to the control room.'], e_too_late: ['यह बुकिंग अब नहीं बदली जा सकती।', 'ਇਹ ਬੁਕਿੰਗ ਹੁਣ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।', 'This booking can no longer be changed.'], e_not_late: ['चालक अभी समय पर है।', 'ਚਾਲਕ ਹਾਲੇ ਸਮੇਂ ਤੇ ਹੈ।', 'The driver is still on time.'],
+  e_bad_login: ['नंबर या पिन गलत है।', 'ਨੰਬਰ ਜਾਂ ਪਿੰਨ ਗ਼ਲਤ ਹੈ।', 'The login details are wrong.'], e_locked: ['बहुत बार गलत लिखा गया। 15 मिनट बाद कोशिश करें।', 'ਬਹੁਤ ਵਾਰ ਗ਼ਲਤ ਲਿਖਿਆ ਗਿਆ। 15 ਮਿੰਟ ਬਾਅਦ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'Too many wrong tries. Try again in 15 minutes.'],
+  e_offer_gone: ['यह सवारी अब आपके पास नहीं है।', 'ਇਹ ਸਵਾਰੀ ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ਨਹੀਂ ਹੈ।', 'This ride is no longer with you.'], e_need_gps: ['फोन की लोकेशन चालू करें, फिर दबाएं।', 'ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਦਬਾਓ।', 'Turn on phone location, then press again.'], e_too_far: ['आप अभी स्थान से दूर हैं। वहां पहुंचकर दबाएं।', 'ਤੁਸੀਂ ਹਾਲੇ ਥਾਂ ਤੋਂ ਦੂਰ ਹੋ। ਉੱਥੇ ਪਹੁੰਚ ਕੇ ਦਬਾਓ।', 'You are still far from the stop. Press when you are there.'],
+  e_bad_code: ['कोड गलत है।', 'ਕੋਡ ਗ਼ਲਤ ਹੈ।', 'The code is wrong.'], e_code_locked: ['कोड 5 बार गलत हुआ। नियंत्रण कक्ष से बात करें।', 'ਕੋਡ 5 ਵਾਰ ਗ਼ਲਤ ਹੋਇਆ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Wrong code 5 times. Speak to the control room.'], e_wait_more: ['अभी थोड़ी और प्रतीक्षा करें।', 'ਹਾਲੇ ਥੋੜ੍ਹੀ ਹੋਰ ਉਡੀਕ ਕਰੋ।', 'Please wait a little longer.'], e_finish_ride: ['पहले यह सवारी पूरी करें।', 'ਪਹਿਲਾਂ ਇਹ ਸਵਾਰੀ ਪੂਰੀ ਕਰੋ।', 'Finish this ride first.'],
+  e_network: ['नेटवर्क नहीं मिला। दोबारा कोशिश करें।', 'ਨੈੱਟਵਰਕ ਨਹੀਂ ਮਿਲਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'No network. Please try again.'], e_other: ['काम नहीं हुआ। दोबारा कोशिश करें।', 'ਕੰਮ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'That did not work. Please try again.'],
+};
+const LANGS = ['hi', 'pa', 'en'];
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('pp_' + k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('pp_' + k) : localStorage.setItem('pp_' + k, JSON.stringify(v)); } catch { } } };
+let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : 'hi';
+const t = (k, v = {}) => (T[k] ? T[k][LANGS.indexOf(lang)] : k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+const $ = s => document.querySelector(s);
+// html`...` escapes every value unless it is itself html`...`, so names typed by strangers can never run as code.
+class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+const esc = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(esc).join('') : v == null || v === false ? '' : String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const html = (a, ...v) => new Safe(a.reduce((o, s, i) => o + esc(v[i - 1]) + s));
+const put = (el, h) => { const s = String(h); if (el._h !== s) { el._h = s; el.innerHTML = s; return true; } return false; };
+const time = x => x ? new Date(x).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : '';
+const mapUrl = s => 'https://www.google.com/maps/search/?api=1&query=' + (s.lat != null ? s.lat + ',' + s.lng : encodeURIComponent(s.map || s.en));
+
+async function rpc(fn, args = {}) {
+  if (window.DEMO_RPC) return window.DEMO_RPC(fn, args);
+  const C = window.CONFIG, ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000); let r, body;
+  try {
+    r = await fetch(C.apiUrl + '/rest/v1/rpc/' + fn, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', ...(C.apiKey && { apikey: C.apiKey }) }, body: JSON.stringify(args) });
+    body = await r.text(); body = body ? JSON.parse(body) : null;
+  } catch { throw Object.assign(new Error('network'), { key: 'network' }); } finally { clearTimeout(timer); }
+  if (!r.ok) throw Object.assign(new Error(body?.message || 'other'), { key: body?.message || 'other' });
+  return body;
+}
+let toastTimer;
+function toast(m, bad = true) { const e = $('#toast'); e.textContent = m; e.className = bad ? 'show bad' : 'show'; clearTimeout(toastTimer); toastTimer = setTimeout(() => e.className = '', 5000); }
+const errText = e => t(T['e_' + e.key] ? 'e_' + e.key : 'e_other');
+// Runs a button's action once, keeping it disabled until the server answers.
+async function act(btn, f) { if (btn?.disabled) return; if (btn) btn.disabled = true; $('#toast').className = ''; try { return await f(); } catch (e) { onError(e); } finally { if (btn) btn.disabled = false; } }
+let onError = e => toast(errText(e));
+// Second tap confirms; the browser's own confirm box is unreliable inside in-app browsers.
+function sure(btn, label) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; const old = btn.textContent; btn.textContent = label; setTimeout(() => { delete btn.dataset.sure; if (btn.isConnected) btn.textContent = old; }, 4000); return false; }
+function poll(f, ms) { let busy = false; const go = async () => { if (busy) return; busy = true; try { await f(); $('#offline').hidden = true; } catch (e) { if (e.key === 'network') $('#offline').hidden = false; else onError(e); } finally { busy = false; } }; go(); setInterval(go, ms); document.addEventListener('visibilitychange', () => document.hidden || go()); return go; }
+function i18n(redraw) {
+  const paint = () => { document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); document.querySelectorAll('[data-owner]').forEach(e => e.textContent = CONFIG.owner[lang]); };
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); paint(); redraw(); }); paint();
+}
