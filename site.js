@@ -81,7 +81,7 @@ let scene = null; const calm = matchMedia('(prefers-reduced-motion: reduce)').ma
 function enter() { document.body.classList.add('in'); $('#gate').inert = true; setTimeout(() => $('#gate').remove(), 1600); scene?.enter(); try { sessionStorage.setItem('pp_in', 1); } catch { } }
 document.querySelectorAll('[data-enter]').forEach(b => b.onclick = () => { document.querySelector(`[data-lang="${b.dataset.enter}"]`).click(); if (!store.get('mute')) sound(true); enter(); });
 if (skip) enter();
-if (!DEMO) import(new URL('takht.js?v=3a115334', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); onScroll(); }).catch(() => document.body.classList.add('flat'));
+if (!DEMO) import(new URL('takht.js?v=07362c21', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); onScroll(); }).catch(() => document.body.classList.add('flat'));
 const onScroll = () => { const h = $('.hero').offsetHeight, y = scrollY; scene?.scroll(y / Math.max(1, h - innerHeight * .35)); document.body.classList.toggle('down', y > innerHeight * .5); };
 addEventListener('scroll', onScroll, { passive: true });
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#dock a,#links a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + (e.target.id === 'ride' ? 'top' : e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });

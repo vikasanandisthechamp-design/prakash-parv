@@ -94,7 +94,7 @@ const $ = s => document.querySelector(s);
 class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
 const esc = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(esc).join('') : v == null || v === false ? '' : String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const html = (a, ...v) => new Safe(a.reduce((o, s, i) => o + esc(v[i - 1]) + s));
-const put = (el, h) => { const s = String(h); if (el._h !== s) { el._h = s; el.innerHTML = s; return true; } return false; };
+const put = (el, h) => { const s = String(h); if (el._h !== s) { el._h = s; el.innerHTML = s; rearm(el); return true; } return false; };
 const time = x => x ? new Date(x).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : '';
 const plate = v => v.startsWith('DEMO') ? 'DEMO' : v;
 const mapUrl = s => 'https://www.google.com/maps/search/?api=1&query=' + (s.lat != null ? s.lat + ',' + s.lng : encodeURIComponent(s.map || s.en));
@@ -117,7 +117,15 @@ const errText = e => t(T['e_' + e.key] ? 'e_' + e.key : 'e_other');
 async function act(btn, f) { if (btn?.disabled) return; if (btn) btn.disabled = true; $('#toast').className = ''; try { return await f(); } catch (e) { onError(e); } finally { if (btn) btn.disabled = false; } }
 let onError = e => toast(errText(e));
 // Second tap confirms; the browser's own confirm box is unreliable inside in-app browsers.
-function sure(btn, label) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; const old = btn.textContent; btn.textContent = label; setTimeout(() => { delete btn.dataset.sure; if (btn.isConnected) btn.textContent = old; }, 4000); return false; }
+// "Tap again" on a button. Live updates redraw cards every few seconds, so the wait for the second tap moves to the redrawn button.
+let armed = null;
+const arm = btn => { armed.btn = btn; btn.dataset.sure = 1; btn.textContent = armed.label; };
+function rearm(el) { const b = armed && [...el.querySelectorAll('button')].find(x => x.outerHTML === armed.key); if (b) arm(b); }
+function disarm() { if (armed?.btn.isConnected) { delete armed.btn.dataset.sure; armed.btn.textContent = armed.old; } armed = null; }
+function sure(btn, label) {
+  if (btn.dataset.sure) { armed = null; return true; }
+  disarm(); const me = armed = { key: btn.outerHTML, old: btn.textContent, label }; arm(btn); setTimeout(() => { if (armed === me) disarm(); }, 5000); return false;
+}
 function poll(f, ms) { let busy = false; const go = async () => { if (busy) return; busy = true; try { await f(); $('#offline').hidden = true; } catch (e) { if (e.key === 'network') $('#offline').hidden = false; else onError(e); } finally { busy = false; } }; go(); setInterval(go, ms); document.addEventListener('visibilitychange', () => document.hidden || go()); return go; }
 function i18n(redraw) {
   const paint = () => { document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); document.querySelectorAll('[data-owner]').forEach(e => e.textContent = CONFIG.owner[lang]); };
