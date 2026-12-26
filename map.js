@@ -1,40 +1,103 @@
-'use strict';
-// One live map per page. Leaflet loads only when a map is first shown; if it cannot load, the page works without the map.
+"use strict";
 const live = {
-  el: null, map: null, loading: null, marks: {}, key: '', onclick: null,
+  el: null,
+  map: null,
+  loading: null,
+  marks: {},
+  key: "",
+  onclick: null,
   load() {
-    return this.loading ||= window.L ? Promise.resolve() : new Promise((ok, no) => {
-      const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'vendor/leaflet.css'; document.head.append(c);
-      const s = document.createElement('script'); s.src = 'vendor/leaflet.js'; s.onload = ok; s.onerror = () => { this.loading = null; no(); }; document.head.append(s);
-    });
+    return this.loading || (this.loading = window.L ? Promise.resolve() : new Promise((ok, no) => {
+      const c = document.createElement("link");
+      c.rel = "stylesheet";
+      c.href = "vendor/leaflet.css";
+      document.head.append(c);
+      const s = document.createElement("script");
+      s.src = "vendor/leaflet.js";
+      s.onload = ok;
+      s.onerror = () => {
+        this.loading = null;
+        no();
+      };
+      document.head.append(s);
+    }));
   },
   // points: [{ id, lat, lng, kind, text, radius }]. The view is fitted again only when `key` changes, so it never fights the user's finger.
   async show(el, key, points) {
-    this.want = [key, points]; points = points.filter(p => p.lat != null && p.lng != null); if (!points.length) return this.hide(el);
-    try { await this.load(); } catch { return; }
+    var _a;
+    this.want = [key, points];
+    points = points.filter((p) => p.lat != null && p.lng != null);
+    if (!points.length) return this.hide(el);
+    try {
+      await this.load();
+    } catch (e) {
+      return;
+    }
     if (this.want[0] !== key || !this.want[1].length) return;
     el.hidden = false;
     if (!this.map) {
       this.map = L.map(el, { zoomControl: true, attributionControl: true }).setView([points[0].lat, points[0].lng], 15);
-      this.map.attributionControl.setPrefix(''); L.tileLayer(CONFIG.tiles, { maxZoom: 19, attribution: CONFIG.tilesCredit }).addTo(this.map);
-      this.map.on('click', e => this.onclick?.(e.latlng));
+      this.map.attributionControl.setPrefix("");
+      L.tileLayer(CONFIG.tiles, { maxZoom: 19, attribution: CONFIG.tilesCredit }).addTo(this.map);
+      this.map.on("click", (e) => {
+        var _a2;
+        return (_a2 = this.onclick) == null ? void 0 : _a2.call(this, e.latlng);
+      });
     }
-    const seen = new Set();
+    const seen = /* @__PURE__ */ new Set();
     for (const p of points) {
-      seen.add(p.id); let m = this.marks[p.id]; const at = [p.lat, p.lng], look = p.kind + '|' + p.text + '|' + (p.radius || '');
-      if (m && m.look !== look) { this.drop(p.id); m = null; }
+      seen.add(p.id);
+      let m = this.marks[p.id];
+      const at = [p.lat, p.lng], look = p.kind + "|" + p.text + "|" + (p.radius || "");
+      if (m && m.look !== look) {
+        this.drop(p.id);
+        m = null;
+      }
       if (!m) {
-        m = this.marks[p.id] = { look, pin: L.marker(at, { keyboard: false, zIndexOffset: p.kind === 'auto' ? 1000 : 0, icon: L.divIcon({ className: 'pin ' + p.kind, iconSize: null, html: String(html`<i>${p.kind === 'auto' ? new Safe(AUTO) : ''}</i>${p.text ? html`<b>${p.text}</b>` : ''}`) }) }).addTo(this.map) };
-        if (p.radius) m.ring = L.circle(at, { radius: p.radius, color: '#14743c', weight: 2, fillOpacity: .12, interactive: false }).addTo(this.map);
-      } else if (!m.pin.getLatLng().equals(at)) { const e = m.pin.getElement(); e.classList.add('glide'); clearTimeout(m.stop); m.stop = setTimeout(() => e.classList.remove('glide'), DEMO ? 1700 : 4400); m.pin.setLatLng(at); m.ring?.setLatLng(at); }
+        m = this.marks[p.id] = { look, pin: L.marker(at, { keyboard: false, zIndexOffset: p.kind === "auto" ? 1e3 : 0, icon: L.divIcon({ className: "pin " + p.kind, iconSize: null, html: String(html`<i>${p.kind === "auto" ? new Safe(AUTO) : ""}</i>${p.text ? html`<b>${p.text}</b>` : ""}`) }) }).addTo(this.map) };
+        if (p.radius) m.ring = L.circle(at, { radius: p.radius, color: "#14743c", weight: 2, fillOpacity: 0.12, interactive: false }).addTo(this.map);
+      } else if (!m.pin.getLatLng().equals(at)) {
+        const e = m.pin.getElement();
+        e.classList.add("glide");
+        clearTimeout(m.stop);
+        m.stop = setTimeout(() => e.classList.remove("glide"), DEMO ? 1700 : 4400);
+        m.pin.setLatLng(at);
+        (_a = m.ring) == null ? void 0 : _a.setLatLng(at);
+      }
     }
     for (const id of Object.keys(this.marks)) if (!seen.has(id)) this.drop(id);
-    const auto = points.find(p => p.kind === 'auto'), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
-    if (key !== this.key || lost) { this.key = key; this.map.invalidateSize(); this.map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false }); }
+    const auto = points.find((p) => p.kind === "auto"), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
+    if (key !== this.key || lost) {
+      this.key = key;
+      this.map.invalidateSize();
+      this.map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false });
+    }
   },
   // Where the e-rickshaw has already been on this leg.
-  track(key, p) { const k = this.trail ||= { key: '', at: [] }; if (k.key !== key) { k.key = key; k.at = []; } if (p.lat == null) return; const l = k.at.at(-1); if (!l || l[0] !== p.lat || l[1] !== p.lng) k.at.push([p.lat, p.lng]); if (this.map) { this.path ||= L.polyline([], { color: '#f26a00', weight: 5, opacity: .8, interactive: false }).addTo(this.map); this.path.setLatLngs(k.at.slice(0, -1)); } },
-  drop(id) { this.marks[id].pin.remove(); this.marks[id].ring?.remove(); delete this.marks[id]; },
-  hide(el) { this.want = ['', []]; this.key = ''; el.hidden = true; },
+  track(key, p) {
+    const k = this.trail || (this.trail = { key: "", at: [] });
+    if (k.key !== key) {
+      k.key = key;
+      k.at = [];
+    }
+    if (p.lat == null) return;
+    const l = k.at[k.at.length - 1];
+    if (!l || l[0] !== p.lat || l[1] !== p.lng) k.at.push([p.lat, p.lng]);
+    if (this.map) {
+      this.path || (this.path = L.polyline([], { color: "#f26a00", weight: 5, opacity: 0.8, interactive: false }).addTo(this.map));
+      this.path.setLatLngs(k.at.slice(0, -1));
+    }
+  },
+  drop(id) {
+    var _a;
+    this.marks[id].pin.remove();
+    (_a = this.marks[id].ring) == null ? void 0 : _a.remove();
+    delete this.marks[id];
+  },
+  hide(el) {
+    this.want = ["", []];
+    this.key = "";
+    el.hidden = true;
+  }
 };
 const AUTO = '<svg viewBox="0 0 60 50" width="50" height="42"><path d="M7 14Q8 5 17 5H42Q47 5 49 10L52 20" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M4 27H54L57 39H4Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M6 15Q7 5 17 5H42Q47 5 49 11L50 15Z" fill="#f57c00"/><path d="M9 14V30M27 14V30M49 14L54 30" stroke="#141a3a" stroke-width="2.600"/><path d="M4 28H28V33H40L42 28H54L57 38H4Z" fill="#0f7045"/><path d="M4 33.500H57" stroke="#f0b74a" stroke-width="2"/><circle cx="14" cy="40" r="6.500" fill="#141a3a"/><circle cx="14" cy="40" r="2.400" fill="#fff"/><circle cx="48" cy="40" r="6.500" fill="#141a3a"/><circle cx="48" cy="40" r="2.400" fill="#fff"/></svg>';

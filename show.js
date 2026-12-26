@@ -1,0 +1,81 @@
+"use strict";
+Object.assign(T, {
+  site: ["360वां प्रकाश पर्व, पटना साहिब", "360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ", "360th Prakash Parv, Patna Sahib"],
+  b_ride: ["ई-रिक्शा, नया डेमो", "ਈ-ਰਿਕਸ਼ਾ, ਨਵਾਂ ਡੈਮੋ", "E-rickshaw, new demo"],
+  b_tent: ["टेंट सिटी, नया डेमो", "ਟੈਂਟ ਸਿਟੀ, ਨਵਾਂ ਡੈਮੋ", "Tent City, new demo"],
+  b_full: ["पूरी स्क्रीन", "ਪੂਰੀ ਸਕ੍ਰੀਨ", "Full screen"],
+  p_ride: ["यात्री का फोन", "ਯਾਤਰੀ ਦਾ ਫ਼ੋਨ", "Passenger’s phone"],
+  p_driver: ["चालक का फोन", "ਚਾਲਕ ਦਾ ਫ਼ੋਨ", "Driver’s phone"],
+  p_tent: ["श्रद्धालु का फोन", "ਸ਼ਰਧਾਲੂ ਦਾ ਫ਼ੋਨ", "Pilgrim’s phone"],
+  p_desk: ["नियंत्रण कक्ष", "ਕੰਟਰੋਲ ਰੂਮ", "Control room"],
+  w_ride: ["ई-रिक्शा बुकिंग", "ਈ-ਰਿਕਸ਼ਾ ਬੁਕਿੰਗ", "E-rickshaw booking"],
+  w_tent: ["टेंट सिटी बुकिंग", "ਟੈਂਟ ਸਿਟੀ ਬੁਕਿੰਗ", "Tent City booking"]
+});
+const STEPS = {
+  ride: [["चालक ड्यूटी शुरू करता है", "ਚਾਲਕ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ", "The driver starts duty"], ["यात्री जगह चुनकर बुक करता है", "ਯਾਤਰੀ ਥਾਂ ਚੁਣ ਕੇ ਬੁੱਕ ਕਰਦਾ ਹੈ", "The passenger picks a place and books"], ["चालक का फोन बजता है, वह स्वीकार करता है", "ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਵੱਜਦਾ ਹੈ, ਉਹ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ", "The driver’s phone rings and they accept"], ["यात्री ई-रिक्शा को आते देखता है", "ਯਾਤਰੀ ਈ-ਰਿਕਸ਼ਾ ਨੂੰ ਆਉਂਦਾ ਵੇਖਦਾ ਹੈ", "The passenger watches it arrive"], ["OTP बताते ही सवारी शुरू", "OTP ਦੱਸਦੇ ਹੀ ਸਵਾਰੀ ਸ਼ੁਰੂ", "The OTP starts the ride"], ["यात्री सवारी समाप्त करता है", "ਯਾਤਰੀ ਸਵਾਰੀ ਖ਼ਤਮ ਕਰਦਾ ਹੈ", "The passenger ends the ride"], ["दोनों फोन पर सवारी पूरी", "ਦੋਵੇਂ ਫ਼ੋਨਾਂ ਤੇ ਸਵਾਰੀ ਪੂਰੀ", "Closed on both phones"]],
+  tent: [["श्रद्धालु दिन और लोगों की संख्या चुनता है", "ਸ਼ਰਧਾਲੂ ਦਿਨ ਅਤੇ ਲੋਕਾਂ ਦੀ ਗਿਣਤੀ ਚੁਣਦਾ ਹੈ", "The pilgrim picks days and people"], ["अनुरोध नियंत्रण कक्ष में दिखता है", "ਬੇਨਤੀ ਕੰਟਰੋਲ ਰੂਮ ਵਿੱਚ ਦਿਖਦੀ ਹੈ", "The request shows in the control room"], ["नियंत्रण कक्ष टेंट लिखकर पुष्टि करता है", "ਕੰਟਰੋਲ ਰੂਮ ਟੈਂਟ ਲਿਖ ਕੇ ਪੁਸ਼ਟੀ ਕਰਦਾ ਹੈ", "The control room writes the tent and confirms"], ["श्रद्धालु को पक्की जगह तुरंत दिखती है", "ਸ਼ਰਧਾਲੂ ਨੂੰ ਪੱਕੀ ਥਾਂ ਤੁਰੰਤ ਦਿਖਦੀ ਹੈ", "The pilgrim sees the confirmed place at once"]]
+};
+let show = store.get("show"), step = -1;
+const keep = (code, k, v) => {
+  try {
+    localStorage.setItem("pp_" + code + "_" + k, JSON.stringify(v));
+  } catch (e) {
+  }
+};
+function paint() {
+  const tent = (show == null ? void 0 : show.kind) === "tent";
+  $("#n1").textContent = t(tent ? "p_tent" : "p_ride");
+  $("#n2").textContent = t(tent ? "p_desk" : "p_driver");
+  $("#which").textContent = t(tent ? "w_tent" : "w_ride");
+  put($("#steps"), html`${STEPS[tent ? "tent" : "ride"].map((s, i) => html`<li class="${i === step ? "now" : i < step ? "past" : ""}"><span>${s[LANGS.indexOf(lang)]}</span></li>`)}`);
+}
+function frames() {
+  const c = show.code, tent = show.kind === "tent";
+  $("#f1").src = "./?demo=" + c + (tent ? "&show=tent" : "");
+  $("#f2").src = (tent ? "control" : "driver") + ".html?demo=" + c;
+  step = -1;
+  paint();
+}
+const begin = (kind, btn) => act(btn, async () => {
+  const r = await rpc("p_demo_start", {}), j = await rpc(kind === "tent" ? "c_demo_join" : "d_demo_join", { code: r.code });
+  keep(r.code, kind === "tent" ? "staff" : "driver", j.token);
+  show = { code: r.code, kind, at: Date.now() };
+  store.set("show", show);
+  frames();
+});
+function look() {
+  const A = $("#f1").contentDocument, B = $("#f2").contentDocument, has = (d, s) => !!(d == null ? void 0 : d.querySelector(s));
+  let n = 0;
+  if (!show || !(A == null ? void 0 : A.body) || !(B == null ? void 0 : B.body)) return;
+  if (show.kind === "tent") n = has(A, "#tent .confirmed") ? 3 : has(B, "[data-do=tyes]") ? 2 : has(A, "#tent [data-tok]") ? 1 : 0;
+  else {
+    const on = A.querySelectorAll("#rides article:first-child .prog .on").length;
+    n = on === 4 ? 6 : on === 3 ? 5 : on === 2 ? 4 : on === 1 ? 3 : has(A, "#rides article") ? 2 : has(B, ".duty.on") ? 1 : 0;
+  }
+  if (n !== step) {
+    step = n;
+    paint();
+  }
+}
+const fit = () => document.querySelectorAll(".hand").forEach((h) => {
+  const f = h.firstElementChild, k = h.clientHeight / 844;
+  f.style.transform = `scale(${k})`;
+  h.style.width = 390 * k + "px";
+});
+$("#ride").onclick = (e) => begin("ride", e.currentTarget);
+$("#tent").onclick = (e) => begin("tent", e.currentTarget);
+$("#full").onclick = () => {
+  var _a, _b;
+  return document.fullscreenElement ? document.exitFullscreen() : (_b = (_a = document.documentElement).requestFullscreen) == null ? void 0 : _b.call(_a).catch(() => {
+  });
+};
+i18n(() => {
+  paint();
+  if (show) frames();
+});
+paint();
+addEventListener("resize", fit);
+fit();
+setInterval(look, 400);
+if (show && Date.now() - show.at < 216e5) frames();
+else begin(new URLSearchParams(location.search).get("show") === "tent" ? "tent" : "ride");
