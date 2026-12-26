@@ -46,6 +46,8 @@ function drawInfo() {
   $('#mode').hidden = info.mode === 'live'; $('#mode .wrap').textContent = t(info.mode === 'paused' ? 'paused_strip' : 'trial');
   $('#notes').hidden = !info.notices.length; put($('#notes ul'), html`${info.notices.map(n => html`<li>${n.body}<small>${time(n.at)}</small></li>`)}`);
   put($('#routes'), html`${info.routes.map(r => html`<li class="${r.open ? '' : 'shut'}"><h3>${label(r)}${r.open ? '' : ' (' + t('closed') + ')'}</h3><ol>${r.stops.map(i => html`<li><a href="${mapUrl(stop(i))}" target="_blank" rel="noopener">${label(stop(i))}</a></li>`)}</ol>${r.confirmed ? '' : html`<p class="hint draft">${t('draft')}</p>`}</li>`)}`);
+  const L = CONFIG.leaders || []; $('#leaders').hidden = !L.length;
+  put($('#leaders'), html`${L.map(p => html`<figure><img src="${p.img}" alt="" width="128" height="128" referrerpolicy="no-referrer"><figcaption><b>${p[lang][0]}</b>${p[lang][1]}</figcaption></figure>`)}<p>${t('photos')}: ${L.map((p, i) => html`${i ? ' · ' : ''}<a href="${p.page}" target="_blank" rel="noopener">${p.source}</a>`)}</p>`);
   put($('#days'), html`${CONFIG.programme.map(p => html`<li><b>${p.d}</b>${p[lang]}</li>`)}`);
   put($('#helpline'), info.helpline ? html`<a href="tel:${info.helpline}">${info.helpline}</a>` : html`<span style="font-size:17px;font-weight:500">${t('no_helpline')}</span>`);
   drawForm();
@@ -107,3 +109,5 @@ poll(loadInfo, 20000); poll(refresh, 4000);
 // Ask at once if this phone has already said yes; otherwise wait for the button, so the question makes sense.
 navigator.permissions?.query({ name: 'geolocation' }).then(s => { if (s.state === 'granted') geo.start(); }, () => { });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && geo.watch != null) geo.fresh(10000); });
+// If an official site is down, its portrait is left out instead of showing a broken picture.
+$('#leaders').addEventListener('error', e => e.target.closest('figure')?.remove(), true);

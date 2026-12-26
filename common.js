@@ -41,6 +41,7 @@ const T = {
   loc_why: ['बुकिंग केवल पिकअप स्थान पर पहुंचकर होती है। लोकेशन चालू करें, हम बताएंगे कि आप सही जगह पर हैं या नहीं।', 'ਬੁਕਿੰਗ ਸਿਰਫ਼ ਪਿਕਅੱਪ ਥਾਂ ਤੇ ਪਹੁੰਚ ਕੇ ਹੁੰਦੀ ਹੈ। ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ, ਅਸੀਂ ਦੱਸਾਂਗੇ ਕਿ ਤੁਸੀਂ ਸਹੀ ਥਾਂ ਤੇ ਹੋ ਜਾਂ ਨਹੀਂ।', 'You can book only when you are at a pickup point. Share your location and we will check.'],
   loc_btn: ['मेरी लोकेशन देखें', 'ਮੇਰੀ ਲੋਕੇਸ਼ਨ ਵੇਖੋ', 'Check my location'], loc_wait: ['आपकी लोकेशन देखी जा रही है…', 'ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਵੇਖੀ ਜਾ ਰਹੀ ਹੈ…', 'Finding your location…'],
   loc_denied: ['लोकेशन बंद है। फोन और ब्राउज़र की सेटिंग में इस साइट के लिए लोकेशन की अनुमति दें, फिर दोबारा दबाएं।', 'ਲੋਕੇਸ਼ਨ ਬੰਦ ਹੈ। ਫ਼ੋਨ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਸੈਟਿੰਗ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਲੋਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਦੁਬਾਰਾ ਦਬਾਓ।', 'Location is off. Allow location for this site in your phone and browser settings, then try again.'],
+  photos: ['फोटो', 'ਫੋਟੋ', 'Photos'],
   loc_failed: ['लोकेशन नहीं मिली। खुली जगह पर जाकर दोबारा दबाएं।', 'ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ। ਖੁੱਲ੍ਹੀ ਥਾਂ ਤੇ ਜਾ ਕੇ ਦੁਬਾਰਾ ਦਬਾਓ।', 'We could not find your location. Step into the open and try again.'],
   loc_weak: ['लोकेशन सटीक नहीं है। फोन में “सटीक लोकेशन” चालू करें या खुली जगह पर जाएं।', 'ਲੋਕੇਸ਼ਨ ਸਹੀ ਨਹੀਂ ਹੈ। ਫ਼ੋਨ ਵਿੱਚ “ਸਟੀਕ ਲੋਕੇਸ਼ਨ” ਚਾਲੂ ਕਰੋ ਜਾਂ ਖੁੱਲ੍ਹੀ ਥਾਂ ਤੇ ਜਾਓ।', 'Your location is not exact enough. Turn on “Precise location” on your phone or step into the open.'],
   no_points: ['पिकअप स्थान अभी तय हो रहे हैं। बुकिंग जल्द शुरू होगी।', 'ਪਿਕਅੱਪ ਥਾਵਾਂ ਹਾਲੇ ਤੈਅ ਹੋ ਰਹੀਆਂ ਹਨ। ਬੁਕਿੰਗ ਜਲਦੀ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।', 'Pickup points are still being set. Booking opens soon.'],
