@@ -26,13 +26,15 @@ const live = {
       if (!m) {
         m = this.marks[p.id] = { look, pin: L.marker(at, { keyboard: false, zIndexOffset: p.kind === 'auto' ? 1000 : 0, icon: L.divIcon({ className: 'pin ' + p.kind, iconSize: null, html: String(html`<i>${p.kind === 'auto' ? new Safe(AUTO) : ''}</i>${p.text ? html`<b>${p.text}</b>` : ''}`) }) }).addTo(this.map) };
         if (p.radius) m.ring = L.circle(at, { radius: p.radius, color: '#14743c', weight: 2, fillOpacity: .12, interactive: false }).addTo(this.map);
-      } else if (!m.pin.getLatLng().equals(at)) { const e = m.pin.getElement(); e.classList.add('glide'); clearTimeout(m.stop); m.stop = setTimeout(() => e.classList.remove('glide'), 1300); m.pin.setLatLng(at); m.ring?.setLatLng(at); }
+      } else if (!m.pin.getLatLng().equals(at)) { const e = m.pin.getElement(); e.classList.add('glide'); clearTimeout(m.stop); m.stop = setTimeout(() => e.classList.remove('glide'), DEMO ? 1700 : 3200); m.pin.setLatLng(at); m.ring?.setLatLng(at); }
     }
     for (const id of Object.keys(this.marks)) if (!seen.has(id)) this.drop(id);
     const auto = points.find(p => p.kind === 'auto'), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
     if (key !== this.key || lost) { this.key = key; this.map.invalidateSize(); this.map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])).pad(.2), { maxZoom: 16, animate: false }); }
   },
+  // Where the e-rickshaw has already been on this leg.
+  track(key, p) { const k = this.trail ||= { key: '', at: [] }; if (k.key !== key) { k.key = key; k.at = []; } if (p.lat == null) return; const l = k.at.at(-1); if (!l || l[0] !== p.lat || l[1] !== p.lng) k.at.push([p.lat, p.lng]); if (this.map) { this.path ||= L.polyline([], { color: '#f26a00', weight: 5, opacity: .8, interactive: false }).addTo(this.map); this.path.setLatLngs(k.at.slice(0, -1)); } },
   drop(id) { this.marks[id].pin.remove(); this.marks[id].ring?.remove(); delete this.marks[id]; },
   hide(el) { this.want = ['', []]; this.key = ''; el.hidden = true; },
 };
-const AUTO = '<svg viewBox="0 0 48 40" width="42" height="35" aria-hidden="true"><path d="M7 5h26q4 0 6 4l5 12v9H4V9q0-4 3-4Z" fill="#c71e00" stroke="#fff" stroke-width="2"/><path d="M9 10h12v9H9ZM25 10h8l4 9H25Z" fill="#fff6e8"/><circle cx="13" cy="32" r="5.5" fill="#2a1414" stroke="#fff" stroke-width="2"/><circle cx="35" cy="32" r="5.5" fill="#2a1414" stroke="#fff" stroke-width="2"/></svg>';
+const AUTO = '<svg viewBox="0 0 60 50" width="50" height="42"><path d="M7 14Q8 5 17 5H42Q47 5 49 10L52 20" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M4 27H54L57 39H4Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M6 15Q7 5 17 5H42Q47 5 49 11L50 15Z" fill="#f57c00"/><path d="M9 14V30M27 14V30M49 14L54 30" stroke="#141a3a" stroke-width="2.600"/><path d="M4 28H28V33H40L42 28H54L57 38H4Z" fill="#0f7045"/><path d="M4 33.500H57" stroke="#f0b74a" stroke-width="2"/><circle cx="14" cy="40" r="6.500" fill="#141a3a"/><circle cx="14" cy="40" r="2.400" fill="#fff"/><circle cx="48" cy="40" r="6.500" fill="#141a3a"/><circle cx="48" cy="40" r="2.400" fill="#fff"/></svg>';

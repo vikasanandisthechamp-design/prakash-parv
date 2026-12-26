@@ -1,0 +1,22 @@
+'use strict';
+// Start page of the two-phone demonstration. Phone 1 opens a room, phone 2 joins it with the QR code or the six letters.
+Object.assign(T, {
+  site: ['प्रकाश पर्व सवारी', 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਵਾਰੀ', 'Prakash Parv rides'], x_head: ['दो फोन पर पूरी सवारी', 'ਦੋ ਫ਼ੋਨਾਂ ਤੇ ਪੂਰੀ ਸਵਾਰੀ', 'A full ride on two phones'],
+  x_lead: ['एक फोन यात्री का, दूसरा चालक का। बुकिंग से उतरने तक सब कुछ सच में चलता है, बस गाड़ी का चलना दिखावटी है।', 'ਇੱਕ ਫ਼ੋਨ ਯਾਤਰੀ ਦਾ, ਦੂਜਾ ਚਾਲਕ ਦਾ। ਬੁਕਿੰਗ ਤੋਂ ਉਤਰਨ ਤੱਕ ਸਭ ਕੁਝ ਸੱਚਮੁੱਚ ਚੱਲਦਾ ਹੈ, ਸਿਰਫ਼ ਗੱਡੀ ਦਾ ਚੱਲਣਾ ਦਿਖਾਵਟੀ ਹੈ।', 'One phone is the passenger’s, the other the driver’s. Everything from booking to drop is the working system; only the driving is simulated.'],
+  x_one: ['पहला फोन: यात्री', 'ਪਹਿਲਾ ਫ਼ੋਨ: ਯਾਤਰੀ', 'Phone 1: passenger'], x_one_p: ['यहां से शुरू करें। पिकअप वहीं बनेगा जहां आप खड़े हैं।', 'ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ। ਪਿਕਅੱਪ ਉੱਥੇ ਹੀ ਬਣੇਗਾ ਜਿੱਥੇ ਤੁਸੀਂ ਖੜ੍ਹੇ ਹੋ।', 'Start here. The pickup point is made where you are standing.'],
+  x_here: ['डेमो शुरू करें', 'ਡੈਮੋ ਸ਼ੁਰੂ ਕਰੋ', 'Start the demo'], x_there: ['कंगन घाट, पटना साहिब पर दिखाएं', 'ਕੰਗਣ ਘਾਟ, ਪਟਨਾ ਸਾਹਿਬ ਤੇ ਦਿਖਾਓ', 'Show it at Kangan Ghat, Patna Sahib'],
+  x_two: ['दूसरा फोन: चालक', 'ਦੂਜਾ ਫ਼ੋਨ: ਚਾਲਕ', 'Phone 2: driver'], x_two_p: ['पहले फोन पर दिख रहा QR स्कैन करें, या उसके 6 अक्षर यहां लिखें।', 'ਪਹਿਲੇ ਫ਼ੋਨ ਤੇ ਦਿਖ ਰਿਹਾ QR ਸਕੈਨ ਕਰੋ, ਜਾਂ ਉਸਦੇ 6 ਅੱਖਰ ਇੱਥੇ ਲਿਖੋ।', 'Scan the QR on phone 1, or type its 6 characters here.'], x_join: ['चालक बनकर जुड़ें', 'ਚਾਲਕ ਬਣ ਕੇ ਜੁੜੋ', 'Join as the driver'],
+  x_steps: ['क्या-क्या होगा', 'ਕੀ-ਕੀ ਹੋਵੇਗਾ', 'What you will see'], x_note: ['डेमो असली चालकों, यात्रियों और रिकॉर्ड से अलग रहता है और एक दिन बाद मिट जाता है। "डेमो शुरू करें" इस फोन की लोकेशन पूछेगा; सड़क का रास्ता OpenStreetMap के सर्वर से आता है।', 'ਡੈਮੋ ਅਸਲ ਚਾਲਕਾਂ, ਯਾਤਰੀਆਂ ਅਤੇ ਰਿਕਾਰਡ ਤੋਂ ਵੱਖ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਦਿਨ ਬਾਅਦ ਮਿਟ ਜਾਂਦਾ ਹੈ। "ਡੈਮੋ ਸ਼ੁਰੂ ਕਰੋ" ਇਸ ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਪੁੱਛੇਗਾ; ਸੜਕ ਦਾ ਰਾਹ OpenStreetMap ਦੇ ਸਰਵਰ ਤੋਂ ਆਉਂਦਾ ਹੈ।', 'The demo is kept apart from real drivers, passengers and records, and is erased after a day. "Start the demo" asks for this phone’s location; the road route comes from an OpenStreetMap server.'],
+  x_noloc: ['लोकेशन नहीं मिली, इसलिए डेमो कंगन घाट पर दिखेगा।', 'ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਡੈਮੋ ਕੰਗਣ ਘਾਟ ਤੇ ਦਿਖੇਗਾ।', 'No location found, so the demo will be shown at Kangan Ghat.'],
+});
+const STEPS = [
+  ['दूसरा फोन जुड़ता है और चालक ड्यूटी शुरू करता है।', 'ਦੂਜਾ ਫ਼ੋਨ ਜੁੜਦਾ ਹੈ ਅਤੇ ਚਾਲਕ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।', 'Phone 2 connects and the driver starts duty.'], ['यात्री सवारी बुक करता है। चालक का फोन बजता है और वह स्वीकार करता है।', 'ਯਾਤਰੀ ਸਵਾਰੀ ਬੁੱਕ ਕਰਦਾ ਹੈ। ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਵੱਜਦਾ ਹੈ ਅਤੇ ਉਹ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ।', 'The passenger books. The driver’s phone rings and they accept.'],
+  ['यात्री नक्शे पर ई-रिक्शा को आते देखता है, लगभग एक मिनट में।', 'ਯਾਤਰੀ ਨਕਸ਼ੇ ਤੇ ਈ-ਰਿਕਸ਼ਾ ਨੂੰ ਆਉਂਦਾ ਦੇਖਦਾ ਹੈ, ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਵਿੱਚ।', 'The passenger watches the e-rickshaw arrive on the map, in about a minute.'], ['बैठते समय यात्री OTP बताता है। चालक OTP डालता है और सवारी शुरू होती है।', 'ਬੈਠਣ ਵੇਲੇ ਯਾਤਰੀ OTP ਦੱਸਦਾ ਹੈ। ਚਾਲਕ OTP ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਸਵਾਰੀ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।', 'On boarding, the passenger gives the OTP. The driver enters it and the trip starts.'],
+  ['यात्री सवारी समाप्त करता है और दोनों फोन पर वह पूरी हो जाती है।', 'ਯਾਤਰੀ ਸਵਾਰੀ ਖ਼ਤਮ ਕਰਦਾ ਹੈ ਅਤੇ ਦੋਵੇਂ ਫ਼ੋਨਾਂ ਤੇ ਉਹ ਪੂਰੀ ਹੋ ਜਾਂਦੀ ਹੈ।', 'The passenger ends the trip, and it closes on both phones.']];
+const keep = (code, k, v) => { try { localStorage.setItem('pp_' + code + '_' + k, JSON.stringify(v)); } catch { } };
+const begin = at => act($('#here'), async () => { const r = await rpc('p_demo_start', at || {}); location.href = './?demo=' + r.code; });
+$('#there').onclick = () => begin();
+$('#here').onclick = async () => { $('#here').disabled = true; const p = await geo.fresh(0); $('#here').disabled = false; if (!p) { toast(t('x_noloc'), false); await new Promise(r => setTimeout(r, 1800)); } begin(p && { lat: p.lat, lng: p.lng }); };
+$('#two').onsubmit = e => { e.preventDefault(); act(e.submitter, async () => { const r = await rpc('d_demo_join', { code: $('#room').value }); keep(r.code, 'driver', r.token); location.href = 'driver.html?demo=' + r.code; }); };
+const invited = location.hash.slice(1).toUpperCase(); if (/^[A-Z2-9]{6}$/.test(invited)) { $('#room').value = invited; $('#one').hidden = true; }
+i18n(() => put($('#steps'), html`${STEPS.map(s => html`<li><span>${s[LANGS.indexOf(lang)]}</span></li>`)}`)); put($('#steps'), html`${STEPS.map(s => html`<li><span>${s[LANGS.indexOf(lang)]}</span></li>`)}`);

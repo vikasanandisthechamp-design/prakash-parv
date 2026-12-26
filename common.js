@@ -1,5 +1,7 @@
 'use strict';
 const T = {
+  demo_strip: ['दो फोन का डेमो। असली बुकिंग नहीं।', 'ਦੋ ਫ਼ੋਨਾਂ ਦਾ ਡੈਮੋ। ਅਸਲ ਬੁਕਿੰਗ ਨਹੀਂ।', 'Two-phone demo. Not a real booking.'], demo_linked: ['दूसरा फोन जुड़ गया, चालक ड्यूटी पर है।', 'ਦੂਜਾ ਫ਼ੋਨ ਜੁੜ ਗਿਆ, ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹੈ।', 'Second phone connected. The driver is on duty.'],
+  sim_on: ['गाड़ी अपने आप चलती दिखेगी (डेमो)', 'ਗੱਡੀ ਆਪਣੇ ਆਪ ਚੱਲਦੀ ਦਿਖੇਗੀ (ਡੈਮੋ)', 'The drive is simulated for this demo'], sim_off: ['इस फोन की असली लोकेशन चल रही है', 'ਇਸ ਫ਼ੋਨ ਦੀ ਅਸਲ ਲੋਕੇਸ਼ਨ ਚੱਲ ਰਹੀ ਹੈ', 'Using this phone\'s real location'], sim_real: ['असली GPS लगाएं', 'ਅਸਲ GPS ਲਗਾਓ', 'Use real GPS'], sim_fake: ['डेमो ड्राइव लगाएं', 'ਡੈਮੋ ਡਰਾਈਵ ਲਗਾਓ', 'Simulate the drive'],
   title: ['प्रकाश पर्व निःशुल्क सवारी', 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮੁਫ਼ਤ ਸਵਾਰੀ', 'Prakash Parv free rides'],
   welcome: ['बिहार है तैयार, जी आयां नूं', 'ਬਿਹਾਰ ਹੈ ਤਿਆਰ, ਜੀ ਆਇਆਂ ਨੂੰ', 'Bihar hai taiyar, ji aayan nu'],
   event: ['श्री गुरु गोबिंद सिंह जी महाराज का 360वां प्रकाश पर्व, पटना साहिब, जनवरी 2027', 'ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਦਾ 360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ, ਜਨਵਰੀ 2027', '360th Prakash Parv of Sri Guru Gobind Singh Ji Maharaj, Patna Sahib, January 2027'],
@@ -29,7 +31,7 @@ const T = {
   s_cancelled: ['बुकिंग रद्द हुई', 'ਬੁਕਿੰਗ ਰੱਦ ਹੋਈ', 'Booking cancelled'], s_absent: ['चालक ने प्रतीक्षा की, पर आप नहीं मिले', 'ਚਾਲਕ ਨੇ ਉਡੀਕ ਕੀਤੀ, ਪਰ ਤੁਸੀਂ ਨਹੀਂ ਮਿਲੇ', 'The driver waited but did not find you'],
   r_route_closed: ['यह मार्ग अभी बंद कर दिया गया है।', 'ਇਹ ਰੂਟ ਹੁਣੇ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।', 'This route has just been closed.'], r_control: ['नियंत्रण कक्ष ने रद्द की।', 'ਕੰਟਰੋਲ ਰੂਮ ਨੇ ਰੱਦ ਕੀਤੀ।', 'The control room cancelled it.'],
   ahead: ['आपसे आगे {n} बुकिंग', 'ਤੁਹਾਡੇ ਤੋਂ ਅੱਗੇ {n} ਬੁਕਿੰਗ', '{n} bookings ahead of you'], next: ['अगली बारी आपकी है', 'ਅਗਲੀ ਵਾਰੀ ਤੁਹਾਡੀ ਹੈ', 'You are next'],
-  code: ['बैठते समय चालक को यह कोड बताएं', 'ਬੈਠਣ ਵੇਲੇ ਚਾਲਕ ਨੂੰ ਇਹ ਕੋਡ ਦੱਸੋ', 'Tell the driver this code when you board'],
+  code: ['बैठते समय चालक को यह OTP बताएं', 'ਬੈਠਣ ਵੇਲੇ ਚਾਲਕ ਨੂੰ ਇਹ OTP ਦੱਸੋ', 'Give this OTP to the driver when you board'], end_trip: ['सवारी समाप्त करें', 'ਸਵਾਰੀ ਖ਼ਤਮ ਕਰੋ', 'End trip'], end_sure: ['उतर गए? फिर दबाएं', 'ਉਤਰ ਗਏ? ਫਿਰ ਦਬਾਓ', 'Got down? Tap again to end'], closed_by_p: ['यात्री ने सवारी पूरी की।', 'ਯਾਤਰੀ ਨੇ ਸਵਾਰੀ ਪੂਰੀ ਕੀਤੀ।', 'The passenger has ended the trip.'],
   check_vehicle: ['वाहन नंबर मिला लें', 'ਵਾਹਨ ਨੰਬਰ ਮਿਲਾ ਲਵੋ', 'Check the vehicle number'],
   call_driver: ['चालक को फोन करें', 'ਚਾਲਕ ਨੂੰ ਫ਼ੋਨ ਕਰੋ', 'Call driver'], see_map: ['चालक को नक्शे पर देखें', 'ਚਾਲਕ ਨੂੰ ਨਕਸ਼ੇ ਤੇ ਵੇਖੋ', 'See driver on map'],
   late: ['चालक को देर हो रही है। चाहें तो दूसरा चालक मांगें।', 'ਚਾਲਕ ਨੂੰ ਦੇਰ ਹੋ ਰਹੀ ਹੈ। ਚਾਹੋ ਤਾਂ ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ।', 'The driver is running late. You can ask for another one.'], rematch: ['दूसरा चालक मांगें', 'ਦੂਜਾ ਚਾਲਕ ਮੰਗੋ', 'Get another driver'],
@@ -62,7 +64,7 @@ const T = {
   done_today: ['आज की सवारी', 'ਅੱਜ ਦੀਆਂ ਸਵਾਰੀਆਂ', 'Rides today'], my_route: ['आपका मार्ग', 'ਤੁਹਾਡਾ ਰੂਟ', 'Your route'], any_route: ['सभी मार्ग', 'ਸਾਰੇ ਰੂਟ', 'All routes'],
   new_ride: ['नई सवारी', 'ਨਵੀਂ ਸਵਾਰੀ', 'New ride'], accept: ['हां, मैं आ रहा/रही हूं', 'ਹਾਂ, ਮੈਂ ਆ ਰਿਹਾ/ਰਹੀ ਹਾਂ', 'Yes, I am coming'], decline: ['नहीं', 'ਨਹੀਂ', 'No'],
   go_pick: ['यात्री को लेने जाएं', 'ਯਾਤਰੀ ਨੂੰ ਲੈਣ ਜਾਓ', 'Go to the pilgrim'], open_map: ['नक्शा खोलें', 'ਨਕਸ਼ਾ ਖੋਲ੍ਹੋ', 'Open map'], call_pilgrim: ['यात्री को फोन करें', 'ਯਾਤਰੀ ਨੂੰ ਫ਼ੋਨ ਕਰੋ', 'Call pilgrim'],
-  reached: ['मैं पहुंच गया/गई', 'ਮੈਂ ਪਹੁੰਚ ਗਿਆ/ਗਈ', 'I have reached'], ask_code: ['यात्री से 4 अंकों का कोड पूछें', 'ਯਾਤਰੀ ਤੋਂ 4 ਅੰਕਾਂ ਦਾ ਕੋਡ ਪੁੱਛੋ', 'Ask the pilgrim for the 4-digit code'],
+  reached: ['मैं पहुंच गया/गई', 'ਮੈਂ ਪਹੁੰਚ ਗਿਆ/ਗਈ', 'I have reached'], ask_code: ['यात्री से 4 अंकों का OTP पूछें', 'ਯਾਤਰੀ ਤੋਂ 4 ਅੰਕਾਂ ਦਾ OTP ਪੁੱਛੋ', 'Ask the passenger for the 4-digit OTP'],
   start: ['सवारी शुरू करें', 'ਸਵਾਰੀ ਸ਼ੁਰੂ ਕਰੋ', 'Start ride'], absent: ['यात्री नहीं मिला', 'ਯਾਤਰੀ ਨਹੀਂ ਮਿਲਿਆ', 'Pilgrim not found'], absent_in: ['यात्री न मिले तो {n} मिनट प्रतीक्षा करें', 'ਯਾਤਰੀ ਨਾ ਮਿਲੇ ਤਾਂ {n} ਮਿੰਟ ਉਡੀਕ ਕਰੋ', 'If the pilgrim is not there, wait {n} minutes'],
   problem: ['वाहन खराब या रास्ता बंद', 'ਵਾਹਨ ਖ਼ਰਾਬ ਜਾਂ ਰਸਤਾ ਬੰਦ', 'Breakdown or road closed'], confirm_tap: ['पक्का करने के लिए दोबारा दबाएं', 'ਪੱਕਾ ਕਰਨ ਲਈ ਦੁਬਾਰਾ ਦਬਾਓ', 'Tap again to confirm'],
   drive_to: ['यहां पहुंचाएं', 'ਇੱਥੇ ਪਹੁੰਚਾਓ', 'Take them to'], finish: ['सवारी पूरी हुई', 'ਸਵਾਰੀ ਪੂਰੀ ਹੋਈ', 'Ride complete'], needs_help: ['बुजुर्ग या दिव्यांग यात्री, बैठने में मदद करें', 'ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ, ਬੈਠਣ ਵਿੱਚ ਮਦਦ ਕਰੋ', 'Elderly or disabled pilgrim, please help them board'],
@@ -77,11 +79,14 @@ const T = {
   e_blocked: ['इस नंबर से बुकिंग बंद है। नियंत्रण कक्ष से बात करें।', 'ਇਸ ਨੰਬਰ ਤੋਂ ਬੁਕਿੰਗ ਬੰਦ ਹੈ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Booking is blocked for this number. Speak to the control room.'], e_too_late: ['यह बुकिंग अब नहीं बदली जा सकती।', 'ਇਹ ਬੁਕਿੰਗ ਹੁਣ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।', 'This booking can no longer be changed.'], e_not_late: ['चालक अभी समय पर है।', 'ਚਾਲਕ ਹਾਲੇ ਸਮੇਂ ਤੇ ਹੈ।', 'The driver is still on time.'],
   e_bad_login: ['नंबर या पिन गलत है।', 'ਨੰਬਰ ਜਾਂ ਪਿੰਨ ਗ਼ਲਤ ਹੈ।', 'The login details are wrong.'], e_locked: ['बहुत बार गलत लिखा गया। 15 मिनट बाद कोशिश करें।', 'ਬਹੁਤ ਵਾਰ ਗ਼ਲਤ ਲਿਖਿਆ ਗਿਆ। 15 ਮਿੰਟ ਬਾਅਦ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'Too many wrong tries. Try again in 15 minutes.'],
   e_offer_gone: ['यह सवारी अब आपके पास नहीं है।', 'ਇਹ ਸਵਾਰੀ ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ਨਹੀਂ ਹੈ।', 'This ride is no longer with you.'], e_need_gps: ['फोन की लोकेशन चालू करें, फिर दबाएं।', 'ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਦਬਾਓ।', 'Turn on phone location, then press again.'], e_too_far: ['आप अभी स्थान से दूर हैं। वहां पहुंचकर दबाएं।', 'ਤੁਸੀਂ ਹਾਲੇ ਥਾਂ ਤੋਂ ਦੂਰ ਹੋ। ਉੱਥੇ ਪਹੁੰਚ ਕੇ ਦਬਾਓ।', 'You are still far from the stop. Press when you are there.'],
-  e_bad_code: ['कोड गलत है।', 'ਕੋਡ ਗ਼ਲਤ ਹੈ।', 'The code is wrong.'], e_code_locked: ['कोड 5 बार गलत हुआ। नियंत्रण कक्ष से बात करें।', 'ਕੋਡ 5 ਵਾਰ ਗ਼ਲਤ ਹੋਇਆ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Wrong code 5 times. Speak to the control room.'], e_wait_more: ['अभी थोड़ी और प्रतीक्षा करें।', 'ਹਾਲੇ ਥੋੜ੍ਹੀ ਹੋਰ ਉਡੀਕ ਕਰੋ।', 'Please wait a little longer.'], e_finish_ride: ['पहले यह सवारी पूरी करें।', 'ਪਹਿਲਾਂ ਇਹ ਸਵਾਰੀ ਪੂਰੀ ਕਰੋ।', 'Finish this ride first.'],
+  e_bad_code: ['OTP गलत है।', 'OTP ਗ਼ਲਤ ਹੈ।', 'The OTP is wrong.'], e_not_onboard: ['यह सवारी पहले ही पूरी हो चुकी है।', 'ਇਹ ਸਵਾਰੀ ਪਹਿਲਾਂ ਹੀ ਪੂਰੀ ਹੋ ਚੁੱਕੀ ਹੈ।', 'This ride is already closed.'], e_bad_demo: ['यह डेमो कोड नहीं मिला। पहले फोन पर दिख रहा कोड लिखें।', 'ਇਹ ਡੈਮੋ ਕੋਡ ਨਹੀਂ ਮਿਲਿਆ। ਪਹਿਲੇ ਫ਼ੋਨ ਤੇ ਦਿਖ ਰਿਹਾ ਕੋਡ ਲਿਖੋ।', 'That demo code was not found. Type the code shown on the first phone.'], e_demo_full: ['आज के डेमो पूरे हो गए। कल फिर कोशिश करें।', 'ਅੱਜ ਦੇ ਡੈਮੋ ਪੂਰੇ ਹੋ ਗਏ। ਕੱਲ੍ਹ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'Today\'s demonstrations are used up. Try again tomorrow.'], e_code_locked: ['OTP 5 बार गलत हुआ। नियंत्रण कक्ष से बात करें।', 'OTP 5 ਵਾਰ ਗ਼ਲਤ ਹੋਇਆ। ਕੰਟਰੋਲ ਰੂਮ ਨਾਲ ਗੱਲ ਕਰੋ।', 'Wrong OTP 5 times. Speak to the control room.'], e_wait_more: ['अभी थोड़ी और प्रतीक्षा करें।', 'ਹਾਲੇ ਥੋੜ੍ਹੀ ਹੋਰ ਉਡੀਕ ਕਰੋ।', 'Please wait a little longer.'], e_finish_ride: ['पहले यह सवारी पूरी करें।', 'ਪਹਿਲਾਂ ਇਹ ਸਵਾਰੀ ਪੂਰੀ ਕਰੋ।', 'Finish this ride first.'],
   e_network: ['नेटवर्क नहीं मिला। दोबारा कोशिश करें।', 'ਨੈੱਟਵਰਕ ਨਹੀਂ ਮਿਲਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'No network. Please try again.'], e_other: ['काम नहीं हुआ। दोबारा कोशिश करें।', 'ਕੰਮ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'That did not work. Please try again.'],
 };
 const LANGS = ['hi', 'pa', 'en'];
-const store = { get(k) { try { return JSON.parse(localStorage.getItem('pp_' + k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('pp_' + k) : localStorage.setItem('pp_' + k, JSON.stringify(v)); } catch { } } };
+// ?demo=CODE turns the passenger and driver pages into the two halves of one demonstration ride. Its data is kept apart.
+const DEMO = (/^[A-Z2-9]{6}$/.exec((new URLSearchParams(location.search).get('demo') || '').toUpperCase()) || [])[0];
+const box = k => (DEMO && k !== 'lang' ? 'pp_' + DEMO + '_' : 'pp_') + k;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(box(k))); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(box(k)) : localStorage.setItem(box(k), JSON.stringify(v)); } catch { } } };
 let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : 'hi';
 const t = (k, v = {}) => (T[k] ? T[k][LANGS.indexOf(lang)] : k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const $ = s => document.querySelector(s);
@@ -91,10 +96,12 @@ const esc = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(esc).join(''
 const html = (a, ...v) => new Safe(a.reduce((o, s, i) => o + esc(v[i - 1]) + s));
 const put = (el, h) => { const s = String(h); if (el._h !== s) { el._h = s; el.innerHTML = s; return true; } return false; };
 const time = x => x ? new Date(x).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : '';
+const plate = v => v.startsWith('DEMO') ? 'DEMO' : v;
 const mapUrl = s => 'https://www.google.com/maps/search/?api=1&query=' + (s.lat != null ? s.lat + ',' + s.lng : encodeURIComponent(s.map || s.en));
 
 async function rpc(fn, args = {}) {
   if (window.DEMO_RPC) return window.DEMO_RPC(fn, args);
+  if (DEMO && fn === 'p_info') { fn = 'p_demo_info'; args = { code: DEMO }; }
   const C = window.CONFIG, ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000); let r, body;
   try {
     r = await fetch(C.apiUrl + '/rest/v1/rpc/' + fn, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', ...(C.apiKey && { apikey: C.apiKey }) }, body: JSON.stringify(args) });
@@ -114,7 +121,7 @@ function sure(btn, label) { if (btn.dataset.sure) return true; btn.dataset.sure 
 function poll(f, ms) { let busy = false; const go = async () => { if (busy) return; busy = true; try { await f(); $('#offline').hidden = true; } catch (e) { if (e.key === 'network') $('#offline').hidden = false; else onError(e); } finally { busy = false; } }; go(); setInterval(go, ms); document.addEventListener('visibilitychange', () => document.hidden || go()); return go; }
 function i18n(redraw) {
   const paint = () => { document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); document.querySelectorAll('[data-owner]').forEach(e => e.textContent = CONFIG.owner[lang]); };
-  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); paint(); redraw(); }); paint();
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); paint(); redraw(); document.dispatchEvent(new Event('lang')); }); paint();
 }
 
 // ---- where this phone is
@@ -131,5 +138,10 @@ const geo = {
     if (!this.pos) this.set('asking'); this.watch = navigator.geolocation.watchPosition(p => this.got(p), e => this.lost(e), { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
   },
   stop() { if (this.watch != null) navigator.geolocation.clearWatch(this.watch); this.watch = null; },
-  fresh(age) { if (this.pos && Date.now() - this.pos.at < age) return Promise.resolve(this.pos); if (!navigator.geolocation) return Promise.resolve(null); return new Promise(ok => navigator.geolocation.getCurrentPosition(p => ok(this.got(p)), e => { this.lost(e); ok(null); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 })); },
+  fresh(age) { if (this.pos && Date.now() - this.pos.at < age) return Promise.resolve(this.pos); if (!navigator.geolocation) return Promise.resolve(null); const recent = () => this.pos && Date.now() - this.pos.at < 90000 ? this.pos : null;
+    // A phone lying still can take long to answer; after 4 seconds a position from the last minute and a half will do.
+    return new Promise(ok => { setTimeout(() => recent() && ok(recent()), 4000); navigator.geolocation.getCurrentPosition(p => ok(this.got(p)), e => { this.lost(e); ok(recent()); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }); }); },
 };
+// A short two-note chime; needs one earlier tap on the page, which every flow has.
+let bell; addEventListener('pointerdown', () => { try { bell ||= new AudioContext(); bell.resume(); } catch { } }, { passive: true });
+function chime() { if (!bell || bell.state !== 'running') return; [[660, 0], [990, .16]].forEach(([f, d]) => { const o = bell.createOscillator(), g = bell.createGain(), a = bell.currentTime + d; o.frequency.value = f; g.gain.setValueAtTime(.22, a); g.gain.exponentialRampToValueAtTime(.001, a + .7); o.connect(g).connect(bell.destination); o.start(a); o.stop(a + .7); }); }

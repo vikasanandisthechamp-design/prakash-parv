@@ -1,5 +1,5 @@
 'use strict';
-let info = null, me = null, token = store.get('driver'), audio = null, lock = null, skew = 0, rung = null;
+let info = null, me = null, token = store.get('driver'), audio = null, lock = null, skew = 0, rung = null, ending = false;
 const stop = id => info.stops.find(s => s.id === id), label = x => x ? x[lang] : '';
 const now = () => Date.now() + skew;
 onError = e => { if (e.key === 'signed_out') { token = null; me = null; store.set('driver', null); draw(); } else toast(errText(e)); };
@@ -11,16 +11,16 @@ function ring() {
 // Sound and staying awake both need a tap first, so they start with "Start duty".
 async function wake() { try { audio ||= new AudioContext(); audio.resume(); } catch { } try { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); } catch { } }
 const here = () => geo.pos && Date.now() - geo.pos.at < 60000 ? { lat: geo.pos.lat, lng: geo.pos.lng } : { lat: null, lng: null };
-function set(v) { if (v.error) throw Object.assign(new Error(v.error), { key: v.error }); me = v; skew = Date.parse(v.now) - Date.now(); if (v.on_duty || v.booking) geo.start(); else geo.stop(); const b = v.booking; if (b?.status === 'offered' && rung !== b.id + b.offered_at) { rung = b.id + b.offered_at; ring(); } draw(); }
+function set(v) { if (v.error) throw Object.assign(new Error(v.error), { key: v.error }); const had = me?.booking?.status; me = v; skew = Date.parse(v.now) - Date.now(); if (v.on_duty || v.booking) geo.start(); else geo.stop(); const b = v.booking; if (had === 'onboard' && !b && !ending) { chime(); toast(t('closed_by_p'), false); } if (window.sim) sim.follow(v, stop); if (b?.status === 'offered' && rung !== b.id + b.offered_at) { rung = b.id + b.offered_at; ring(); } draw(); }
 
 const leg = (k, s, d) => html`<div class="leg"><small>${t(k)}</small><b>${label(s)}</b>${d != null ? html`<span>${t('away', { d: far(d) })}</span>` : ''}</div>`;
 function draw() {
   $('#login').hidden = !!token; const el = $('#job'); if (!token || !me || !info) return put(el, '');
-  $('#mode').hidden = info.mode === 'live'; $('#mode .wrap').textContent = t(info.mode === 'paused' ? 'paused_strip' : 'trial');
+  $('#mode').hidden = info.mode === 'live' && !DEMO; $('#mode .wrap').textContent = t(DEMO ? 'demo_strip' : info.mode === 'paused' ? 'paused_strip' : 'trial');
   const b = me.booking, extra = b && html`<p><b>${t(b.party === 1 ? 'person' : 'persons', { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t('needs_help')}</p>` : ''}`; let h;
   if (b?.status === 'offered') h = html`<section class="offer"><h2>${t('new_ride')}<span id="left"></span></h2>${leg('from', stop(b.from), away(stop(b.from)))}${leg('to', stop(b.to))}${extra}<button class="btn ok big wide" data-do="yes">${t('accept')}</button><button class="btn wide" data-do="no">${t('decline')}</button></section>`;
   else if (b) {
-    const s = b.status, call = html`<a class="btn" href="tel:+91${b.phone}">${t('call_pilgrim')} ${b.phone}</a>`;
+    const s = b.status, call = DEMO ? '' : html`<a class="btn" href="tel:+91${b.phone}">${t('call_pilgrim')} ${b.phone}</a>`;
     h = html`<section class="job"><h2>${s === 'onboard' ? t('drive_to') : s === 'arrived' ? t('ask_code') : t('go_pick')}</h2>
     ${s === 'onboard' ? leg('to', stop(b.to), away(stop(b.to))) : html`${leg('from', stop(b.from), s === 'accepted' ? away(stop(b.from)) : null)}<p class="trip">${b.name}</p>`}${extra}
     ${s === 'accepted' ? html`<div class="acts">${stop(b.from).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.from))}">${t('open_map')}</a>` : ''}${call}</div><button class="btn main big wide" data-do="reached">${t('reached')}</button>` : ''}
@@ -30,7 +30,7 @@ function draw() {
   } else h = html`<section class="duty ${me.on_duty ? 'on' : ''}"><p class="state">${t(me.on_duty ? 'is_on' : 'is_off')}</p>${me.on_duty ? html`<p>${t('wait_ride')}</p>` : me.missed >= 3 ? html`<p class="warn">${t('missed')}</p>` : ''}<button class="btn big ${me.on_duty ? '' : 'ok'}" data-do="duty">${t(me.on_duty ? 'off_duty' : 'on_duty')}</button></section>`;
   const r = info.routes.find(x => x.id === me.route), code = $('#code')?.value;
   const blind = me.on_duty && geo.state !== 'asking' && here().lat == null;
-  if (put(el, html`${blind ? html`<p class="warn">${t('d_nogps')}</p>` : ''}${h}<div class="stats"><span><span class="plate">${me.vehicle}</span> ${me.name}</span><span>${t('done_today')}: <b>${me.done}</b></span></div><p class="hint">${t('my_route')}: ${r ? label(r) : t('any_route')}. ${me.helpline ? html`${t('control')}: <a href="tel:${me.helpline}">${me.helpline}</a>` : ''}</p>${me.on_duty || b ? '' : html`<button class="btn quiet" data-do="logout">${t('logout')}</button>`}`) && code && $('#code')) $('#code').value = code;
+  if (put(el, html`${blind ? html`<p class="warn">${t('d_nogps')}</p>` : ''}${h}<div class="stats"><span><span class="plate">${plate(me.vehicle)}</span> ${me.name}</span><span>${t('done_today')}: <b>${me.done}</b></span></div><p class="hint">${t('my_route')}: ${r ? label(r) : t('any_route')}. ${me.helpline ? html`${t('control')}: <a href="tel:${me.helpline}">${me.helpline}</a>` : ''}</p>${window.sim ? sim.bar() : ''}${me.on_duty || b || DEMO ? '' : html`<button class="btn quiet" data-do="logout">${t('logout')}</button>`}`) && code && $('#code')) $('#code').value = code;
   clock(); drawMap();
 }
 // The driver sees the way inside this page, because leaving it for another app stops the live position.
@@ -51,11 +51,11 @@ $('#login').onsubmit = e => {
   });
 };
 $('#job').onclick = e => {
-  const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do, booking = me.booking?.id;
+  const b = e.target.closest('[data-do]'); if (!b) return; if (b.dataset.do === 'sim') { sim.toggle(); return draw(); } const k = b.dataset.do, booking = me.booking?.id;
   if (['absent', 'release'].includes(k) && !sure(b, t('confirm_tap'))) return;
   if (k === 'logout') { token = me = null; store.set('driver', null); return draw(); }
   if (k === 'finish') { const d = away(stop(me.booking.to)); if (d > 400 && !sure(b, t('not_drop', { d: far(d) }))) return; }
-  if (k === 'duty') wake();
+  if (k === 'duty') wake(); ending = k === 'finish';
   act(b, async () => set(await ({
     duty: async () => { if (me.on_duty) return rpc('d_duty', { token, on_duty: false }); if (!await geo.fresh(20000)) throw Object.assign(new Error('gps'), { key: 'need_gps' }); return rpc('d_duty', { token, on_duty: true, ...here() }); }, yes: () => rpc('d_respond', { token, booking, accept: true }), no: () => rpc('d_respond', { token, booking, accept: false }),
     reached: async () => { await geo.fresh(10000); return rpc('d_arrived', { token, booking, ...here() }); }, start: () => rpc('d_start', { token, booking, code: $('#code').value }), finish: () => rpc('d_finish', { token, booking, ...here() }),
@@ -64,5 +64,6 @@ $('#job').onclick = e => {
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me?.on_duty) wake(); });
 geo.change = draw; i18n(draw); draw(); setInterval(clock, 1000);
-poll(async () => { info = await rpc('p_info'); draw(); }, 30000);
-poll(async () => { if (token && !document.querySelector('#job button:disabled')) { if (me?.on_duty) geo.fresh(20000); const k = token, v = await rpc('d_poll', { token, ...here() }); if (k === token) set(v); } }, 4000);
+if (DEMO) { document.body.classList.add('demo'); if (!token) location.replace('demo.html#' + DEMO); }
+poll(async () => { info = await rpc('p_info'); if (window.sim) sim.setup(info); draw(); }, 30000);
+poll(async () => { if (token && (!DEMO || info) && !document.querySelector('#job button:disabled')) { if (me?.on_duty) geo.fresh(20000); const k = token, v = await rpc('d_poll', { token, ...here() }); if (k === token) set(v); } }, DEMO ? 1500 : 4000);

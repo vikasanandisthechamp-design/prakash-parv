@@ -13,12 +13,4 @@ window.CONFIG = {
     { img: 'https://betastate.bihar.gov.in/file_2/FileUpload/2026/Apr/16-Apr-2026/Slider/134207909393459714.jpeg', page: 'https://betastate.bihar.gov.in/iprdwebsite/default.aspx', source: 'IPRD, Government of Bihar',
       hi: ['श्री सम्राट चौधरी', 'माननीय मुख्यमंत्री, बिहार'], pa: ['ਸ਼੍ਰੀ ਸਮਰਾਟ ਚੌਧਰੀ', 'ਮਾਣਯੋਗ ਮੁੱਖ ਮੰਤਰੀ, ਬਿਹਾਰ'], en: ['Shri Samrat Choudhary', "Hon'ble Chief Minister, Bihar"] },
   ],
-  // From press reports up to 24 Dec 2026. The administration should confirm before launch.
-  programme: [
-    { d: '9–16', hi: 'मुख्य समारोह, तख्त श्री हरिमंदिर जी', pa: 'ਮੁੱਖ ਸਮਾਗਮ, ਤਖ਼ਤ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਜੀ', en: 'Main celebrations, Takht Sri Harmandir Ji' },
-    { d: '9–10', hi: 'अंतरराष्ट्रीय सिख सम्मेलन, ज्ञान भवन', pa: 'ਅੰਤਰਰਾਸ਼ਟਰੀ ਸਿੱਖ ਸੰਮੇਲਨ, ਗਿਆਨ ਭਵਨ', en: 'International Sikh conference, Gyan Bhawan' },
-    { d: '10', hi: 'सभ्याचार कार्यक्रम, गांधी मैदान', pa: 'ਸੱਭਿਆਚਾਰਕ ਪ੍ਰੋਗਰਾਮ, ਗਾਂਧੀ ਮੈਦਾਨ', en: 'Sabhyachar cultural programme, Gandhi Maidan' },
-    { d: '15', hi: 'ड्रोन शो, कंगन घाट', pa: 'ਡਰੋਨ ਸ਼ੋਅ, ਕੰਗਣ ਘਾਟ', en: 'Drone show, Kangan Ghat' },
-    { d: '16', hi: 'आतिशबाजी, तड़के', pa: 'ਆਤਿਸ਼ਬਾਜ਼ੀ, ਤੜਕੇ', en: 'Fireworks, early hours' },
-  ],
 };
