@@ -1,5 +1,6 @@
 'use strict';
 let info = null, me = null, token = store.get('driver'), audio = null, lock = null, skew = 0, rung = null, ending = false;
+document.documentElement.style.overflowAnchor = 'none'; // each step starts at the top, with the map in view
 const stop = id => info.stops.find(s => s.id === id), label = x => x ? x[lang] : '';
 const now = () => Date.now() + skew;
 onError = e => { if (e.key === 'signed_out') { token = null; me = null; store.set('driver', null); draw(); } else toast(errText(e)); };
@@ -11,7 +12,7 @@ function ring() {
 // Sound and staying awake both need a tap first, so they start with "Start duty".
 async function wake() { try { audio ||= new AudioContext(); audio.resume(); } catch { } try { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); } catch { } }
 const here = () => geo.pos && Date.now() - geo.pos.at < 60000 ? { lat: geo.pos.lat, lng: geo.pos.lng } : { lat: null, lng: null };
-function set(v) { if (v.error) throw Object.assign(new Error(v.error), { key: v.error }); const had = me?.booking?.status; me = v; skew = Date.parse(v.now) - Date.now(); if (v.on_duty || v.booking) geo.start(); else geo.stop(); const b = v.booking; if (had === 'onboard' && !b && !ending) { chime(); toast(t('closed_by_p'), false); } if (window.sim) sim.follow(v, stop); if (b?.status === 'offered' && rung !== b.id + b.offered_at) { rung = b.id + b.offered_at; ring(); } draw(); }
+function set(v) { if (v.error) throw Object.assign(new Error(v.error), { key: v.error }); const had = me?.booking?.status; me = v; skew = Date.parse(v.now) - Date.now(); if (v.on_duty || v.booking) geo.start(); else geo.stop(); const b = v.booking; if (had === 'onboard' && !b && !ending) { chime(); toast(t('closed_by_p'), false); } if (window.sim) sim.follow(v, stop); if (b?.status === 'offered' && rung !== b.id + b.offered_at) { rung = b.id + b.offered_at; ring(); } draw(); if (had !== b?.status) scrollTo({ top: 0 }); }
 
 const leg = (k, s, d) => html`<div class="leg"><small>${t(k)}</small><b>${label(s)}</b>${d != null ? html`<span>${t('away', { d: far(d) })}</span>` : ''}</div>`;
 function draw() {

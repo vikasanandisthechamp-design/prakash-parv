@@ -19,7 +19,7 @@ const T = {
   name: ['आपका नाम', 'ਤੁਹਾਡਾ ਨਾਮ', 'Your name'], phone: ['मोबाइल नंबर', 'ਮੋਬਾਈਲ ਨੰਬਰ', 'Mobile number'],
   privacy: ['नाम और नंबर केवल आपके चालक और नियंत्रण कक्ष को दिखेगा। आपकी लोकेशन सहेजी नहीं जाती, केवल पिकअप स्थान से दूरी सहेजी जाती है।', 'ਨਾਮ ਅਤੇ ਨੰਬਰ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚਾਲਕ ਅਤੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਦਿਖੇਗਾ। ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾਂਦੀ, ਸਿਰਫ਼ ਪਿਕਅੱਪ ਥਾਂ ਤੋਂ ਦੂਰੀ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।', 'Only your driver and the control room see your name and number. Your location is not stored, only how far you were from the pickup point.'],
   book_btn: ['सवारी बुक करें', 'ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book ride'], another: ['एक और सवारी बुक करें', 'ਇੱਕ ਹੋਰ ਸਵਾਰੀ ਬੁੱਕ ਕਰੋ', 'Book another ride'],
-  drivers_now: ['इस मार्ग पर अभी {n} चालक ड्यूटी पर हैं', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ {n} ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹਨ', '{n} drivers on duty on this route now'],
+  drivers_now: ['इस मार्ग पर अभी {n} चालक ड्यूटी पर हैं', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ {n} ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹਨ', 'Drivers on duty on this route now: {n}'],
   no_drivers: ['इस मार्ग पर अभी कोई चालक ड्यूटी पर नहीं है। बुक करने पर आप कतार में रहेंगे।', 'ਇਸ ਰੂਟ ਤੇ ਹੁਣ ਕੋਈ ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਨਹੀਂ। ਬੁੱਕ ਕਰਨ ਤੇ ਤੁਸੀਂ ਕਤਾਰ ਵਿੱਚ ਰਹੋਗੇ।', 'No driver is on duty on this route now. You will wait in the queue if you book.'],
   draft: ['प्रस्तावित मार्ग, प्रशासन की पुष्टि बाकी', 'ਪ੍ਰਸਤਾਵਿਤ ਰੂਟ, ਪ੍ਰਸ਼ਾਸਨ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ', 'Proposed route, not yet confirmed by the administration'],
   closed: ['बंद', 'ਬੰਦ', 'Closed'], routes_head: ['निःशुल्क मार्ग', 'ਮੁਫ਼ਤ ਰੂਟ', 'Free routes'],
