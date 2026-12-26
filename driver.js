@@ -24,7 +24,7 @@ function draw() {
     h = html`<section class="job"><h2>${s === 'onboard' ? t('drive_to') : s === 'arrived' ? t('ask_code') : t('go_pick')}</h2>
     ${s === 'onboard' ? leg('to', stop(b.to), away(stop(b.to))) : html`${leg('from', stop(b.from), s === 'accepted' ? away(stop(b.from)) : null)}<p class="trip">${b.name}</p>`}${extra}
     ${s === 'accepted' ? html`<div class="acts">${stop(b.from).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.from))}">${t('open_map')}</a>` : ''}${call}</div><button class="btn main big wide" data-do="reached">${t('reached')}</button>` : ''}
-    ${s === 'arrived' ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t('ask_code')}"><button class="btn main big wide" data-do="start">${t('start')}</button><div class="acts">${call}</div><p class="hint" id="wait"></p><button class="btn" id="absent" data-do="absent" hidden>${t('absent')}</button>` : ''}
+    ${s === 'arrived' ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t('ask_code')}"><div class="acts">${call}</div><p class="hint" id="wait"></p><button class="btn" id="absent" data-do="absent" hidden>${t('absent')}</button>` : ''}
     ${s === 'onboard' ? html`${stop(b.to).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.to))}">${t('open_map')}</a>` : ''}<button class="btn ok big wide" data-do="finish">${t('finish')}</button>` : html`<button class="btn quiet" data-do="release">${t('problem')}</button>`}
     <p class="hint on">${t('d_share')}</p><p class="hint">${t('no_fare')}</p></section>`;
   } else h = html`<section class="duty ${me.on_duty ? 'on' : ''}"><p class="state">${t(me.on_duty ? 'is_on' : 'is_off')}</p>${me.on_duty ? html`<p>${t('wait_ride')}</p>` : me.missed >= 3 ? html`<p class="warn">${t('missed')}</p>` : ''}<button class="btn big ${me.on_duty ? '' : 'ok'}" data-do="duty">${t(me.on_duty ? 'off_duty' : 'on_duty')}</button></section>`;
@@ -58,10 +58,12 @@ $('#job').onclick = e => {
   if (k === 'duty') wake(); ending = k === 'finish';
   act(b, async () => set(await ({
     duty: async () => { if (me.on_duty) return rpc('d_duty', { token, on_duty: false }); if (!await geo.fresh(20000)) throw Object.assign(new Error('gps'), { key: 'need_gps' }); return rpc('d_duty', { token, on_duty: true, ...here() }); }, yes: () => rpc('d_respond', { token, booking, accept: true }), no: () => rpc('d_respond', { token, booking, accept: false }),
-    reached: async () => { await geo.fresh(10000); return rpc('d_arrived', { token, booking, ...here() }); }, start: () => rpc('d_start', { token, booking, code: $('#code').value }), finish: () => rpc('d_finish', { token, booking, ...here() }),
+    reached: async () => { await geo.fresh(10000); return rpc('d_arrived', { token, booking, ...here() }); }, finish: () => rpc('d_finish', { token, booking, ...here() }),
     absent: () => rpc('d_absent', { token, booking }), release: () => rpc('d_release', { token, booking }),
   })[k]()));
 };
+// Four digits are enough: no button to find. A wrong OTP empties the box.
+$('#job').addEventListener('input', e => { const c = e.target; if (c.id !== 'code' || !/^\d{4}$/.test(c.value.trim())) return; const booking = me.booking?.id, code = c.value.trim(); c.disabled = true; act(null, async () => { try { set(await rpc('d_start', { token, booking, code })); } finally { if (c.isConnected) { c.value = ''; c.disabled = false; c.focus(); } } }); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me?.on_duty) wake(); });
 geo.change = draw; i18n(draw); draw(); setInterval(clock, 1000);
 if (DEMO) { document.body.classList.add('demo'); if (!token) location.replace('demo.html#' + DEMO); }

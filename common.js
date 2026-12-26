@@ -1,5 +1,7 @@
 'use strict';
 const T = {
+  demo_again: ['डेमो फिर से शुरू करें', 'ਡੈਮੋ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ', 'Start the demo again'], pair_here: ['इसी फोन पर नए टैब में खोलें', 'ਇਸੇ ਫ਼ੋਨ ਤੇ ਨਵੇਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ', 'Or open it here in a new tab'],
+  pair_how_t: ['दूसरे फोन के कैमरे से यह कोड स्कैन करें। वह नियंत्रण कक्ष बन जाएगा।', 'ਦੂਜੇ ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਨਾਲ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਉਹ ਕੰਟਰੋਲ ਰੂਮ ਬਣ ਜਾਵੇਗਾ।', 'Scan this with the second phone’s camera. That phone becomes the control room.'], pair_wait_t: ['नियंत्रण कक्ष के जुड़ने का इंतजार', 'ਕੰਟਰੋਲ ਰੂਮ ਦੇ ਜੁੜਨ ਦੀ ਉਡੀਕ', 'Waiting for the control room to connect'], demo_linked_t: ['नियंत्रण कक्ष जुड़ गया। अब अनुरोध भेजें।', 'ਕੰਟਰੋਲ ਰੂਮ ਜੁੜ ਗਿਆ। ਹੁਣ ਬੇਨਤੀ ਭੇਜੋ।', 'The control room is connected. Now send a request.'],
   demo_strip: ['दो फोन का डेमो। असली बुकिंग नहीं।', 'ਦੋ ਫ਼ੋਨਾਂ ਦਾ ਡੈਮੋ। ਅਸਲ ਬੁਕਿੰਗ ਨਹੀਂ।', 'Two-phone demo. Not a real booking.'], demo_linked: ['दूसरा फोन जुड़ गया, चालक ड्यूटी पर है।', 'ਦੂਜਾ ਫ਼ੋਨ ਜੁੜ ਗਿਆ, ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹੈ।', 'Second phone connected. The driver is on duty.'],
   sim_on: ['गाड़ी अपने आप चलती दिखेगी (डेमो)', 'ਗੱਡੀ ਆਪਣੇ ਆਪ ਚੱਲਦੀ ਦਿਖੇਗੀ (ਡੈਮੋ)', 'The drive is simulated for this demo'], sim_off: ['इस फोन की असली लोकेशन चल रही है', 'ਇਸ ਫ਼ੋਨ ਦੀ ਅਸਲ ਲੋਕੇਸ਼ਨ ਚੱਲ ਰਹੀ ਹੈ', 'Using this phone\'s real location'], sim_real: ['असली GPS लगाएं', 'ਅਸਲ GPS ਲਗਾਓ', 'Use real GPS'], sim_fake: ['डेमो ड्राइव लगाएं', 'ਡੈਮੋ ਡਰਾਈਵ ਲਗਾਓ', 'Simulate the drive'],
   title: ['प्रकाश पर्व निःशुल्क सवारी', 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮੁਫ਼ਤ ਸਵਾਰੀ', 'Prakash Parv free rides'],
