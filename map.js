@@ -30,7 +30,7 @@ const live = {
     }
     for (const id of Object.keys(this.marks)) if (!seen.has(id)) this.drop(id);
     const auto = points.find(p => p.kind === 'auto'), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
-    if (key !== this.key || lost) { this.key = key; this.map.invalidateSize(); this.map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])).pad(.2), { maxZoom: 16, animate: false }); }
+    if (key !== this.key || lost) { this.key = key; this.map.invalidateSize(); this.map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false }); }
   },
   // Where the e-rickshaw has already been on this leg.
   track(key, p) { const k = this.trail ||= { key: '', at: [] }; if (k.key !== key) { k.key = key; k.at = []; } if (p.lat == null) return; const l = k.at.at(-1); if (!l || l[0] !== p.lat || l[1] !== p.lng) k.at.push([p.lat, p.lng]); if (this.map) { this.path ||= L.polyline([], { color: '#f26a00', weight: 5, opacity: .8, interactive: false }).addTo(this.map); this.path.setLatLngs(k.at.slice(0, -1)); } },

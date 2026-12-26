@@ -40,7 +40,7 @@ function drawMap(all = info ? points() : []) {
   if (ride?.status === 'arrived') return live.hide(el); // the OTP matters now, not the map
   if (ride) { const go = stop(ride.status === 'onboard' ? ride.to : ride.from), d = ride.driver; live.track(ride.id + ride.status, d); return live.show(el, 'r' + ride.id + ride.status + (d.lat != null), [{ id: 'go', lat: go.lat, lng: go.lng, kind: 'stop', text: label(go) }, ...(ride.status === 'onboard' ? [] : me), ...(d.lat != null ? [{ id: 'auto', lat: d.lat, lng: d.lng, kind: 'auto', text: plate(d.vehicle) }] : [])]); }
   if ($('#form').hidden || !me.length || !all.length) return live.hide(el);
-  const near = all.slice(0, 4).filter((s, i) => !i || s.d < 5000); live.show(el, 'f' + here.map(s => s.id) + '/' + near[0].id, [...near.map(s => ({ id: 's' + s.id, lat: s.lat, lng: s.lng, kind: 'stop', text: label(s), radius: info.pickup_metres })), ...me]);
+  const near = all.slice(0, 4).filter((s, i) => !i || s.d < 5000); live.show(el, 'f' + here.map(s => s.id) + '/' + near[0].id, [...near.map((s, i) => ({ id: 's' + s.id, lat: s.lat, lng: s.lng, kind: 'stop', text: i ? '' : label(s), radius: info.pickup_metres })), ...me]);
 }
 function drawInfo() {
   if (!info) return;
