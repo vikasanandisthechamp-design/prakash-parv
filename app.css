@@ -2408,17 +2408,17 @@ td input {
     font-size: 16pt;
   }
 }
-.big {
+body.big {
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.big .top .wrap {
+body.big .top .wrap {
   max-width: none;
   padding-inline: 28px;
 }
-.big .top .acts {
+body.big .top .acts {
   flex-wrap: nowrap;
 }
 .pairs {
@@ -2486,7 +2486,7 @@ td input {
   opacity: .6;
 }
 @media (max-width:899px) {
-  .big {
+  body.big {
     height: auto;
     overflow: auto;
   }
@@ -2497,8 +2497,8 @@ td input {
     height: 640px;
     flex: none;
   }
-  .big .top .wrap,
-  .big .top .acts {
+  body.big .top .wrap,
+  body.big .top .acts {
     flex-wrap: wrap;
   }
 }

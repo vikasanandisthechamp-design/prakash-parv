@@ -217,7 +217,7 @@ document.querySelectorAll("[data-enter]").forEach((b) => b.onclick = () => {
   scrollTo({ top: 0, behavior: "instant" });
 });
 if (skip) enter();
-if (!DEMO) import(new URL("takht.js?v=7f31506b", document.baseURI)).then((m) => {
+if (!DEMO) import(new URL("takht.js?v=22f9894a", document.baseURI)).then((m) => {
   scene = m.start($("#scene"), "media/", { still: calm });
   if (!scene) throw 0;
   document.body.classList.add("lit");
