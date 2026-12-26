@@ -101,7 +101,7 @@ let scene = null; const calm = matchMedia('(prefers-reduced-motion: reduce)').ma
 function enter() { document.body.classList.add('in'); $('#gate').remove(); scene?.enter(); try { sessionStorage.setItem('pp_in', 1); } catch { } }
 document.querySelectorAll('[data-enter]').forEach(b => b.onclick = () => { document.querySelector(`[data-lang="${b.dataset.enter}"]`).click(); if (!store.get('mute')) sound(true); enter(); scrollTo({ top: 0, behavior: 'instant' }); });
 if (skip) enter();
-if (!DEMO) import(new URL('takht.js?v=1c5ca3b1', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); }).catch(() => document.body.classList.add('flat'));
+if (!DEMO) import(new URL('takht.js?v=2cfabdfe', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); }).catch(() => document.body.classList.add('flat'));
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#dock a,#links a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + (e.target.id === 'ride' ? 'top' : e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });
 document.addEventListener('lang', () => { draw(); drawInfoAgain(); }); const drawInfoAgain = () => { if (typeof drawInfo === 'function') { $('#routes')._h = null; drawInfo(); } document.querySelectorAll('#ride,#events,#help,#travel,#stay,#places').forEach(s => spy.observe(s)); };
 draw(); addEventListener('load', drawInfoAgain);

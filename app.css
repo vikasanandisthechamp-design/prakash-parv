@@ -1,5 +1,5 @@
 /* White page, dark blue words, saffron for what you press. The 3D Takht has its own arch and never sits behind text. */
-:root{color-scheme:light;--ink:#0e1d56;--text:#1d2747;--soft:#48527a;--blue:#12266b;--kesri:#ff9a1f;--deep:#a94300;--tint:#fff3e2;--line:#d9deee;--ok:#0b6b40;--bad:#b0162b;--r:16px;--w:1200px;--side:max(20px,calc((100vw - var(--w))/2));--glide:3s}
+:root{color-scheme:light;--ink:#0e1d56;--text:#1d2747;--soft:#48527a;--blue:#12266b;--kesri:#ff9a1f;--deep:#a94300;--tint:#fff3e2;--line:#d9deee;--ok:#0b6b40;--bad:#b0162b;--r:16px;--w:1200px;--side:max(20px,calc((100vw - var(--w))/2));--glide:4.2s}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--text);font:450 18px/1.55 "Anek Latin","Anek Devanagari","Anek Gurmukhi","Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidden]{display:none!important}button{font-family:inherit;color:inherit}

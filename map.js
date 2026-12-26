@@ -26,7 +26,7 @@ const live = {
       if (!m) {
         m = this.marks[p.id] = { look, pin: L.marker(at, { keyboard: false, zIndexOffset: p.kind === 'auto' ? 1000 : 0, icon: L.divIcon({ className: 'pin ' + p.kind, iconSize: null, html: String(html`<i>${p.kind === 'auto' ? new Safe(AUTO) : ''}</i>${p.text ? html`<b>${p.text}</b>` : ''}`) }) }).addTo(this.map) };
         if (p.radius) m.ring = L.circle(at, { radius: p.radius, color: '#14743c', weight: 2, fillOpacity: .12, interactive: false }).addTo(this.map);
-      } else if (!m.pin.getLatLng().equals(at)) { const e = m.pin.getElement(); e.classList.add('glide'); clearTimeout(m.stop); m.stop = setTimeout(() => e.classList.remove('glide'), DEMO ? 1700 : 3200); m.pin.setLatLng(at); m.ring?.setLatLng(at); }
+      } else if (!m.pin.getLatLng().equals(at)) { const e = m.pin.getElement(); e.classList.add('glide'); clearTimeout(m.stop); m.stop = setTimeout(() => e.classList.remove('glide'), DEMO ? 1700 : 4400); m.pin.setLatLng(at); m.ring?.setLatLng(at); }
     }
     for (const id of Object.keys(this.marks)) if (!seen.has(id)) this.drop(id);
     const auto = points.find(p => p.kind === 'auto'), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
