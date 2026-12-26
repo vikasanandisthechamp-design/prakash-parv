@@ -82,7 +82,7 @@ function drawRides() {
 }
 const save = () => store.set('tokens', tokens);
 async function refresh() { if (tokens.length) { const r = await rpc('p_status', { tokens }); rides = { ...rides, ...r }; drawRides(); } }
-async function loadInfo() { info = await rpc('p_info'); drawInfo(); drawRides(); }
+async function loadInfo() { info = await rpc('p_info'); drawInfo(); drawRides(); document.dispatchEvent(new Event('info')); }
 
 $('#from').onchange = $('#to').onchange = drawForm;
 $('#less').onclick = () => { party = Math.max(1, party - 1); drawForm(); }; $('#plus').onclick = () => { party = Math.min(info?.max_party || 4, party + 1); drawForm(); };

@@ -58,6 +58,8 @@ function draw() {
   const quick = ['events', 'help', 'travel', 'stay', 'langar', 'places', 'health', 'routes'];
   put($('#guide'), html`<nav class="wrap quick">${quick.map(k => html`<a href="#${k === 'routes' ? 'routes-at' : k}">${icon(k)}<b>${t('n_' + k)}</b><span>${t('q_' + k)}</span></a>`)}</nav>
   <section id="notes" hidden><div class="wrap"><h2>${t('notices')}</h2><ul class="notes"></ul></div></section>
+  <section class="tint" id="tent"></section>
+  <section id="near"></section>
   <section class="tint" id="events">${eventsView()}</section>
   <section id="help">${helpView()}</section>
   <section class="tint" id="travel"><div class="wrap">${items('arrive')}</div><div id="trains">${trainsView()}</div></section>
@@ -93,7 +95,7 @@ let scene = null; const calm = matchMedia('(prefers-reduced-motion: reduce)').ma
 function enter() { document.body.classList.add('in'); $('#gate').remove(); scene?.enter(); try { sessionStorage.setItem('pp_in', 1); } catch { } }
 document.querySelectorAll('[data-enter]').forEach(b => b.onclick = () => { document.querySelector(`[data-lang="${b.dataset.enter}"]`).click(); if (!store.get('mute')) sound(true); enter(); scrollTo({ top: 0, behavior: 'instant' }); });
 if (skip) enter();
-if (!DEMO) import(new URL('takht.js?v=ff9f09bc', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); }).catch(() => document.body.classList.add('flat'));
+if (!DEMO) import(new URL('takht.js?v=0ef2aca0', document.baseURI)).then(m => { scene = m.start($('#scene'), 'media/', { still: calm }); if (!scene) throw 0; document.body.classList.add('lit'); if (document.body.classList.contains('in')) scene.enter(); }).catch(() => document.body.classList.add('flat'));
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#dock a,#links a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + (e.target.id === 'ride' ? 'top' : e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });
 document.addEventListener('lang', () => { draw(); drawInfoAgain(); }); const drawInfoAgain = () => { if (typeof drawInfo === 'function') { $('#routes')._h = null; drawInfo(); } document.querySelectorAll('#ride,#events,#help,#travel,#stay,#places').forEach(s => spy.observe(s)); };
 draw(); addEventListener('load', drawInfoAgain);
