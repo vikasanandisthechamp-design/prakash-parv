@@ -14,6 +14,7 @@ Object.assign(T, {
   x_two_p: ["पहले फोन पर दिख रहा QR स्कैन करना काफी है। या उसके 6 अक्षर यहां लिखें।", "ਪਹਿਲੇ ਫ਼ੋਨ ਤੇ ਦਿਖ ਰਿਹਾ QR ਸਕੈਨ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ। ਜਾਂ ਉਸਦੇ 6 ਅੱਖਰ ਇੱਥੇ ਲਿਖੋ।", "Scanning the QR on phone 1 is enough. Or type its 6 characters here."],
   x_join: ["चालक", "ਚਾਲਕ", "As the driver"],
   x_join_t: ["नियंत्रण कक्ष", "ਕੰਟਰੋਲ ਰੂਮ", "As the control room"],
+  x_big: ["बड़ी स्क्रीन या प्रोजेक्टर पर दोनों फोन साथ दिखाएं", "ਵੱਡੀ ਸਕ੍ਰੀਨ ਜਾਂ ਪ੍ਰੋਜੈਕਟਰ ਤੇ ਦੋਵੇਂ ਫ਼ੋਨ ਇਕੱਠੇ ਦਿਖਾਓ", "Show both phones together on a big screen or projector"],
   x_note: ["डेमो असली चालकों, यात्रियों और रिकॉर्ड से अलग रहता है और एक दिन बाद मिट जाता है। सड़क का रास्ता OpenStreetMap के सर्वर से आता है।", "ਡੈਮੋ ਅਸਲ ਚਾਲਕਾਂ, ਯਾਤਰੀਆਂ ਅਤੇ ਰਿਕਾਰਡ ਤੋਂ ਵੱਖ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਦਿਨ ਬਾਅਦ ਮਿਟ ਜਾਂਦਾ ਹੈ। ਸੜਕ ਦਾ ਰਾਹ OpenStreetMap ਦੇ ਸਰਵਰ ਤੋਂ ਆਉਂਦਾ ਹੈ।", "The demo is kept apart from real drivers, pilgrims and records, and is erased after a day. The road route comes from an OpenStreetMap server."],
   x_noloc: ["लोकेशन नहीं मिली, इसलिए डेमो कंगन घाट पर दिखेगा।", "ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਡੈਮੋ ਕੰਗਣ ਘਾਟ ਤੇ ਦਿਖੇਗਾ।", "No location found, so the demo will be shown at Kangan Ghat."]
 });

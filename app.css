@@ -2314,6 +2314,7 @@ td input {
 .tell .btn {
   flex: 1 1 calc(50% - 10px);
 }
+.framed #trydemo,
 .framed #pair :is(h2, .pair-code, #pairhere, #pairhow) {
   display: none;
 }
