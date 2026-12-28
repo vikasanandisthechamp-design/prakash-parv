@@ -50,7 +50,6 @@ Object.assign(T, {
   three_park: ["पार्किंग का रास्ता", "ਪਾਰਕਿੰਗ ਦਾ ਰਾਹ", "Navigate to parking"],
   three_fac: ["सुविधाओं का रास्ता", "ਸਹੂਲਤਾਂ ਦਾ ਰਾਹ", "Navigate to facilities"]
 });
-Object.assign(ICON, { tent: "M12 4 3 20h18L12 4Zm0 0-1-1.500M12 4l1-1.500M12 11l-3.500 9M12 11l3.500 9", parking: "M4 4h16v16H4zM9.500 17V7.500H13a2.750 2.750 0 0 1 0 5.500H9.500", facilities: "M12 3v2m0 6v1.500m0 6V21M6 5h10.500L19 8l-2.500 3H6zM18 12.500H7.500L5 15.500l2.500 3H18z", toilet: "M7.500 6.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM16.500 6.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM5 9h5v6H9v5.500H6V15H5V9ZM16.500 9 13.500 16h2v4.500h2V16h2l-3-7ZM12 3v18", water: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11ZM9 14.500a3 3 0 0 0 3 3", police: "M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6l8-3ZM8.500 12l2.500 2.500 4.500-5", cloak: "M5 8h14v12H5zM9 8V5h6v3M9 12v4M15 12v4", medical: ICON.health, bus: ICON.travel });
 const FAC = ["medical", "toilet", "water", "help", "police", "langar", "cloak", "bus"], stays = { tokens: store.get("stays") || [], seen: {}, form: false, draft: {} };
 const january = (d) => `${weekday(d)}, ${dayNo(d)} ${lang === "hi" ? "जनवरी" : lang === "pa" ? "ਜਨਵਰੀ" : "January"}`, tel = (n) => html`<a class="btn" href="${telHref(n)}">${icon("phone")}&nbsp;${nice(n)}</a>`;
 let spots = !DEMO && store.get("spots") || [], side = "parking", kind = "", every = false;
@@ -176,24 +175,16 @@ $("#guide").addEventListener("click", (e) => {
   drawNear();
   (_a = b.dataset.side ? $(`[data-side="${side}"]`) : b.dataset.kind != null ? $(`[data-kind="${kind}"]`) : null) == null ? void 0 : _a.focus({ preventScroll: true });
 });
-const drawThree = () => put($("#three"), html`${[["tent", "tent", "three_tent"], ["parking", "parking", "three_park"], ["facilities", "facilities", "three_fac"]].map(([k, h, l]) => html`<a href="#${h}">${icon(k)}<b>${t(l)}</b></a>`)}`);
+const drawThree = () => put($("#three"), html`${["tent", "parking", "facilities"].map((k) => html`<a href="#${k}">${icon(k)}<b>${t("n_" + k)}</b></a>`)}`);
 function jump(h) {
   if (h !== "#parking" && h !== "#facilities") return false;
   side = h.slice(1);
   kind = "";
   every = false;
   drawNear();
-  $("#near").scrollIntoView();
   if (spots.length && geo.state === "off") geo.start();
   return true;
 }
-$("#three").onclick = (e) => {
-  const a = e.target.closest("a");
-  if (a && jump(a.hash)) {
-    e.preventDefault();
-    history.replaceState(null, "", a.hash);
-  }
-};
 const all = () => {
   drawThree();
   drawTent();

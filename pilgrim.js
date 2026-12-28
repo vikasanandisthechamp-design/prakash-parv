@@ -36,13 +36,14 @@ function drawForm() {
   if (!all.length) w = html`<p class="warn">${t("no_points")}</p>`;
   else if (board.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(board[0])}</b></div><p class="hint">${t("by_board")}</p>`;
   else if (geo.state === "denied" || geo.state === "failed" && !p) w = html`<p class="warn">${t("loc_" + geo.state)}</p>${checkBtn()}`;
-  else if (!p) w = geo.state === "asking" ? html`<p>${t("loc_wait")}</p>` : html`<p>${t("loc_why")}</p>${checkBtn()}`;
+  else if (!p) w = geo.state === "asking" ? html`<p>${t("loc_wait")}</p>` : html`<p>${t("loc_why")}</p>${checkBtn()}<div><p class="lab">${t("points")}</p><ul class="near">${all.slice(0, 5).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${label(s)}</a><span>${t("way")}</span></li>`)}</ul></div>`;
   else if (p.acc > 300) w = html`<p class="warn">${t("loc_weak")}</p>${checkBtn()}`;
   else if (here.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(here.find((s) => s.id === pick) || here[0])}</b></div>`;
   else w = html`<div class="go"><b>${t("go_first", { p: label(near) })}</b><p>${t("go_why", { d: far(near.d) })}</p><a class="btn main wide" href="${way(near)}" target="_blank" rel="noopener">${t("way")}</a></div>
     ${all.length > 1 ? html`<div><p class="hint"><b>${t("others")}</b></p><ul class="near">${all.filter((s) => s !== near).slice(0, 4).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${label(s)}</a><span>${far(s.d)}</span></li>`)}</ul></div>` : ""}`;
   put($("#where"), w);
   $("#ask").hidden = !here.length;
+  $("#ride").classList.toggle("ready", here.length > 0);
   $("#fromBox").hidden = here.length < 2;
   options($("#from"), here);
   if (here.length && !$("#from").value) $("#from").value = (here.find((s) => s.id === wanted) || here[0]).id;
@@ -63,7 +64,7 @@ function drawForm() {
   drawMap(all);
 }
 function drawMap(all = info ? points() : []) {
-  const el = $("#map"), ride = tokens.map((x) => rides[x]).find((b) => b == null ? void 0 : b.driver), me2 = !DEMO && geo.pos && geo.pos.acc <= 300 ? [{ id: "me", lat: geo.pos.lat, lng: geo.pos.lng, kind: "me", text: t("you") }] : [];
+  const el = $("#map"), ride = tokens.map((x) => rides[x]).find((b) => b == null ? void 0 : b.driver), me2 = !DEMO && geo.pos && geo.pos.acc <= 300 ? [{ id: "me", lat: geo.pos.lat, lng: geo.pos.lng, kind: "me", text: "" }] : [];
   if ((ride == null ? void 0 : ride.status) === "arrived") return live.hide(el);
   if (ride) {
     const go = stop(ride.status === "onboard" ? ride.to : ride.from), d = ride.driver;
@@ -86,7 +87,7 @@ function drawInfo() {
   put($("#routes"), html`${info.routes.map((r) => html`<li class="${r.open ? "" : "shut"}"><h3>${label(r)}${r.open ? "" : " (" + t("closed") + ")"}</h3><ol>${r.stops.map((i) => html`<li><a href="${mapUrl(stop(i))}" target="_blank" rel="noopener">${label(stop(i))}</a></li>`)}</ol>${r.confirmed ? "" : html`<p class="hint draft">${t("draft")}</p>`}</li>`)}`);
   const L = CONFIG.leaders || [];
   $("#leaders").hidden = !L.length;
-  put($("#leaders"), html`${L.map((p) => html`<figure><img src="${p.img}" alt="" width="128" height="128" referrerpolicy="no-referrer"><figcaption><b>${p[lang][0]}</b>${p[lang][1]}</figcaption></figure>`)}<p>${t("photos")}: ${L.map((p, i) => html`${i ? " · " : ""}<a href="${p.page}" target="_blank" rel="noopener">${p.source}</a>`)}</p>`);
+  put($("#leaders"), html`${L.map((p) => html`<figure><img src="${p.img}" alt="" width="56" height="56" referrerpolicy="no-referrer"><figcaption><b>${p[lang][0]}</b>${p[lang][1]}</figcaption></figure>`)}<p>${t("photos")}: ${L.map((p, i) => html`${i ? " · " : ""}<a href="${p.page}" target="_blank" rel="noopener">${p.source}</a>`)}</p>`);
   put($("#helpline"), info.helpline ? html`<a href="tel:${info.helpline}">${info.helpline}</a>` : html`<a href="tel:06122219810">0612-2219810</a>`);
   drawForm();
 }
@@ -98,13 +99,14 @@ function track(b, d) {
 }
 function card(tok, b) {
   const n = { accepted: 1, arrived: 2, onboard: 3, completed: 4 }[b.status] || 0, live2 = LIVE.includes(b.status), d = b.driver;
-  return html`<article class="panel"><div><p class="state">${t("s_" + b.status)}</p><p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? "person" : "persons", { n: b.party })}</p></div>
+  return html`<article class="panel"><p class="state">${t("s_" + b.status)}</p>
+  ${d ? track(b, d) : ""}
+  ${b.code ? html`<div class="code">${t("code")}<b>${b.code}</b></div>` : ""}
+  <p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? "person" : "persons", { n: b.party })}</p>
   ${b.status !== "cancelled" && b.status !== "absent" ? html`<ol class="prog">${[1, 2, 3, 4].map((i) => html`<li class="${i <= n ? "on" : ""}">${t("st" + i)}</li>`)}</ol>` : ""}
   ${b.ahead != null && b.status === "waiting" ? html`<p>${b.ahead ? t("ahead", { n: b.ahead }) : t("next")}</p>` : ""}
   ${b.status === "waiting" ? html`<p class="hint">${t("keep_open")}</p>` : ""}
   ${T["r_" + b.reason] ? html`<p>${t("r_" + b.reason)}</p>` : ""}
-  ${d ? track(b, d) : ""}
-  ${b.code ? html`<div class="code">${t("code")}<b>${b.code}</b></div>` : ""}
   ${b.status === "onboard" ? html`<button class="btn main big wide" data-do="finish" data-tok="${tok}">${t("end_trip")}</button>` : ""}
   ${d ? html`<div><p class="hint">${t("check_vehicle")}</p><div class="who"><span class="plate">${plate(d.vehicle)}</span><b>${d.name}</b></div></div>` : ""}
   ${b.late ? html`<p class="warn">${t("late")}</p><button class="btn main" data-do="rematch" data-tok="${tok}">${t("rematch")}</button>` : ""}
@@ -131,6 +133,7 @@ function drawRides() {
     }
     before[x] = s;
   }
+  document.body.classList.toggle("riding", mine.length > 0 && !showForm);
   $("#more").hidden = !mine.length || showForm;
   $("#form").hidden = mine.length > 0 && !showForm;
   drawForm();
@@ -196,7 +199,7 @@ $("#plus").onclick = () => {
 $("#more").onclick = () => {
   showForm = true;
   drawRides();
-  $("#form").scrollIntoView({ block: "center" });
+  $("#form").scrollIntoView({ block: "start" });
 };
 $("#where").onclick = (e) => {
   if (e.target.closest("[data-geo]")) {
@@ -225,7 +228,7 @@ $("#form").onsubmit = (e) => {
     }
     booked(x.token, x.booking);
     store.set("me", { name, phone });
-    scrollTo({ top: $(".ride").offsetTop - 80 });
+    scrollTo({ top: 0 });
   });
 };
 $("#rides").onclick = (e) => {

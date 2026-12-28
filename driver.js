@@ -1,11 +1,12 @@
 "use strict";
 var _a;
 let info = null, me = null, token = store.get("driver"), audio = null, lock = null, skew = 0, rung = 0, ending = false, said = null;
-let fresh = false, joinCode = ((_a = location.hash.toUpperCase().match(/^#JOIN-([0-9A-F]{6,12})$/)) == null ? void 0 : _a[1]) || "";
+let fresh = !store.get("known"), browser = false, joinCode = ((_a = location.hash.toUpperCase().match(/^#JOIN-([0-9A-F]{6,12})$/)) == null ? void 0 : _a[1]) || "";
 if (joinCode) {
   fresh = true;
   history.replaceState(null, "", location.pathname);
 }
+if (!DEMO) store.set("role", "driver");
 document.documentElement.style.overflowAnchor = "none";
 const stop = (id) => info.stops.find((s) => s.id === id), label = (x) => x ? x[lang] : "";
 const now = () => Date.now() + skew;
@@ -97,12 +98,26 @@ function set(v) {
   if (had !== (b == null ? void 0 : b.status)) scrollTo({ top: 0 });
 }
 const leg = (k, s, d) => html`<div class="leg"><small>${t(k)}</small><b>${label(s)}</b>${d != null ? html`<span>${t("away", { d: far(d) })}</span>` : ""}</div>`;
+function stages(first) {
+  const el = $("#stages"), at = first || !token ? 0 : (me == null ? void 0 : me.pending) ? 1 : 2;
+  el.hidden = !!DEMO || !!(me == null ? void 0 : me.booking) || !!(me == null ? void 0 : me.on_duty) || !token && !fresh || !!token && !me || (me == null ? void 0 : me.done) > 0;
+  put(el, html`${["g_reg", ...joinCode ? [] : ["g_ok"], "g_duty"].map((k, i, l) => {
+    const n = joinCode && i ? 2 : i;
+    return html`<li class="${n < at ? "done" : n === at ? "now" : ""}"${n === at ? new Safe(' aria-current="step"') : ""}><i>${n < at ? "✓" : i + 1}</i>${t(k)}</li>`;
+  })}`);
+}
 function draw() {
   var _a2;
-  $("#login").hidden = !!token || !!DEMO;
-  $("#lhead").textContent = t(fresh ? "reg_head" : "login");
-  $("#lwhy").textContent = t(!fresh ? "pin_help" : joinCode ? "reg_code" : "reg_why");
+  const first = !token && !browser && !joinCode && Install.first();
+  $("#first").hidden = !first;
+  if (first) put($("#first"), html`<h2>${t("in_head")}</h2><p>${t("in_first")}</p>${Install.how()}<button class="btn quiet" data-browser>${t("in_later")}</button>`);
+  $("#login").hidden = !!token || !!DEMO || first;
+  document.body.classList.toggle("busy", first || !!(me == null ? void 0 : me.on_duty) || !!(me == null ? void 0 : me.booking));
+  stages(first);
+  $("#lhead").textContent = t(fresh ? "reg_head" : "log_head");
+  $("#lwhy").textContent = t(joinCode ? "reg_code" : "reg_why");
   $("#lwhy").className = fresh && joinCode ? "at" : "hint";
+  $("#lwhy").hidden = !fresh;
   $("#lpin").textContent = t(fresh ? "pin_new" : "pin");
   $("#pin").autocomplete = fresh ? "new-password" : "current-password";
   $("#lgo").textContent = t(fresh ? "reg_btn" : "login");
@@ -123,7 +138,7 @@ function draw() {
     ${s === "arrived" ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t("ask_code")}"><div class="acts">${call}</div><p class="hint" id="wait"></p><button class="btn" id="absent" data-do="absent" hidden>${t("absent")}</button>` : ""}
     ${s === "onboard" ? html`${stop(b.to).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.to))}">${t("open_map")}</a>` : ""}<button class="btn ok big wide" data-do="finish">${t("finish")}</button>` : html`<button class="btn quiet" data-do="release">${t("problem")}</button>`}
     <p class="hint on">${t("d_share")}</p><p class="hint">${t("no_fare")}</p></section>`;
-  } else if (me.pending) h = html`<section class="duty"><p class="state">${t("pend_head")}</p><p class="wait">${t("pend")}</p></section>`;
+  } else if (me.pending) h = html`<section class="duty"><p class="state">${t("pend_head")}</p><p class="wait">${t("pend")}</p><p class="hint">${t("pend_next")}</p></section>`;
   else h = html`<section class="duty ${me.on_duty ? "on" : ""}"><p class="state">${t(me.on_duty ? "is_on" : "is_off")}</p>${me.on_duty ? html`<p>${t("wait_ride")}</p>` : me.missed >= 3 ? html`<p class="warn">${t("missed")}</p>` : ""}<button class="btn big ${me.on_duty ? "" : "ok"}" data-do="duty">${t(me.on_duty ? "off_duty" : "on_duty")}</button></section>`;
   const r = info.routes.find((x) => x.id === me.route), code = (_a2 = $("#code")) == null ? void 0 : _a2.value;
   const blind = me.on_duty && geo.state !== "asking" && here().lat == null;
@@ -133,7 +148,11 @@ function draw() {
 }
 function drawMap() {
   const b = me == null ? void 0 : me.booking, p = geo.pos;
-  if (!b || b.status === "arrived") return live.hide($("#map"));
+  if (!b && (me == null ? void 0 : me.on_duty) && p) {
+    const near = info.stops.filter((s2) => s2.pickup && s2.open && s2.lat != null).map((s2) => ({ s: s2, d: metres(p, s2) })).sort((x, y) => x.d - y.d).slice(0, 2).filter((x) => x.d < 8e3);
+    return live.show($("#map"), "duty", [...near.map(({ s: s2 }) => ({ id: "s" + s2.id, lat: s2.lat, lng: s2.lng, kind: "stop", text: label(s2) })), { id: "auto", lat: p.lat, lng: p.lng, kind: "auto", text: "" }]);
+  }
+  if (!b || b.status === "arrived" || b.status === "offered") return live.hide($("#map"));
   const s = stop(b.status === "onboard" ? b.to : b.from);
   live.show($("#map"), b.id + b.status + !!p, [{ id: "go", lat: s.lat, lng: s.lng, kind: "stop", text: label(s) }, ...p ? [{ id: "auto", lat: p.lat, lng: p.lng, kind: "auto", text: "" }] : []]);
 }
@@ -166,6 +185,7 @@ $("#login").onsubmit = (e) => {
     if (r.error) throw Object.assign(new Error(r.error), { key: r.error });
     token = r.token;
     store.set("driver", token);
+    store.set("known", true);
     $("#pin").value = "";
     joinCode = "";
     fresh = false;
@@ -173,6 +193,12 @@ $("#login").onsubmit = (e) => {
     info || (info = await rpc("p_info"));
     set(await rpc("d_poll", { token }));
   });
+};
+$("#first").onclick = (e) => {
+  if (e.target.closest("[data-browser]")) {
+    browser = true;
+    draw();
+  }
 };
 $("#lswap").onclick = () => {
   fresh = !fresh;
@@ -246,6 +272,8 @@ document.addEventListener("visibilitychange", () => {
 geo.change = draw;
 i18n(draw);
 draw();
+Install.bar($("#install"), true);
+$("#other").hidden = !!DEMO;
 setInterval(clock, 1e3);
 addEventListener("pointerdown", () => {
   if ((me == null ? void 0 : me.on_duty) || (me == null ? void 0 : me.booking)) wake();

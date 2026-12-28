@@ -1,1 +1,32 @@
-{"name":"Prakash Parv driver","short_name":"PP Driver","start_url":"driver.html","display":"standalone","background_color":"#ffffff","theme_color":"#c71e00","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+ "id": "driver.html",
+ "name": "Prakash Parv Driver",
+ "short_name": "PP Driver",
+ "description": "For e-rickshaw drivers at the 360th Prakash Parv.",
+ "lang": "hi",
+ "start_url": "driver.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ff9a1f",
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "icons/driver-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/driver-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/driver-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

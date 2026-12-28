@@ -14,6 +14,21 @@ Object.assign(T, {
   q_health: ["अस्पताल और सुरक्षा", "ਹਸਪਤਾਲ ਅਤੇ ਸੁਰੱਖਿਆ", "Hospitals and safety"],
   n_routes: ["निःशुल्क मार्ग", "ਮੁਫ਼ਤ ਰੂਟ", "Free routes"],
   q_routes: ["ई-रिक्शा कहां चलेगा", "ਈ-ਰਿਕਸ਼ਾ ਕਿੱਥੇ ਚੱਲੇਗਾ", "Where e-rickshaws run"],
+  i_ride: ["मुझे सवारी चाहिए", "ਮੈਨੂੰ ਸਵਾਰੀ ਚਾਹੀਦੀ ਹੈ", "I need a ride"],
+  i_ride_sub: ["निःशुल्क ई-रिक्शा और पूरी जानकारी", "ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ ਅਤੇ ਪੂਰੀ ਜਾਣਕਾਰੀ", "Free e-rickshaw and visitor guide"],
+  i_drive: ["मैं ई-रिक्शा चालक हूं", "ਮੈਂ ਈ-ਰਿਕਸ਼ਾ ਚਾਲਕ ਹਾਂ", "I drive an e-rickshaw"],
+  i_drive_sub: ["पंजीकरण करें और ड्यूटी शुरू करें", "ਰਜਿਸਟਰ ਕਰੋ ਅਤੇ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰੋ", "Register and start duty"],
+  brand: ["प्रकाश पर्व 360", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ 360", "Prakash Parv 360"],
+  sahib: ["पटना साहिब", "ਪਟਨਾ ਸਾਹਿਬ", "Patna Sahib"],
+  n_guide: ["जानकारी", "ਜਾਣਕਾਰੀ", "Guide"],
+  n_tent: ["टेंट सिटी", "ਟੈਂਟ ਸਿਟੀ", "Tent City"],
+  q_tent: ["ठहरने की जगह बुक करें", "ਰਹਿਣ ਲਈ ਥਾਂ ਬੁੱਕ ਕਰੋ", "Book a place to stay"],
+  n_parking: ["पार्किंग", "ਪਾਰਕਿੰਗ", "Parking"],
+  q_parking: ["गाड़ी कहां लगाएं", "ਗੱਡੀ ਕਿੱਥੇ ਖੜ੍ਹੀ ਕਰੀਏ", "Where to leave your vehicle"],
+  n_facilities: ["सुविधाएं", "ਸਹੂਲਤਾਂ", "Facilities"],
+  q_facilities: ["शौचालय, पानी, चिकित्सा", "ਪਖਾਨੇ, ਪਾਣੀ, ਡਾਕਟਰੀ ਮਦਦ", "Toilets, water, medical help"],
+  n_safety: ["सुरक्षा", "ਸੁਰੱਖਿਆ", "Safety"],
+  q_safety: ["जानने योग्य बातें", "ਜਾਣਨ ਯੋਗ ਗੱਲਾਂ", "Good to know"],
   site: ["प्रकाश पर्व, पटना साहिब", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ", "Prakash Parv, Patna Sahib"],
   hail: ["जी आयां नूं", "ਜੀ ਆਇਆਂ ਨੂੰ", "Ji aayan nu"],
   parv: ["360वां प्रकाश पर्व", "360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "360th Prakash Parv"],
@@ -63,7 +78,8 @@ Object.assign(T, {
   pair_code: ["और यह कोड लिखें", "ਅਤੇ ਇਹ ਕੋਡ ਲਿਖੋ", "and type this code"],
   pair_wait: ["चालक के ड्यूटी शुरू करने का इंतजार है", "ਚਾਲਕ ਦੇ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਉਡੀਕ ਹੈ", "Waiting for the driver to start duty"]
 });
-const ICON = { langar: "M3 11h18a9 9 0 0 1-6 8.500V21H9v-1.500A9 9 0 0 1 3 11ZM9 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4", health: "M12 21C5 16 3 12.500 3 9a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 21 9c0 3.500-2 7-9 12ZM12 10v5m-2.500-2.500h5", routes: "M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-5h7", phone: "M6 3h3l1.500 4.500L8 9.500a12 12 0 0 0 6.500 6.500l2-2.500L21 15v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z", pin: "M12 21c-5-5.500-7-8.500-7-11.500a7 7 0 0 1 14 0c0 3-2 6-7 11.500ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z", ride: "M3 15V8.5L5.5 5H17l3 6.5V15M3 15h18v2H3zM9 5v6h10.5M9 11v4", events: "M4 6h16v14H4zM4 10h16M8 3v5m8-5v5", travel: "M6 4h12v12H6zM6 11h12M8.5 20 7 16m8.500 4 1.500-4M9 13.500h.01M15 13.500h.01M12 4v7", stay: "M3 19V7m0 9h18v3m0-3v-2.500a3 3 0 0 0-3-3h-8V16M6.500 12.500h.01", help: "M6 3h3l1.500 4.500L8 9.500a12 12 0 0 0 6.500 6.500l2-2.500L21 15v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z", places: "M4 21V11m16 10V11M2 21h20M8 21v-5a4 4 0 0 1 8 0v5M5 11c0-4 4-4.500 7-8 3 3.500 7 4 7 8Z" };
+const ICON = { tent: "M12 4 3 20h18L12 4Zm0 0-1-1.500M12 4l1-1.500M12 11l-3.500 9M12 11l3.500 9", parking: "M4 4h16v16H4zM9.500 17V7.500H13a2.750 2.750 0 0 1 0 5.500H9.500", facilities: "M12 3v2m0 6v1.500m0 6V21M6 5h10.500L19 8l-2.500 3H6zM18 12.500H7.500L5 15.500l2.500 3H18z", toilet: "M7.500 6.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM16.500 6.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM5 9h5v6H9v5.500H6V15H5V9ZM16.500 9 13.500 16h2v4.500h2V16h2l-3-7ZM12 3v18", water: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11ZM9 14.500a3 3 0 0 0 3 3", police: "M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6l8-3ZM8.500 12l2.500 2.500 4.500-5", cloak: "M5 8h14v12H5zM9 8V5h6v3M9 12v4M15 12v4", guide: "M4 6h16M4 12h16M4 18h16", back: "m14 6-6 6 6 6", safety: "M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3Zm-3.500 9 2.500 2.500 4.500-5", langar: "M3 11h18a9 9 0 0 1-6 8.500V21H9v-1.500A9 9 0 0 1 3 11ZM9 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4", health: "M12 21C5 16 3 12.500 3 9a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 21 9c0 3.500-2 7-9 12ZM12 10v5m-2.500-2.500h5", routes: "M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-5h7", phone: "M6 3h3l1.500 4.500L8 9.500a12 12 0 0 0 6.500 6.500l2-2.500L21 15v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z", pin: "M12 21c-5-5.500-7-8.500-7-11.500a7 7 0 0 1 14 0c0 3-2 6-7 11.500ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z", ride: "M3 15V8.5L5.5 5H17l3 6.5V15M3 15h18v2H3zM9 5v6h10.5M9 11v4", events: "M4 6h16v14H4zM4 10h16M8 3v5m8-5v5", travel: "M6 4h12v12H6zM6 11h12M8.5 20 7 16m8.500 4 1.500-4M9 13.500h.01M15 13.500h.01M12 4v7", stay: "M3 19V7m0 9h18v3m0-3v-2.500a3 3 0 0 0-3-3h-8V16M6.500 12.500h.01", help: "M6 3h3l1.500 4.500L8 9.500a12 12 0 0 0 6.500 6.500l2-2.500L21 15v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z", places: "M4 21V11m16 10V11M2 21h20M8 21v-5a4 4 0 0 1 8 0v5M5 11c0-4 4-4.500 7-8 3 3.500 7 4 7 8Z" };
+Object.assign(ICON, { medical: ICON.health, bus: ICON.travel });
 const icon = (k) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`), G = window.GUIDE, w = (x) => x ? typeof x === "string" ? x : x[lang] : "";
 const tag = (x) => x.status === "confirm" ? html`<em class="tbc">${t("confirm")}</em>` : "", telHref = (n) => "tel:" + n.replace(/[^\d+]/g, ""), nice = (n) => /^\d{10}$/.test(n) ? n.slice(0, 5) + " " + n.slice(5) : n;
 const today = () => new Date(Date.now() + 198e5).toISOString().slice(0, 10), dayNo = (d) => +d.slice(8), weekday = (d, l = "short") => WEEK[lang + l][new Date(d).getUTCDay()];
@@ -111,34 +127,48 @@ function helpView() {
   <div class="phones">${groups.map((g) => html`<section><h3>${w(G.contactGroups[g])}</h3><ul>${c.filter((x) => x.group === g && x.id !== "112" && x.id !== "district").map((x) => html`<li><p>${w(x.label)}${x.hours ? html`<small>${/24x7/.test(x.hours) ? "24×7" : hours(x.hours)}</small>` : ""}</p><p class="tel">${x.numbers.map(num)}</p></li>`)}</ul></section>`)}</div>${extra.contacts.length ? "" : html`<p class="lead">${t("help_note")}</p>`}</div>`;
 }
 const hours = (h) => lang === "en" ? h : h.replace("Mon-Fri", lang === "hi" ? "सोम-शुक्र" : "ਸੋਮ-ਸ਼ੁੱਕਰ").replace("20 Dec 2026 to 20 Jan 2027", lang === "hi" ? "20 दिसंबर से 20 जनवरी" : "20 ਦਸੰਬਰ ਤੋਂ 20 ਜਨਵਰੀ");
-function draw() {
-  const quick = ["events", "help", "travel", "stay", "langar", "places", "health", "routes"];
-  put($("#guide"), html`<div class="wrap"><div id="leaders" class="leaders" hidden></div></div><nav class="wrap quick">${quick.map((k) => html`<a href="#${k === "routes" ? "routes-at" : k}">${icon(k)}<b>${t("n_" + k)}</b><span>${t("q_" + k)}</span></a>`)}</nav>
-  <section id="notes" hidden><div class="wrap"><h2>${t("notices")}</h2><ul class="notes"></ul></div></section>
-  <section class="tint" id="tent"></section>
-  <section id="near"></section>
-  <section class="tint" id="events">${eventsView()}</section>
-  <section id="help">${helpView()}</section>
-  <section class="tint" id="travel"><div class="wrap">${items("arrive")}</div><div id="trains">${trainsView()}</div></section>
-  <section id="stay"><div class="wrap">${items("stay")}</div></section>
-  <section class="tint" id="langar"><div class="wrap">${items("langar")}</div></section>
-  <section id="places">${placesView()}</section>
-  <section class="tint" id="health"><div class="wrap">${items("health")}</div></section>
-  <section id="safety"><div class="wrap">${items("safety")}</div></section>
-  <section class="tint" id="routes-at"><div class="wrap"><h2>${t("routes_head")}</h2><ul class="routes" id="routes"></ul></div></section>
-  <section class="foot"><div class="wrap"><p class="own">${CONFIG.owner[lang]}</p><p>${t("control")}: <span id="helpline"></span></p><p class="trialnote">${t("draft_note")}</p><p>${t("updated", { d: G.version.split("-").reverse().join(".") })}</p>
+const MENU = [["tent", "parking", "facilities"], ["travel", "stay", "langar", "places", "health", "safety", "routes-at"]], TABS = ["ride", "events", "help", "guide"];
+const SCREEN = { events: "events", help: "help", guide: "menu", parking: "near", facilities: "near", near: "near", ...Object.fromEntries(["tent", ...MENU[1]].map((k) => [k, k])) };
+const menuRow = (k, i = k) => html`<a href="#${k}">${icon(i)}<span><b>${t("n_" + i)}</b><small>${t("q_" + i)}</small></span></a>`;
+const menuView = () => html`<div class="wrap"><h2>${t("n_guide")}</h2><div class="menus">${MENU.map((g) => html`<nav class="menu">${g.map((k) => menuRow(k, k === "routes-at" ? "routes" : k))}</nav>`)}
+  <nav class="menu"><a href="driver.html">${icon("ride")}<span><b>${t("i_drive")}</b><small>${t("i_drive_sub")}</small></span></a></nav></div></div>
+  <div class="foot"><p class="own">${CONFIG.owner[lang]}</p><p>${t("control")}: <span id="helpline"></span></p><p class="trialnote">${t("draft_note")}</p><p>${t("updated", { d: G.version.split("-").reverse().join(".") })}</p>
   <details><summary>${t("sources")}</summary><ul>${Object.values(G.sources).map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a> <small>${s.date}</small></li>`)}</ul></details>
   <details><summary>${t("credits")}</summary><ul><li>Kirtan: <a href="https://commons.wikimedia.org/wiki/File:Video_of_a_kirtan_performance_at_Gurdwara_Guru_Nanak_Mission_Centre_in_Springdale,_Brampton,_Ontario,_Canada,_23_February_2026_02.webm" target="_blank" rel="noopener">recorded at Gurdwara Guru Nanak Mission Centre, Brampton, 23 February 2026</a>, by MaplesyrupSushi, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Sound only, levelled and looped; this version carries the same licence.</li><li>Photograph: <a href="https://commons.wikimedia.org/wiki/File:Takht_Sri_Patna_Sahib_02.jpg" target="_blank" rel="noopener">Takht Sri Patna Sahib</a>, by Shivamsetu, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, reduced in size.</li><li>Maps: OpenStreetMap contributors.</li></ul></details>
-  <nav><a href="driver.html">${t("driver_link")}</a><a href="control.html">${t("control_link")}</a><a href="demo.html">${t("try_demo")}</a></nav></div></section>`);
-  const nav = [["ride", "top"], ["events", "events"], ["help", "help"], ["travel", "travel"], ["stay", "stay"]];
-  put($("#dock"), html`${nav.map(([k, h]) => html`<a href="#${h}">${icon(k)}<span>${t("n_" + k)}</span></a>`)}`);
-  put($("#links"), html`${[...nav.slice(1, 2), ["places", "places"], ...nav.slice(2)].map(([k, h]) => html`<a href="#${h}">${t("n_" + k)}</a>`)}`);
-  const d = $(".days"), b = d.querySelector("[aria-selected=true]");
-  d.scrollLeft = b.offsetLeft - d.offsetLeft - d.clientWidth / 2 + b.offsetWidth / 2;
+  <nav><a href="control.html">${t("control_link")}</a><a href="demo.html">${t("try_demo")}</a></nav></div>`;
+function draw() {
+  put($("#guide"), html`<a class="back" href="#guide">${icon("back")}${t("n_guide")}</a>
+  <section id="menu">${menuView()}</section><section id="tent"></section><section id="near"></section>
+  <section id="events">${eventsView()}</section><section id="help">${helpView()}</section>
+  <section id="travel"><div class="wrap">${items("arrive")}</div><div id="trains">${trainsView()}</div></section>
+  ${["stay", "langar", "health", "safety"].map((k) => html`<section id="${k}"><div class="wrap">${items(k)}</div></section>`)}
+  <section id="places">${placesView()}</section><section id="routes-at"><div class="wrap"><h2>${t("routes_head")}</h2><ul class="routes" id="routes"></ul></div></section>`);
+  const nav = html`${TABS.map((k) => html`<a href="#${k}">${icon(k)}<span>${t("n_" + k)}</span></a>`)}`;
+  put($("#dock"), nav);
+  put($("#links"), nav);
+  open();
   const n = Math.ceil((Date.parse(G.event.from) - Date.parse(today())) / 864e5);
-  $("#count").textContent = n > 0 ? t("days_left", { n }) : today() <= G.event.to ? t("on_now") : "";
+  $("#count").textContent = n > 0 ? ", " + t("days_left", { n }) : today() <= G.event.to ? ", " + t("on_now") : "";
   soundLabel();
 }
+function open() {
+  const k = DEMO ? TENT_DEMO ? "tent" : "ride" : location.hash.slice(1), s = SCREEN[k], tab = TABS.includes(k) ? k : s ? "guide" : "ride";
+  $("#ride").hidden = !!s;
+  $("#guide").hidden = !s;
+  document.querySelectorAll("#guide>section").forEach((e) => e.hidden = e.id !== s && !(TENT_DEMO && e.id === "near"));
+  $(".back").hidden = tab !== "guide" || k === "guide" || !!DEMO;
+  document.querySelectorAll("#dock a,#links a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + tab));
+  if (s === "events") midDay();
+}
+function midDay() {
+  const d = $(".days"), b = d.querySelector("[aria-selected=true]");
+  d.scrollLeft = b.offsetLeft - d.offsetLeft - d.clientWidth / 2 + b.offsetWidth / 2;
+}
+const TENT_DEMO = DEMO && new URLSearchParams(location.search).get("show") === "tent";
+addEventListener("hashchange", () => {
+  open();
+  scrollTo({ top: 0, behavior: "instant" });
+});
 $("#guide").addEventListener("click", (e) => {
   const b = e.target.closest("[data-day]");
   if (!b) return;
@@ -199,33 +229,26 @@ document.addEventListener("visibilitychange", () => {
   else K.play().catch(() => {
   });
 });
-let scene = null;
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, skip = !!DEMO || location.hash.length > 1 || new URLSearchParams(location.search).has("stop") || sessionStorage.getItem("pp_in");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, role = DEMO ? "passenger" : store.get("role"), direct = location.hash.length > 1 || new URLSearchParams(location.search).has("stop");
+if (location.hash === "#ride") store.set("role", "passenger");
+if (role === "driver" && !direct) location.replace("driver.html");
 function enter() {
   document.body.classList.add("in");
   $("#gate").remove();
-  scene == null ? void 0 : scene.enter();
-  try {
-    sessionStorage.setItem("pp_in", 1);
-  } catch (e) {
-  }
 }
-document.querySelectorAll("[data-enter]").forEach((b) => b.onclick = () => {
-  document.querySelector(`[data-lang="${b.dataset.enter}"]`).click();
+document.querySelectorAll("[data-role]").forEach((b) => b.onclick = () => {
+  store.set("role", b.dataset.role);
+  if (b.dataset.role === "driver") return location.assign("driver.html");
   if (!store.get("mute")) sound(true);
   enter();
   scrollTo({ top: 0, behavior: "instant" });
 });
-if (skip) enter();
-if (!DEMO) import(new URL("takht.js?v=22f9894a", document.baseURI)).then((m) => {
-  scene = m.start($("#scene"), "media/", { still: calm });
-  if (!scene) throw 0;
+if (role || direct) enter();
+else import(new URL("takht.js?v=5d1a0427", document.baseURI)).then((m) => {
+  if (!$("#scene")) return;
+  if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");
-  if (document.body.classList.contains("in")) scene.enter();
 }).catch(() => document.body.classList.add("flat"));
-const spy = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) document.querySelectorAll("#dock a,#links a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + (e.target.id === "ride" ? "top" : e.target.id)));
-}), { rootMargin: "-45% 0px -50% 0px" });
 document.addEventListener("lang", () => {
   draw();
   drawInfoAgain();
@@ -235,7 +258,10 @@ const drawInfoAgain = () => {
     $("#routes")._h = null;
     drawInfo();
   }
-  document.querySelectorAll("#ride,#events,#help,#travel,#stay,#places").forEach((s) => spy.observe(s));
 };
 draw();
-addEventListener("load", drawInfoAgain);
+addEventListener("load", () => {
+  drawInfoAgain();
+  if (location.hash) setTimeout(() => scrollTo({ top: 0, behavior: "instant" }));
+});
+Install.bar($("#install"));

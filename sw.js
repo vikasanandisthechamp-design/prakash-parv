@@ -1,4 +1,4 @@
-const V = "pp-22f9894a", KEEP = ["./", "driver.html"];
+const V = "pp-5d1a0427", KEEP = ["./", "driver.html"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then((c) => Promise.all(KEEP.map((u) => c.add(u).catch(() => {
