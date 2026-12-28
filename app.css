@@ -2331,8 +2331,9 @@ td input {
   .home[hidden] {
     display: none !important;
   }
-  .in:not(.demo) :is(#install) {
+  .in:not(.demo) #install {
     grid-column: 1/-1;
+    margin-left: calc(20px - var(--side));
   }
   .in:not(.demo) .home :is(.map, .pic) {
     grid-area: 2/2/4/3;
