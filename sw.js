@@ -1,10 +1,21 @@
-const V = "pp-c17df4e7", KEEP = ["./", "driver.html"];
+const V = "pp-8d17164b", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("vendor/leaflet.css", "vendor/leaflet.js");
+const keep = async () => {
+  const c = await caches.open(V), files = new Set(MORE);
+  await Promise.all(PAGES.map(async (u) => {
+    const r = await fetch(u, { cache: "no-cache" });
+    if (!r.ok) return;
+    await c.put(new URL(u, location), r.clone());
+    for (const m of (await r.text()).matchAll(/(?:src|href)="((?:vendor\/)?[\w.-]+\.(?:js|css)(?:\?v=\w+)?)"/g)) files.add(m[1]);
+  }));
+  await Promise.all([...files].map((u) => c.add(u).catch(() => {
+  })));
+};
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(V).then((c) => Promise.all(KEEP.map((u) => c.add(u).catch(() => {
-  })))));
+  e.waitUntil(keep().catch(() => {
+  }));
 });
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V && x !== "pp-fonts").map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 const put = async (name, q, r) => {
   if (r.ok && r.status === 200) (await caches.open(name)).put(q, r.clone()).catch(() => {
   });
@@ -13,7 +24,6 @@ const put = async (name, q, r) => {
 self.addEventListener("fetch", (e) => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== "GET" || q.headers.has("range")) return;
-  if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.host)) return e.respondWith(caches.match(q).then((h) => h || fetch(q).then((r) => put("pp-fonts", q, r))));
   if (u.origin !== location.origin || /\/(api|media)\//.test(u.pathname)) return;
   if (q.mode === "navigate") {
     const page = u.origin + u.pathname;
@@ -22,10 +32,10 @@ self.addEventListener("fetch", (e) => {
       if (!old) return net;
       net.catch(() => {
       });
-      return Promise.race([net.catch(() => old), new Promise((ok) => setTimeout(() => ok(old), 4e3))]);
+      return Promise.race([net.catch(() => old), new Promise((ok) => setTimeout(() => ok(old), 2500))]);
     })());
   }
-  if (u.searchParams.has("v") || /\/vendor\//.test(u.pathname)) return e.respondWith(caches.match(q).then((h) => h || fetch(q).then((r) => put(V, q, r))));
+  if (u.searchParams.has("v") || /\/(vendor|fonts)\//.test(u.pathname)) return e.respondWith(caches.match(q).then((h) => h || fetch(q).then((r) => put(V, q, r))));
   e.respondWith(fetch(q).then((r) => put(V, q, r)).catch(async (x) => {
     const h = await caches.match(q);
     if (h) return h;

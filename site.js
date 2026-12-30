@@ -244,7 +244,7 @@ document.querySelectorAll("[data-role]").forEach((b) => b.onclick = () => {
   scrollTo({ top: 0, behavior: "instant" });
 });
 if (role || direct) enter();
-else import(new URL("takht.js?v=c17df4e7", document.baseURI)).then((m) => {
+else import(new URL("takht.js?v=8d17164b", document.baseURI)).then((m) => {
   if (!$("#scene")) return;
   if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");
