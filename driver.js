@@ -1,6 +1,6 @@
 "use strict";
 var _a;
-let info = null, me = null, token = store.get("driver"), audio = null, lock = null, skew = 0, rung = 0, ending = false, said = null;
+let info = null, me = null, token = store.get("driver"), audio = null, lock = null, skew = 0, rung = 0, ending = false, said = null, gone = false;
 let fresh = !store.get("known"), browser = false, joinCode = ((_a = location.hash.toUpperCase().match(/^#JOIN-([0-9A-F]{6,12})$/)) == null ? void 0 : _a[1]) || "";
 if (joinCode) {
   fresh = true;
@@ -28,8 +28,11 @@ function ringing() {
   const id = b.id + b.offered_at;
   if (said === id || !window.speechSynthesis || !info) return;
   said = id;
+  say("say_ride", (l) => ({ a: stop(b.from)[l], b: stop(b.to)[l] }));
+}
+function say(key, words = () => ({})) {
   try {
-    const V = speechSynthesis.getVoices(), has = (l2) => V.some((v) => v.lang.startsWith(l2)), l = lang === "pa" && !has("pa") ? "hi" : lang, u = new SpeechSynthesisUtterance(T.say_ride[LANGS.indexOf(l)].replace("{a}", stop(b.from)[l]).replace("{b}", stop(b.to)[l]));
+    const V = speechSynthesis.getVoices(), has = (l2) => V.some((v) => v.lang.startsWith(l2)), l = lang === "pa" && !has("pa") ? "hi" : lang, w = words(l), u = new SpeechSynthesisUtterance(T[key][LANGS.indexOf(l)].replace(/\{(\w)\}/g, (_, x) => w[x]));
     u.lang = l + "-IN";
     u.rate = 0.95;
     speechSynthesis.speak(u);
@@ -76,9 +79,8 @@ async function wake() {
 }
 const here = () => geo.pos && Date.now() - geo.pos.at < 6e4 ? { lat: geo.pos.lat, lng: geo.pos.lng } : { lat: null, lng: null };
 function set(v) {
-  var _a2;
   if (v.error) throw Object.assign(new Error(v.error), { key: v.error });
-  const had = (_a2 = me == null ? void 0 : me.booking) == null ? void 0 : _a2.status, waited = me == null ? void 0 : me.pending;
+  const last = me == null ? void 0 : me.booking, had = last == null ? void 0 : last.status, waited = me == null ? void 0 : me.pending;
   me = v;
   if (waited && !v.pending) {
     chime();
@@ -88,10 +90,16 @@ function set(v) {
   if (v.on_duty || v.booking) geo.start();
   else geo.stop();
   const b = v.booking;
-  if (had === "onboard" && !b && !ending) {
+  const left = last && last.id !== (b == null ? void 0 : b.id) && !ending;
+  if (left && had === "onboard") {
     chime();
     toast(t("closed_by_p"), false);
   }
+  if (left && ["accepted", "arrived"].includes(had)) {
+    gone = true;
+    ring();
+    say("gone");
+  } else if (b && b.status !== "offered") gone = false;
   if (window.sim) sim.follow(v, stop);
   ringing();
   draw();
@@ -142,7 +150,7 @@ function draw() {
   else h = html`<section class="duty ${me.on_duty ? "on" : ""}"><p class="state">${t(me.on_duty ? "is_on" : "is_off")}</p>${me.on_duty ? html`<p>${t("wait_ride")}</p>` : me.missed >= 3 ? html`<p class="warn">${t("missed")}</p>` : ""}<button class="btn big ${me.on_duty ? "" : "ok"}" data-do="duty">${t(me.on_duty ? "off_duty" : "on_duty")}</button></section>`;
   const r = info.routes.find((x) => x.id === me.route), code = (_a2 = $("#code")) == null ? void 0 : _a2.value;
   const blind = me.on_duty && geo.state !== "asking" && here().lat == null;
-  if (put(el, html`${blind ? html`<p class="warn">${t("d_nogps")}</p>` : ""}${(me.on_duty || b) && (audio == null ? void 0 : audio.state) !== "running" ? html`<button class="btn main wide" data-do="sound">${t("sound_tap")}</button>` : ""}${h}<div class="stats"><span><span class="plate">${plate(me.vehicle)}</span> ${me.name}</span><span>${t("done_today")}: <b>${me.done}</b></span></div><p class="hint">${t("my_route")}: ${r ? label(r) : t("any_route")}. ${me.helpline ? html`${t("control")}: <a href="tel:${me.helpline}">${me.helpline}</a>` : ""}</p>${window.sim ? sim.bar() : ""}${me.on_duty || b || DEMO ? "" : html`<button class="btn quiet" data-do="logout">${t("logout")}</button>`}`) && code && $("#code")) $("#code").value = code;
+  if (put(el, html`${gone ? html`<div class="gone" role="alert"><h2>${t("gone")}</h2><p>${t("gone_why")}</p><button class="btn" data-do="gone">${t("gone_ok")}</button></div>` : ""}${blind ? html`<p class="warn">${t("d_nogps")}</p>` : ""}${(me.on_duty || b) && (audio == null ? void 0 : audio.state) !== "running" ? html`<button class="btn main wide" data-do="sound">${t("sound_tap")}</button>` : ""}${h}<div class="stats"><span><span class="plate">${plate(me.vehicle)}</span> ${me.name}</span><span>${t("done_today")}: <b>${me.done}</b></span></div><p class="hint">${t("my_route")}: ${r ? label(r) : t("any_route")}. ${me.helpline ? html`${t("control")}: <a href="tel:${me.helpline}">${me.helpline}</a>` : ""}</p>${window.sim ? sim.bar() : ""}${me.on_duty || b || DEMO ? "" : html`<button class="btn quiet" data-do="logout">${t("logout")}</button>`}`) && code && $("#code")) $("#code").value = code;
   clock();
   drawMap();
 }
@@ -214,6 +222,10 @@ $("#job").onclick = (e) => {
     ring();
     return void setTimeout(draw, 300);
   }
+  if (b.dataset.do === "gone") {
+    gone = false;
+    return draw();
+  }
   if (b.dataset.do === "sim") {
     sim.toggle();
     return draw();
@@ -230,7 +242,7 @@ $("#job").onclick = (e) => {
     if (d > 400 && !sure(b, t("not_drop", { d: far(d) }))) return;
   }
   if (k !== "logout") wake();
-  ending = k === "finish";
+  ending = ["finish", "release", "absent"].includes(k);
   act(b, async () => set(await {
     duty: async () => {
       if (me.on_duty) return rpc("d_duty", { token, on_duty: false });

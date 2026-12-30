@@ -98,14 +98,15 @@ function track(b, d) {
   return html`<div>${d.metres != null && d.seen < 120 ? html`<p class="eta">${t(b.status === "onboard" ? "drop_far" : "auto_far", { d: far(d.metres), n: eta(d.metres) })}</p>` : ""}<p class="hint ${d.seen < 60 ? "on" : ""}">${d.seen < 60 ? t("seen_now") : t("seen_ago", { n: Math.round(d.seen / 60) })}</p></div>`;
 }
 function card(tok, b) {
-  const n = { accepted: 1, arrived: 2, onboard: 3, completed: 4 }[b.status] || 0, live2 = LIVE.includes(b.status), d = b.driver;
-  return html`<article class="panel"><p class="state">${t("s_" + b.status)}</p>
+  var _a2;
+  const n = { accepted: 1, arrived: 2, onboard: 3, completed: 4 }[b.status] || 0, live2 = LIVE.includes(b.status), d = b.driver, on = (_a2 = info.routes.find((r) => r.id === b.route)) == null ? void 0 : _a2.drivers;
+  return html`<article class="panel">${["waiting", "offered"].includes(b.status) ? html`<div class="seek" aria-hidden="true"><i></i><i></i><span>${new Safe(AUTO)}</span></div>` : ""}<p class="state">${t("s_" + b.status)}</p>
   ${d ? track(b, d) : ""}
   ${b.code ? html`<div class="code">${t("code")}<b>${b.code}</b></div>` : ""}
   <p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? "person" : "persons", { n: b.party })}</p>
   ${b.status !== "cancelled" && b.status !== "absent" ? html`<ol class="prog">${[1, 2, 3, 4].map((i) => html`<li class="${i <= n ? "on" : ""}">${t("st" + i)}</li>`)}</ol>` : ""}
   ${b.ahead != null && b.status === "waiting" ? html`<p>${b.ahead ? t("ahead", { n: b.ahead }) : t("next")}</p>` : ""}
-  ${b.status === "waiting" ? html`<p class="hint">${t("keep_open")}</p>` : ""}
+  ${["waiting", "offered"].includes(b.status) ? html`<p class="hint">${b.status === "offered" ? "" : on ? t("drivers_now", { n: on }) + ". " : t("no_driver_yet") + " "}${t("keep_open")}</p>` : ""}
   ${T["r_" + b.reason] ? html`<p>${t("r_" + b.reason)}</p>` : ""}
   ${b.status === "onboard" ? html`<button class="btn main big wide" data-do="finish" data-tok="${tok}">${t("end_trip")}</button>` : ""}
   ${d ? html`<div><p class="hint">${t("check_vehicle")}</p><div class="who"><span class="plate">${plate(d.vehicle)}</span><b>${d.name}</b></div></div>` : ""}
@@ -318,7 +319,10 @@ const busy = () => pending || tokens.some((x) => {
 });
 poll(async () => {
   if (!info || !document.hidden) await loadInfo();
-}, () => DEMO ? 3e3 : busy() ? 6e4 : 25e3);
+}, () => DEMO ? 3e3 : !busy() || tokens.some((x) => {
+  var _a2;
+  return ((_a2 = rides[x]) == null ? void 0 : _a2.status) === "waiting";
+}) ? 25e3 : 6e4);
 poll(refresh, () => DEMO ? 1500 : busy() ? 2800 : 3e4);
 (_a = navigator.permissions) == null ? void 0 : _a.query({ name: "geolocation" }).then((s) => {
   if (s.state === "granted") geo.start();

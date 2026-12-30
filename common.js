@@ -167,6 +167,11 @@ const T = {
   by_board: ["बोर्ड का QR मिल गया, इसलिए लोकेशन के बिना भी बुक कर सकते हैं।", "ਬੋਰਡ ਦਾ QR ਮਿਲ ਗਿਆ, ਇਸ ਲਈ ਲੋਕੇਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਵੀ ਬੁੱਕ ਕਰ ਸਕਦੇ ਹੋ।", "You scanned the board here, so you can book without location."],
   r_expired: ["यह पेज 30 मिनट से खुला नहीं था, इसलिए बुकिंग हट गई। चाहें तो फिर से बुक करें।", "ਇਹ ਪੇਜ 30 ਮਿੰਟ ਤੋਂ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ ਬੁਕਿੰਗ ਹਟ ਗਈ। ਚਾਹੋ ਤਾਂ ਫਿਰ ਬੁੱਕ ਕਰੋ।", "This page was not open for 30 minutes, so the booking was dropped. You can book again."],
   r_auto: ["90 मिनट बाद सवारी अपने आप पूरी मानी गई।", "90 ਮਿੰਟ ਬਾਅਦ ਸਵਾਰੀ ਆਪਣੇ ਆਪ ਪੂਰੀ ਮੰਨੀ ਗਈ।", "The ride was closed by itself after 90 minutes."],
+  e_easy_pin: ["यह पिन बहुत आसान है। 1111 या 1234 जैसा पिन न रखें।", "ਇਹ ਪਿੰਨ ਬਹੁਤ ਸੌਖਾ ਹੈ। 1111 ਜਾਂ 1234 ਵਰਗਾ ਪਿੰਨ ਨਾ ਰੱਖੋ।", "That PIN is too easy to guess. Do not use one like 1111 or 1234."],
+  no_driver_yet: ["अभी कोई चालक ड्यूटी पर नहीं है। जो पहला चालक ड्यूटी शुरू करेगा, वही आपको मिलेगा।", "ਹੁਣ ਕੋਈ ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਨਹੀਂ ਹੈ। ਜਿਹੜਾ ਪਹਿਲਾ ਚਾਲਕ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰੇਗਾ, ਉਹੀ ਤੁਹਾਨੂੰ ਮਿਲੇਗਾ।", "No driver is on duty right now. You will get the first one who starts."],
+  gone: ["सवारी रद्द हो गई", "ਸਵਾਰੀ ਰੱਦ ਹੋ ਗਈ", "This ride was cancelled"],
+  gone_why: ["अब पिकअप पर जाने की जरूरत नहीं है। अगली सवारी यहीं आएगी।", "ਹੁਣ ਪਿਕਅੱਪ ਤੇ ਜਾਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਅਗਲੀ ਸਵਾਰੀ ਇੱਥੇ ਹੀ ਆਵੇਗੀ।", "You do not need to go to the pickup point. The next ride will appear here."],
+  gone_ok: ["ठीक है", "ਠੀਕ ਹੈ", "OK"],
   e_not_approved: ["नियंत्रण कक्ष की मंजूरी अभी बाकी है।", "ਕੰਟਰੋਲ ਰੂਮ ਦੀ ਮਨਜ਼ੂਰੀ ਹਾਲੇ ਬਾਕੀ ਹੈ।", "The control room has not approved you yet."],
   e_bad_vehicle: ["वाहन नंबर सही लिखें, जैसे BR01ER1234।", "ਵਾਹਨ ਨੰਬਰ ਸਹੀ ਲਿਖੋ, ਜਿਵੇਂ BR01ER1234।", "Enter the vehicle number correctly, such as BR01ER1234."],
   e_bad_pin: ["पिन 4 से 6 अंकों का रखें।", "ਪਿੰਨ 4 ਤੋਂ 6 ਅੰਕਾਂ ਦਾ ਰੱਖੋ।", "The PIN must have 4 to 6 digits."],
@@ -245,7 +250,7 @@ const put = (el, h) => {
 const time = (x) => x ? new Date(x).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
 const plate = (v) => v.startsWith("DEMO") ? "DEMO" : v;
 const mapUrl = (s) => "https://www.google.com/maps/search/?api=1&query=" + (s.lat != null ? s.lat + "," + s.lng : encodeURIComponent(s.map || s.en));
-const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_demo_join", "c_demo_join"]);
+const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_demo_join", "c_demo_join"]);
 const nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function rpc(fn, args) {
   for (let i = 0; ; i++) try {

@@ -2,11 +2,12 @@
 var _a;
 lang = "en";
 let token = store.get("staff"), B = null, tab = DEMO ? "stays" : "live", edit = null, q = "";
-const TABS = DEMO ? { stays: "Tent City", places: "Parking and facilities", live: "Live rides" } : { setup: "Setup", live: "Live rides", book: "Book for someone", stays: "Tent City", places: "Parking and facilities", drivers: "Drivers", routes: "Routes and stops", programme: "Programme", numbers: "Phone numbers", notices: "Notices", settings: "Settings" };
+const TABS = DEMO ? { stays: "Tent City", places: "Parking and facilities", live: "Live rides" } : { live: "Live rides", book: "Book for someone", find: "Find a ride", drivers: "Drivers", stays: "Tent City", notices: "Notices", programme: "Programme", places: "Parking and facilities", numbers: "Phone numbers", setup: "Setup list", routes: "Routes and stops", staff: "Staff and records", settings: "Settings" };
+const GROUPS = DEMO ? { "": Object.keys(TABS) } : { "Every day": ["live", "book", "find", "drivers", "stays"], "What visitors see": ["notices", "programme", "places", "numbers"], "Setting up": ["setup", "routes", "staff", "settings"] };
 const NAMES = { waiting: "Waiting", offered: "Asking driver", accepted: "Driver coming", arrived: "Driver reached", onboard: "On ride" };
 const KINDS = { parking: "Parking", medical: "Medical", toilet: "Toilets", water: "Drinking water", help: "Help desk", police: "Police", langar: "Langar", cloak: "Cloakroom", bus: "Bus stop" }, STATES = { open: "Open", full: "Full", closed: "Hidden" }, ASK = { requested: "Waiting", confirmed: "Confirmed", declined: "Declined", cancelled: "Cancelled" };
-let S = null, show1 = "requested", find1 = "";
-const ERR = { bad_contact: "Write the name in English and a phone number of 3 to 13 digits.", bad_event: "Check the dates and the English name of the event.", no_beds: "First set how many people the app may place each night, under “Tent City settings” below.", beds_full: "Not enough places on one of those nights. Raise the number of places or decline.", stay_gone: "The pilgrim has cancelled this request.", bad_reply: "The tent or the message is too long.", need_link: "Give a phone number or a web address where places are booked.", bad_stay_settings: "Check the numbers and dates. A web address must start with https://", bad_place: "Choose the type, write the English name, and give latitude (about 25.6) and longitude (about 85.2).", driver_busy: "That driver is off duty or already has a ride.", vehicle_exists: "That vehicle number is already registered.", bad_driver: "Check the name, 10-digit phone and vehicle number.", bad_pin: "The PIN must be 4 to 6 digits.", bad_stop: "Fill in the name in all three languages, and both position numbers or neither. Latitude is about 25.6 and longitude about 85.2 in Patna.", bad_route: "Fill in the name in all three languages and choose at least two stops.", bad_notice: "Write a notice of 3 to 400 letters.", bad_settings: "One of the numbers is outside the allowed range.", short_password: "Use at least 10 characters.", too_late: "That ride has already ended.", bad_setup: "This setup link has been used or has expired. Ask for a new one.", route_closed: "No open route joins those two stops, or pickup or drop is not allowed there.", bad_phone: "Enter a correct 10-digit phone number.", bad_name: "Enter the name.", bad_party: "Too many people for one ride.", bad_login: "The user name or password is wrong." };
+let P = null, F = null, find2 = "", S = null, show1 = "requested", find1 = "";
+const ERR = { easy_pin: "That PIN is too easy to guess. Do not use one like 1111 or 1234.", short_find: "Type a ride number, at least 4 digits of a phone number, or at least 4 characters of the vehicle number.", bad_staff: "Use 3 to 30 small letters or digits for the name, such as ravi.kumar.", chief_only: "Only the main login can do this.", own_login: "You cannot stop your own login.", bad_contact: "Write the name in English and a phone number of 3 to 13 digits.", bad_event: "Check the dates and the English name of the event.", no_beds: "First set how many people the app may place each night, under “Tent City settings” below.", beds_full: "Not enough places on one of those nights. Raise the number of places or decline.", stay_gone: "The pilgrim has cancelled this request.", bad_reply: "The tent or the message is too long.", need_link: "Give a phone number or a web address where places are booked.", bad_stay_settings: "Check the numbers and dates. A web address must start with https://", bad_place: "Choose the type, write the English name, and give latitude (about 25.6) and longitude (about 85.2).", driver_busy: "That driver is off duty or already has a ride.", vehicle_exists: "That vehicle number is already registered.", bad_driver: "Check the name, 10-digit phone and vehicle number.", bad_pin: "The PIN must be 4 to 6 digits.", bad_stop: "Fill in the name in all three languages, and both position numbers or neither. Latitude is about 25.6 and longitude about 85.2 in Patna.", bad_route: "Fill in the name in all three languages and choose at least two stops.", bad_notice: "Write a notice of 3 to 400 letters.", bad_settings: "One of the numbers is outside the allowed range.", short_password: "Use at least 10 characters.", too_late: "That ride has already ended.", bad_setup: "This setup link has been used or has expired. Ask for a new one.", route_closed: "No open route joins those two stops, or pickup or drop is not allowed there.", bad_phone: "Enter a correct 10-digit phone number.", bad_name: "Enter the name.", bad_party: "Too many people for one ride.", bad_login: "The user name or password is wrong." };
 onError = (e) => {
   if (e.key === "signed_out") {
     token = null;
@@ -24,15 +25,16 @@ const qr = (text) => {
   return new Safe(q2.createSvgTag({ cellSize: 4, margin: 2, scalable: true }));
 };
 const base = () => location.href.replace(/[^/]*$/, ""), joinUrl = () => base() + "driver.html#join-" + B.joining.code;
-const waiting = () => B.drivers.filter((x) => x.pending), over = () => B.live.filter((x) => x.status === "waiting" && Date.parse(B.now) - Date.parse(x.created_at) > 3e5);
+const waiting = () => B.drivers.filter((x) => x.pending), over = () => B.live.filter((x) => x.status === "waiting" && !x.away && Date.parse(B.now) - Date.parse(x.created_at) > 3e5);
 const ALERTS = () => {
-  const o = over(), P = B.problems, free = B.drivers.filter((d) => d.on_duty && d.online && !d.busy).length, lost = B.live.filter((b) => ["accepted", "arrived"].includes(b.status) && B.drivers.some((d) => d.id === b.driver && !d.online));
+  const o = over(), P2 = B.problems, free = B.drivers.filter((d) => d.on_duty && d.online && !d.busy).length, lost = B.live.filter((b) => ["accepted", "arrived"].includes(b.status) && B.drivers.some((d) => d.id === b.driver && !d.online));
   return [
-    ...P.map((p) => html`<li class="bad"><b>${WHAT[p.what]}</b> <span>Ride ${p.id}, ${time(p.at)}. Pilgrim <a href="tel:+91${p.phone}">${p.phone}</a>. Driver ${p.driver}, ${p.vehicle}, <a href="tel:+91${p.driver_phone}">${p.driver_phone}</a>.</span><button class="btn" data-do="solved" data-id="${p.id}">Settled</button></li>`),
+    ...P2.map((p) => html`<li class="bad"><b>${WHAT[p.what]}</b> <span>Ride ${p.id}, ${time(p.at)}. Pilgrim <a href="tel:+91${p.phone}">${p.phone}</a>. Driver ${p.driver}, ${p.vehicle}, <a href="tel:+91${p.driver_phone}">${p.driver_phone}</a>.</span><button class="btn" data-do="solved" data-id="${p.id}">Settled</button></li>`),
     ...o.length ? [html`<li class="bad"><b>${o.length} waiting more than 5 minutes</b> <span>${free ? `${free} drivers are free but not on that route or too far away.` : "No driver is free. Ask more drivers to start duty."}</span></li>`] : [],
     ...lost.map((b) => html`<li><b>Ride ${b.id}: the driver’s phone is silent</b> <span>After 10 minutes the ride goes to another driver by itself.</span></li>`)
   ];
 };
+const when = (x) => new Date(x).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }), ENDED = { completed: "Completed", cancelled: "Cancelled", absent: "Passenger not found" };
 const stopName = (i) => {
   var _a2;
   return (_a2 = B.info.stops.find((s) => s.id === i)) == null ? void 0 : _a2.en;
@@ -88,13 +90,13 @@ const EV = () => window.GUIDE.events.map((e) => {
   return { key: e.id, id: o == null ? void 0 : o.id, day: (o == null ? void 0 : o.day) || e.from, until: (o == null ? void 0 : o.until) || ((o == null ? void 0 : o.day) ? o.day : e.to) || e.from, name: (o == null ? void 0 : o.name_en) || e.title.en, place: (o == null ? void 0 : o.place_en) || e.place.en, time: (o == null ? void 0 : o.time) || e.time || "", state: (o == null ? void 0 : o.state) || (e.status === "confirm" || !e.time ? "confirm" : "sure") };
 }).concat(B.programme.filter((x) => !x.key).map((x) => ({ id: x.id, day: x.day, until: x.until || x.day, name: x.name_en, place: x.place_en || "", time: x.time, state: x.state }))).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
 const TODO = () => {
-  const S2 = B.info.stops, on = new Set(B.info.routes.filter((r) => r.open).flatMap((r) => r.stops)), set = S2.filter((s2) => s2.open && s2.lat != null && on.has(s2.id)), P = (k) => B.places.filter((p) => p.kind === "parking" === k && p.state !== "closed").length, D = B.drivers.filter((d) => d.active && !d.pending).length, E = EV().filter((e) => e.state === "confirm").length, s = B.settings;
+  const S2 = B.info.stops, on = new Set(B.info.routes.filter((r) => r.open).flatMap((r) => r.stops)), set = S2.filter((s2) => s2.open && s2.lat != null && on.has(s2.id)), P2 = (k) => B.places.filter((p) => p.kind === "parking" === k && p.state !== "closed").length, D = B.drivers.filter((d) => d.active && !d.pending).length, E = EV().filter((e) => e.state === "confirm").length, s = B.settings;
   return [
     ["Pickup and drop points", set.some((x) => x.pickup) && set.some((x) => x.drop), `${set.filter((x) => x.pickup).length} pickup and ${set.filter((x) => x.drop).length} drop points have a position. Pilgrims can book only where a position is set.`, "routes", "Add points"],
     ["Drivers", D > 0, `${D} drivers can log in. Drivers can register themselves with a QR code.`, "drivers", "Add drivers"],
     ["Tent City", s.stay_mode !== "requests" || s.stay_beds != null, s.stay_mode === "link" ? "Pilgrims are sent to another number or website." : s.stay_mode === "closed" ? "Booking is closed." : s.stay_beds ? `Up to ${s.stay_beds} people each night.` : "Set how many people may be placed each night. Until then no request can be confirmed.", "stays", "Set places"],
-    ["Parking", P(true) > 0, `${P(true)} parking places entered.`, "places", "Add parking"],
-    ["Facilities", P(false) > 0, `${P(false)} places entered: toilets, water, medical, help desks and others.`, "places", "Add facilities"],
+    ["Parking", P2(true) > 0, `${P2(true)} parking places entered.`, "places", "Add parking"],
+    ["Facilities", P2(false) > 0, `${P2(false)} places entered: toilets, water, medical, help desks and others.`, "places", "Add facilities"],
     ["Phone numbers", !!s.helpline && B.contacts.length > 0, `${s.helpline ? "The control room phone is " + s.helpline + "." : "The control room phone is not set."} ${B.contacts.length} event numbers entered.`, "numbers", "Add numbers"],
     ["Programme", !E, E ? `${E} events still need a time or confirmation.` : "Every event is confirmed.", "programme", "Check events"],
     ["Open the service", s.mode === "live", s.mode === "live" ? "The service is live." : s.mode === "paused" ? "Booking is paused." : "The app is in trial mode and says so. Change Mode to Live when everything above is ready.", "settings", "Open settings"]
@@ -110,15 +112,18 @@ function show() {
   }
 }
 function tabs() {
-  put($("#tabs"), html`${Object.entries(TABS).map(([k, v]) => {
+  $("#page").textContent = $("#menu").textContent = TABS[tab];
+  put($("#tabs"), html`${Object.entries(GROUPS).map(([g, l]) => html`<div>${g ? html`<p>${g}</p>` : ""}${l.map((k) => {
+    const v = TABS[k];
     const n = k === "setup" ? TODO().filter((x) => !x[1]).length : k === "stays" ? B.stays_waiting : k === "drivers" ? waiting().length : k === "live" ? B.problems.length : 0;
-    return html`<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${v}${n ? html` <em>${n}</em>` : ""}</button>`;
-  })}`);
+    return html`<button data-tab="${k}" aria-current="${k === tab ? "page" : "false"}">${v}${n ? html` <em>${n}</em>` : ""}</button>`;
+  })}</div>`)}`);
 }
 function nums() {
   const c = (s) => B.live.filter((x) => s.includes(x.status)).length, d = B.today, m = (s) => s == null ? "–" : Math.round(s / 60 * 10) / 10 + " min", late = B.live.filter((x) => x.late).length;
   $("#modeName").textContent = DEMO ? "Demo, sample data" : { trial: "Trial mode", live: "Live", paused: "Booking paused" }[B.settings.mode];
-  put($("#nums"), html`${[[c(["waiting", "offered"]), "waiting for a driver"], [c(["accepted", "arrived"]), "driver coming or reached"], [c(["onboard"]), "on a ride"], [late, "drivers late", late], [B.drivers.filter((x) => x.on_duty && x.online).length + " / " + B.drivers.filter((x) => x.active && !x.pending).length, "drivers on duty"], [B.stays_waiting, "Tent City requests waiting"], [d.completed, "rides done today"], [d.people, "people carried today"], [m(d.match_seconds), "average to confirm a driver"], [m(d.reach_seconds), "average for driver to reach"]].map(([n, l, hot]) => html`<div class="${hot ? "hot" : ""}"><b>${n}</b>${l}</div>`)}`);
+  const big = [[c(["waiting", "offered"]), "waiting for a driver", over().length], [c(["accepted", "arrived"]), "driver coming or reached", late], [c(["onboard"]), "on a ride"], [B.drivers.filter((x) => x.on_duty && x.online).length + " / " + B.drivers.filter((x) => x.active && !x.pending).length, "drivers on duty"]];
+  put($("#nums"), html`${big.map(([n, l, hot]) => html`<div class="${hot ? "hot" : ""}"><b>${n}</b>${l}</div>`)}<p>Today: ${d.completed} rides, ${d.people} people.${d.match_seconds == null ? "" : ` A driver confirms in ${m(d.match_seconds)} on average.`}${d.reach_seconds == null ? "" : ` A driver arrives in ${m(d.reach_seconds)} on average.`}${late ? html` <b>Drivers late: ${late}.</b>` : ""}</p>`);
 }
 const V = {
   setup: () => html`<p class="hint">Fill these in any order. Everything appears in the app within two minutes.</p><ul class="todo">${TODO().map(([n, ok, say, to, go]) => html`<li class="${ok ? "done" : ""}"><i aria-hidden="true">${ok ? "✓" : ""}</i><div><b>${n}</b><p>${say}</p></div><button class="btn ${ok ? "" : "main"}" data-tab="${to}">${ok ? "Change" : go}</button></li>`)}</ul>
@@ -134,12 +139,11 @@ const V = {
     <div class="scroll"><table class="stack"><thead><tr><th>Event</th><th>From</th><th>Until</th><th>Time</th><th>State</th><th></th></tr></thead><tbody>${EV().map((e, i) => html`<tr data-ev="${i}"><td><b>${e.name}</b><br>${e.place}</td><td><input type="date" data-f="day" value="${e.day}" aria-label="From"></td><td><input type="date" data-f="until" value="${e.until}" aria-label="Until"></td><td><input data-f="time" value="${e.time}" maxlength="60" aria-label="Time"></td><td><select data-f="state" aria-label="State">${[["confirm", "To be confirmed"], ["sure", "Confirmed"], ["cancelled", "Cancelled"]].map(([k, v]) => html`<option value="${k}" ${k === e.state ? "selected" : ""}>${v}</option>`)}</select></td><td><button class="btn main" data-do="evsave" data-id="${i}">Save</button>${e.key ? "" : html` <button class="btn" data-do="evdel" data-id="${e.id}">Remove</button>`}</td></tr>`)}</tbody></table></div>
     <form class="form" data-save="event"><h3>Add an event</h3>${f("v_day", "Date", "", "type=date")}${f("v_until", "Until (blank for one day)", "", "type=date")}${f("v_time", "Time")}${f("v_en", "Name in English")}${f("v_hi", "Name in Hindi (blank uses English)")}${f("v_pa", "Name in Punjabi (blank uses English)")}${f("v_pen", "Place in English")}${f("v_phi", "Place in Hindi")}${f("v_ppa", "Place in Punjabi")}${chk("v_sure", "Confirmed", true)}<button class="btn main">Add event</button></form>`,
   live() {
-    const A = DEMO ? [] : ALERTS();
     const free = B.drivers.filter((d) => d.on_duty && d.online && !d.busy);
-    return html`${A.length ? html`<ul class="alerts">${A}</ul>` : ""}<p class="hint">Rides are matched to drivers automatically. Use “Send driver” only to step in. Green drivers are free, orange ones are on a ride, and grey ones have stopped sending their position.</p>
-    ${B.live.length ? html`<div class="scroll"><table><thead><tr><th>No.</th><th>State</th><th>Since booking</th><th>Pilgrim</th><th>Boarding code</th><th>People</th><th>From and to</th><th>Driver</th><th>Step in</th></tr></thead><tbody>${B.live.map((b) => {
+    return html`<p class="hint">Rides are matched to drivers automatically. Use “Send driver” only to step in. Green drivers are free, orange ones are on a ride, and grey ones have stopped sending their position.</p>
+    ${B.live.length ? html`<div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>State</th><th>Since booking</th><th>Pilgrim</th><th>Boarding code</th><th>People</th><th>From and to</th><th>Driver</th><th>Step in</th></tr></thead><tbody>${B.live.map((b) => {
       const d = B.drivers.find((x) => x.id === b.driver);
-      return html`<tr class="${b.late ? "late" : ""}"><td>${b.id}</td><td><span class="pill ${b.status}">${NAMES[b.status]}</span>${b.late ? " late" : ""}${b.code_tries >= 5 ? " code locked" : ""}</td><td>${mins(b.created_at)}</td><td>${b.name}<br>${b.phone}</td><td>${b.code}</td><td>${b.party}${b.assist ? ", needs help" : ""}</td><td>${stopName(b.from)} →<br>${stopName(b.to)}</td><td>${d ? html`${d.vehicle}<br>${d.name}, ${d.phone}` : "–"}</td>
+      return html`<tr class="${b.late ? "late" : ""}"><td data-l="Ride">${b.id}</td><td><span class="pill ${b.status}">${NAMES[b.status]}</span>${b.late ? " late" : ""}${b.away ? html`<br>App closed, so no driver is sent` : ""}${b.code_tries >= 5 ? " code locked" : ""}</td><td data-l="Since booking">${mins(b.created_at)}</td><td>${b.name}<br>${b.phone}</td><td data-l="Boarding code">${b.code}</td><td data-l="People">${b.party}${b.assist ? ", needs help" : ""}</td><td>${stopName(b.from)} →<br>${stopName(b.to)}</td><td>${d ? html`${d.vehicle}<br>${d.name}, ${d.phone}` : "–"}</td>
       <td>${DEMO ? "" : b.status === "onboard" ? "" : html`<select data-assign="${b.id}" aria-label="Send driver for ride ${b.id}"><option value="">Send driver…</option>${free.map((x) => html`<option value="${x.id}">${x.vehicle} ${x.name}</option>`)}</select> `}${DEMO ? "" : html`<button class="btn" data-do="cancel" data-id="${b.id}">Cancel</button>`}</td></tr>`;
     })}</tbody></table></div>` : html`<p>No rides in progress.</p>`}`;
   },
@@ -186,6 +190,19 @@ const V = {
     <div class="join2"><div><h3>Boards for the pickup points</h3><p>One printed page for each pickup point, with its name and a QR code that opens booking there.</p>${chk("bd_on", "Let people book with the board when their phone cannot find its location", B.info.board)}<p class="hint">With this on, someone who photographs a board could book from elsewhere. Turn it on only where many phones fail to find their location.</p><div class="acts"><button class="btn main" data-do="boards">Print the boards</button></div></div></div>
     <form class="form" data-save="stop"><h3>${s.id ? "Change " + s.en : "Add a stop"}</h3>${f("s_hi", "Name in Hindi", s.hi)}${f("s_pa", "Name in Punjabi", s.pa)}${f("s_en", "Name in English", s.en)}${f("s_map", "Words to search on the map", s.map)}${f("s_pos", "Paste the Google Maps link or position here")}${f("s_lat", "Latitude", s.lat)}${f("s_lng", "Longitude", s.lng)}${chk("s_pick", "Pickup allowed", s.pickup !== false)}${chk("s_drop", "Drop allowed", s.drop !== false)}${chk("s_open", "Open", s.open !== false)}<p class="full hint">The position fills in from a Google Maps link, from numbers such as 25.5960, 85.2300, or by tapping the place on the map above.</p><button type="button" class="btn" data-do="here">Use where I am standing</button><button class="btn main">Save stop</button>${s.id ? html`<button type="button" class="btn" data-do="new">Add new instead</button>` : ""}</form>`;
   },
+  find: () => html`<p class="hint">For lost luggage, a complaint or a missing person. Finds finished rides too.</p>
+    <form class="form" data-save="find">${f("w_find", "Ride number, phone number or vehicle number", find2)}<button class="btn main">Find</button></form>
+    ${!F ? "" : F.length ? html`<div class="scroll"><table class="stack"><thead><tr><th>Ride</th><th>When</th><th>Passenger</th><th>From and to</th><th>Driver</th><th>How it ended</th></tr></thead><tbody>${F.map((x) => html`<tr><td data-l="Ride">${x.id}</td><td data-l="When">${when(x.started_at || x.created_at)}</td><td>${x.phone === "-" ? "Details erased" : html`<b>${x.name}</b>, ${x.party}<br><a href="tel:+91${x.phone}">${x.phone}</a>`}</td><td>${stopName(x.from)} →<br>${stopName(x.to)}</td><td>${x.vehicle ? html`<b>${x.vehicle}</b><br>${x.driver}, <a href="tel:+91${x.driver_phone}">${x.driver_phone}</a>` : "None"}</td><td>${ENDED[x.status] || NAMES[x.status]}${x.ended_at ? ", " + time(x.ended_at) : ""}${x.problem ? html`<br><b class="badt">${WHAT[x.problem]}</b>` : ""}</td></tr>`)}</tbody></table></div>${F.length === 100 ? html`<p class="hint">The newest 100 are shown.</p>` : ""}` : html`<p>No ride found.</p>`}`,
+  staff() {
+    if (!P) return html`<p>Loading…</p>`;
+    if (!P.chief) return html`<p>Only the main login can add staff and see the record of changes. You can change your own password under Settings.</p>`;
+    return html`<p class="hint">Give each person a login of their own. Then the record below shows who did what, and one person can be stopped without changing everyone’s password.</p>
+    <form class="form" data-save="staff"><h3>Add a person</h3>${f("y_name", "Login name, such as ravi.kumar", "", "autocapitalize=none autocomplete=off")}<button class="btn main">Make their link</button><p class="full hint">The link works once, for one day. The person opens it and chooses a password. The same button gives a new link to someone who forgot their password.</p></form>
+    ${P.link ? html`<div class="join2"><div><h3>Link for ${P.link.name}</h3><p>Send it only to ${P.link.name}. It is shown only now.</p><p class="hint wrapany">${P.link.url}</p><div class="acts"><button class="btn main" data-do="linkcopy">Copy the link</button></div></div><div class="qr">${qr(P.link.url)}</div></div>` : ""}
+    <div class="scroll"><table><thead><tr><th>Login</th><th>State</th><th></th></tr></thead><tbody>${P.staff.map((x) => html`<tr><td><b>${x.name}</b>${x.chief ? ", main login" : ""}</td><td><span class="pill ${x.active ? "on" : ""}">${!x.active ? "Stopped" : x.on ? "Logged in" : "Can log in"}</span></td><td>${x.active && x.id !== P.me ? html`<button class="btn" data-do="stopstaff" data-id="${x.id}">Stop this login</button>` : ""}</td></tr>`)}${P.invited.map((x) => html`<tr><td>${x.name}</td><td><span class="pill">Link not used yet</span></td><td></td></tr>`)}</tbody></table></div>
+    <h3>Who did what, latest first</h3><div class="scroll"><table><thead><tr><th>When</th><th>Login</th><th>Action</th><th>Detail</th></tr></thead><tbody>${P.log.map((x) => html`<tr><td>${when(x.at)}</td><td>${x.name}</td><td>${x.action}</td><td>${x.detail}</td></tr>`)}</tbody></table></div>
+    <form class="form" data-save="erase"><h3>Erase names and phone numbers after the Mela</h3>${f("z_days", "From rides and stays that ended this many days ago", 7, "inputmode=numeric")}<div><label for="z_pass">Your password</label><input id="z_pass" type="password" autocomplete="current-password"></div><button class="btn main">Erase for good</button><p class="full hint">This cannot be undone. Lost luggage and complaints can no longer be traced for those rides. The daily counts stay.</p></form>`;
+  },
   notices: () => html`<form class="form" data-save="notice"><div class="full"><label for="n_body">Notice shown to every pilgrim. Write it in each language that is needed.</label><textarea id="n_body" rows="3" maxlength="400"></textarea></div><button class="btn main">Show notice</button></form><ul class="notes">${B.info.notices.map((n) => html`<li>${n.body}<small>${time(n.at)}</small><button class="btn quiet" data-do="unnotice" data-id="${n.id}">Remove</button></li>`)}</ul>`,
   settings() {
     const s = B.settings;
@@ -197,6 +214,9 @@ const V = {
 };
 const rowsD = (L) => html`${L.map((x) => html`<tr><td><b>${x.vehicle}</b></td><td>${x.name}</td><td>${x.phone}</td><td>${routeName(x.route)}</td><td><span class="pill ${x.on_duty && x.online ? "on" : ""}">${x.pending ? "Waiting for approval" : !x.active ? "Not allowed" : x.busy ? "On a ride" : x.on_duty ? x.online ? "Free" : "Phone offline" : "Off duty"}</span></td><td>${x.done}</td><td><button class="btn" data-do="editd" data-id="${x.id}">Change</button></td></tr>`)}`;
 function draw(force = true) {
+  const A = tab === "live" && !DEMO ? ALERTS() : [];
+  $("#alerts").hidden = !A.length;
+  put($("#alerts"), html`${A}`);
   const el = $("#tab");
   if (!force) {
     drawMap();
@@ -216,8 +236,7 @@ if (setup) {
   token = null;
   store.set("staff", null);
   $("#login h2").textContent = "Choose your password";
-  $("#user").value = "control";
-  $("#user").readOnly = true;
+  $("#userbox").hidden = true;
   $("label[for=pass]").textContent = "New password, 10 characters or more";
   $("#pass").autocomplete = "new-password";
   $("#login .main").textContent = "Save and log in";
@@ -267,7 +286,9 @@ $("#login").onsubmit = (e) => {
 $("#out").onclick = () => {
   rpc("c_logout", { token }).catch(() => {
   });
-  token = B = null;
+  token = B = P = F = null;
+  find2 = "";
+  tab = "live";
   store.set("staff", null);
   show();
 };
@@ -275,15 +296,26 @@ const loadStays = async () => {
   S = await rpc("c_stays", { token, show: show1, find: find1 });
   if (tab === "stays") draw();
 };
+const loadStaff = async () => {
+  P = await rpc("c_staff", { token });
+  if (tab === "staff") draw();
+};
+const menu = (on) => {
+  $("#menu").setAttribute("aria-expanded", on);
+  $("#tabs").classList.toggle("open", on);
+};
+$("#menu").onclick = () => menu($("#menu").getAttribute("aria-expanded") !== "true");
 const openTab = (e) => {
   var _a2;
   const k = (_a2 = e.target.closest("[data-tab]")) == null ? void 0 : _a2.dataset.tab;
   if (k) {
     tab = k;
     edit = null;
+    menu(false);
     tabs();
     draw();
     if (k === "stays") act(null, loadStays);
+    if (k === "staff") act(null, loadStaff);
   }
 };
 $("#tabs").onclick = openTab;
@@ -326,6 +358,7 @@ live.onclick = (p) => {
   if ($("#s_lat")) setAt(p.lat, p.lng);
 };
 function drawMap() {
+  $("#map").classList.toggle("many", tab === "live");
   const el = $("#map"), S2 = B.info.stops.filter((s) => s.lat != null), stops = S2.map((s) => ({ id: "s" + s.id, lat: s.lat, lng: s.lng, kind: "stop", text: s.en, radius: s.pickup ? B.settings.pickup_metres : 0 }));
   if (tab === "live") return live.show(el, "live" + S2.length + B.drivers.some((d) => d.lat != null), [...stops, ...B.drivers.filter((d) => d.lat != null).map((d) => ({ id: "d" + d.id, lat: d.lat, lng: d.lng, kind: !d.online || d.seen > 90 ? "lost" : d.busy ? "busy" : "free", text: d.vehicle }))]);
   if (tab === "routes") {
@@ -333,8 +366,8 @@ function drawMap() {
     return live.show(el, "routes" + S2.length + ((edit == null ? void 0 : edit.s) || "") + !!pin.length, stops.length || pin.length ? [...stops, ...pin] : [{ id: "new", lat: 25.596, lng: 85.23, kind: "lost", text: "Tap the map to place a stop" }]);
   }
   if (tab === "places") {
-    const a = num("s_lat"), b = num("s_lng"), pin = a && b ? [{ id: "new", lat: a, lng: b, kind: "me", text: "This place" }] : [], P = B.places.filter((x) => x.id !== edit).map((x) => ({ id: "p" + x.id, lat: x.lat, lng: x.lng, kind: x.state === "open" ? "free" : x.state === "full" ? "busy" : "lost", text: x.name_en }));
-    return live.show(el, "places" + P.length + (edit || "") + !!pin.length, P.length || pin.length ? [...P, ...pin] : [{ id: "new", lat: 25.596, lng: 85.23, kind: "lost", text: "Tap the map to add a place" }]);
+    const a = num("s_lat"), b = num("s_lng"), pin = a && b ? [{ id: "new", lat: a, lng: b, kind: "me", text: "This place" }] : [], P2 = B.places.filter((x) => x.id !== edit).map((x) => ({ id: "p" + x.id, lat: x.lat, lng: x.lng, kind: x.state === "open" ? "free" : x.state === "full" ? "busy" : "lost", text: x.name_en }));
+    return live.show(el, "places" + P2.length + (edit || "") + !!pin.length, P2.length || pin.length ? [...P2, ...pin] : [{ id: "new", lat: 25.596, lng: 85.23, kind: "lost", text: "Tap the map to add a place" }]);
   }
   live.hide(el);
 }
@@ -368,7 +401,7 @@ $("#tab").onchange = (e) => {
     await load();
   });
 };
-$("#tab").onclick = (e) => {
+$("#alerts").onclick = $("#tab").onclick = (e) => {
   var _a2;
   const b = e.target.closest("[data-do]");
   if (!b) return;
@@ -459,6 +492,14 @@ $("#tab").onclick = (e) => {
       await loadStays();
     });
   }
+  if (k === "linkcopy") return act(b, async () => {
+    await navigator.clipboard.writeText(P.link.url);
+    toast("Link copied", false);
+  });
+  if (k === "stopstaff") return sure(b, "Tap again") && act(b, async () => {
+    await rpc("c_staff_stop", { token, id });
+    await loadStaff();
+  });
   if (k === "here") return (_a2 = navigator.geolocation) == null ? void 0 : _a2.getCurrentPosition((p) => {
     setAt(p.coords.latitude, p.coords.longitude);
     toast(`Position filled in, exact to about ${Math.round(p.coords.accuracy)} m.`, p.coords.accuracy > 50);
@@ -475,6 +516,26 @@ $("#tab").onsubmit = (e) => {
   e.preventDefault();
   const k = e.target.dataset.save, btn = e.submitter, on = (i) => $("#" + i).checked;
   act(btn, async () => {
+    if (k === "find") {
+      find2 = val("w_find");
+      F = await rpc("c_find", { token, find: find2 });
+      return draw();
+    }
+    if (k === "staff") {
+      const r = await rpc("c_staff_invite", { token, username: val("y_name") });
+      await loadStaff();
+      P.link = { name: r.name, url: location.href.replace(/[?#].*/, "") + "#setup-" + r.code };
+      return draw();
+    }
+    if (k === "erase") {
+      const days = num("z_days");
+      if (days == null || Number.isNaN(days)) return toast(ERR.bad_settings);
+      if (!sure(btn, "Tap again to erase")) return;
+      const r = await rpc("c_erase", { token, days, password: $("#z_pass").value });
+      if (r.error) throw Object.assign(new Error(r.error), { key: r.error });
+      toast(`Erased from ${r.rides} rides and ${r.stays} Tent City requests.`, false);
+      return loadStaff();
+    }
     if (k === "driver") await rpc("c_save_driver", { token, id: typeof edit === "number" ? edit : null, name: val("d_name"), phone: val("d_phone"), vehicle: val("d_vehicle"), pin: val("d_pin"), route: num("d_route"), active: on("d_active") });
     if (k === "import") {
       const rows = val("csv").split("\n").filter((x) => x.trim()).map((x) => {
@@ -569,4 +630,4 @@ if (DEMO) {
 show();
 poll(async () => {
   if (token) await load();
-}, DEMO ? 1500 : 5e3);
+}, () => DEMO ? 1500 : document.hidden ? 2e4 : ["live", "drivers", "stays"].includes(tab) ? 5e3 : 12e3);

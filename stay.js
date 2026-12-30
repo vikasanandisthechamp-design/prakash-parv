@@ -115,8 +115,21 @@ $("#guide").addEventListener("submit", (e) => {
     const people = /^\d+$/.test(v("tp")) ? +v("tp") : 0, name = v("tn"), phone = v("tm");
     if (!people || people > info.stay.max) return toast(t("e_bad_people", { n: info.stay.max }));
     if (!v("ta") || !v("tl")) return toast(t("e_bad_dates"));
-    const r = await rpc("p_stay_ask", { name, phone, people, assist: $("#tx").checked, arrive: v("ta"), leave: v("tl"), ...DEMO && { room: DEMO } });
-    stays.tokens = [r.token, ...stays.tokens].slice(0, 10);
+    const tok = stays.tok || (stays.tok = secret());
+    if (!stays.tokens.includes(tok)) stays.tokens = [tok, ...stays.tokens].slice(0, 10);
+    saveStays();
+    let r;
+    try {
+      r = await rpc("p_stay_ask", { token: tok, name, phone, people, assist: $("#tx").checked, arrive: v("ta"), leave: v("tl"), ...DEMO && { room: DEMO } });
+    } catch (e2) {
+      if (e2.key !== "network") {
+        stays.tokens = stays.tokens.filter((x) => x !== tok);
+        stays.tok = null;
+        saveStays();
+      }
+      throw e2;
+    }
+    stays.tok = null;
     stays.seen[r.token] = r.stay;
     stays.form = false;
     stays.draft = {};
