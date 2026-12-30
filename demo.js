@@ -10,10 +10,12 @@ Object.assign(T, {
   x_tent: ["टेंट सिटी बुकिंग", "ਟੈਂਟ ਸਿਟੀ ਬੁਕਿੰਗ", "Tent City booking"],
   x_tent_p: ["यह फोन श्रद्धालु का, दूसरा नियंत्रण कक्ष का।", "ਇਹ ਫ਼ੋਨ ਸ਼ਰਧਾਲੂ ਦਾ, ਦੂਜਾ ਕੰਟਰੋਲ ਰੂਮ ਦਾ।", "This phone is the pilgrim’s, the other the control room’s."],
   x_tent_go: ["टेंट सिटी का डेमो शुरू करें", "ਟੈਂਟ ਸਿਟੀ ਦਾ ਡੈਮੋ ਸ਼ੁਰੂ ਕਰੋ", "Start the Tent City demo"],
-  x_two: ["दूसरा फोन जोड़ें", "ਦੂਜਾ ਫ਼ੋਨ ਜੋੜੋ", "Connect the second phone"],
+  x_two: ["और फोन जोड़ें", "ਹੋਰ ਫ਼ੋਨ ਜੋੜੋ", "Connect more phones"],
   x_two_p: ["पहले फोन पर दिख रहा QR स्कैन करना काफी है। या उसके 6 अक्षर यहां लिखें।", "ਪਹਿਲੇ ਫ਼ੋਨ ਤੇ ਦਿਖ ਰਿਹਾ QR ਸਕੈਨ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ। ਜਾਂ ਉਸਦੇ 6 ਅੱਖਰ ਇੱਥੇ ਲਿਖੋ।", "Scanning the QR on phone 1 is enough. Or type its 6 characters here."],
   x_join: ["चालक", "ਚਾਲਕ", "As the driver"],
+  x_join_p: ["यात्री", "ਯਾਤਰੀ", "As a passenger"],
   x_join_t: ["नियंत्रण कक्ष", "ਕੰਟਰੋਲ ਰੂਮ", "As the control room"],
+  x_three: ["एक स्क्रीन पर 1 यात्री और 3 चालक देखें", "ਇੱਕ ਸਕ੍ਰੀਨ ਤੇ 1 ਯਾਤਰੀ ਅਤੇ 3 ਚਾਲਕ ਵੇਖੋ", "See 1 passenger and 3 drivers on one screen"],
   x_big: ["बड़ी स्क्रीन या प्रोजेक्टर पर दोनों फोन साथ दिखाएं", "ਵੱਡੀ ਸਕ੍ਰੀਨ ਜਾਂ ਪ੍ਰੋਜੈਕਟਰ ਤੇ ਦੋਵੇਂ ਫ਼ੋਨ ਇਕੱਠੇ ਦਿਖਾਓ", "Show both phones together on a big screen or projector"],
   x_note: ["डेमो असली चालकों, यात्रियों और रिकॉर्ड से अलग रहता है और एक दिन बाद मिट जाता है। सड़क का रास्ता OpenStreetMap के सर्वर से आता है।", "ਡੈਮੋ ਅਸਲ ਚਾਲਕਾਂ, ਯਾਤਰੀਆਂ ਅਤੇ ਰਿਕਾਰਡ ਤੋਂ ਵੱਖ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਦਿਨ ਬਾਅਦ ਮਿਟ ਜਾਂਦਾ ਹੈ। ਸੜਕ ਦਾ ਰਾਹ OpenStreetMap ਦੇ ਸਰਵਰ ਤੋਂ ਆਉਂਦਾ ਹੈ।", "The demo is kept apart from real drivers, pilgrims and records, and is erased after a day. The road route comes from an OpenStreetMap server."],
   x_noloc: ["लोकेशन नहीं मिली, इसलिए डेमो कंगन घाट पर दिखेगा।", "ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਡੈਮੋ ਕੰਗਣ ਘਾਟ ਤੇ ਦਿਖੇਗਾ।", "No location found, so the demo will be shown at Kangan Ghat."]
@@ -55,22 +57,39 @@ $("#here").onclick = async () => {
   }
   begin(b, p && { lat: p.lat, lng: p.lng });
 };
-const join = (btn, code, tent) => act(btn, async () => {
+const join = (btn, code, tent, again) => act(btn, async () => {
+  code = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const page = (n = "") => (tent ? "control" : "driver") + ".html?demo=" + code + (n && "&d=" + n);
+  if (again && !tent) {
+    const n = localStorage.getItem("pp_" + code + "_mine");
+    if (n && localStorage.getItem("pp_" + code + n + "_driver")) return location.replace(page(n));
+  }
   const r = await rpc(tent ? "c_demo_join" : "d_demo_join", { code });
-  keep(r.code, tent ? "staff" : "driver", r.token);
-  location.replace((tent ? "control" : "driver") + ".html?demo=" + r.code);
+  code = r.code;
+  if (tent) keep(code, "staff", r.token);
+  else {
+    keep(code + r.n, "driver", r.token);
+    keep(code + r.n, "n", r.n);
+    keep(code, "mine", r.n);
+  }
+  location.replace(page(r.n));
 });
 $("#two").onsubmit = (e) => {
-  var _a;
+  var _a, _b;
   e.preventDefault();
-  join(e.submitter, $("#room").value, ((_a = e.submitter) == null ? void 0 : _a.value) === "tent");
+  if (((_a = e.submitter) == null ? void 0 : _a.value) === "guest") return act(e.submitter, async () => {
+    const code = $("#room").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    await rpc("p_demo_info", { code });
+    location.replace("./?demo=" + code);
+  });
+  join(e.submitter, $("#room").value, ((_b = e.submitter) == null ? void 0 : _b.value) === "tent");
 };
 const steps = () => [["#steps", STEPS], ["#steps2", TENT_STEPS]].forEach(([el, L]) => put($(el), html`${L.map((s) => html`<li><span>${s[LANGS.indexOf(lang)]}</span></li>`)}`));
 i18n(steps);
 steps();
-const invited = location.hash.toUpperCase().match(/^#([A-Z2-9]{6})(-T)?$/);
+const invited = location.hash.toUpperCase().match(/^#([A-Z2-9]{6})(-T|-N)?$/);
 if (invited) {
   $("#room").value = invited[1];
   $("#starts").hidden = true;
-  join(null, invited[1], !!invited[2]);
+  join(null, invited[1], invited[2] === "-T", !invited[2]);
 }

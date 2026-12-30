@@ -5,8 +5,13 @@ const T = {
   pair_how_t: ["दूसरे फोन के कैमरे से यह कोड स्कैन करें। वह नियंत्रण कक्ष बन जाएगा।", "ਦੂਜੇ ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਨਾਲ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਉਹ ਕੰਟਰੋਲ ਰੂਮ ਬਣ ਜਾਵੇਗਾ।", "Scan this with the second phone’s camera. That phone becomes the control room."],
   pair_wait_t: ["नियंत्रण कक्ष के जुड़ने का इंतजार", "ਕੰਟਰੋਲ ਰੂਮ ਦੇ ਜੁੜਨ ਦੀ ਉਡੀਕ", "Waiting for the control room to connect"],
   demo_linked_t: ["नियंत्रण कक्ष जुड़ गया। अब अनुरोध भेजें।", "ਕੰਟਰੋਲ ਰੂਮ ਜੁੜ ਗਿਆ। ਹੁਣ ਬੇਨਤੀ ਭੇਜੋ।", "The control room is connected. Now send a request."],
-  demo_strip: ["दो फोन का डेमो। असली बुकिंग नहीं।", "ਦੋ ਫ਼ੋਨਾਂ ਦਾ ਡੈਮੋ। ਅਸਲ ਬੁਕਿੰਗ ਨਹੀਂ।", "Two-phone demo. Not a real booking."],
-  demo_linked: ["दूसरा फोन जुड़ गया, चालक ड्यूटी पर है।", "ਦੂਜਾ ਫ਼ੋਨ ਜੁੜ ਗਿਆ, ਚਾਲਕ ਡਿਊਟੀ ਤੇ ਹੈ।", "Second phone connected. The driver is on duty."],
+  demo_strip: ["डेमो {n}। असली बुकिंग नहीं।", "ਡੈਮੋ {n}। ਅਸਲ ਬੁਕਿੰਗ ਨਹੀਂ।", "Demo {n}. Not a real booking."],
+  demo_linked: ["चालक का फोन जुड़ गया और ड्यूटी पर है।", "ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਜੁੜ ਗਿਆ ਅਤੇ ਡਿਊਟੀ ਤੇ ਹੈ।", "Driver’s phone connected and on duty."],
+  add_phone: ["एक और चालक या यात्री जोड़ें", "ਇੱਕ ਹੋਰ ਚਾਲਕ ਜਾਂ ਯਾਤਰੀ ਜੋੜੋ", "Add another driver or passenger"],
+  add_close: ["बंद करें", "ਬੰਦ ਕਰੋ", "Close"],
+  drivers_on: ["ड्यूटी पर चालक: {n}", "ਡਿਊਟੀ ਤੇ ਚਾਲਕ: {n}", "Drivers on duty: {n}"],
+  add_how: ["कोड स्कैन करने वाला हर नया फोन एक और चालक बनता है, कुल 5 तक। दूसरा यात्री जोड़ने के लिए यह पता खोलें, कोड लिखें और “यात्री” दबाएं।", "ਕੋਡ ਸਕੈਨ ਕਰਨ ਵਾਲਾ ਹਰ ਨਵਾਂ ਫ਼ੋਨ ਇੱਕ ਹੋਰ ਚਾਲਕ ਬਣਦਾ ਹੈ, ਕੁੱਲ 5 ਤੱਕ। ਦੂਜਾ ਯਾਤਰੀ ਜੋੜਨ ਲਈ ਇਹ ਪਤਾ ਖੋਲ੍ਹੋ, ਕੋਡ ਲਿਖੋ ਅਤੇ “ਯਾਤਰੀ” ਦਬਾਓ।", "Every new phone that scans this becomes one more driver, up to 5. For a second passenger, open this address, type the code and press “As a passenger”."],
+  sim_dist: ["डेमो ई-रिक्शा {n}, पिकअप से {m} मीटर दूर। सबसे पास वाले खाली चालक का फोन पहले बजता है।", "ਡੈਮੋ ਈ-ਰਿਕਸ਼ਾ {n}, ਪਿਕਅੱਪ ਤੋਂ {m} ਮੀਟਰ ਦੂਰ। ਸਭ ਤੋਂ ਨੇੜੇ ਵਾਲੇ ਖਾਲੀ ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਪਹਿਲਾਂ ਵੱਜਦਾ ਹੈ।", "Demo e-rickshaw {n}, {m} m from the pickup point. The nearest free driver’s phone rings first."],
   sim_on: ["गाड़ी अपने आप चलती दिखेगी (डेमो)", "ਗੱਡੀ ਆਪਣੇ ਆਪ ਚੱਲਦੀ ਦਿਖੇਗੀ (ਡੈਮੋ)", "The drive is simulated for this demo"],
   sim_off: ["इस फोन की असली लोकेशन चल रही है", "ਇਸ ਫ਼ੋਨ ਦੀ ਅਸਲ ਲੋਕੇਸ਼ਨ ਚੱਲ ਰਹੀ ਹੈ", "Using this phone's real location"],
   sim_real: ["असली GPS लगाएं", "ਅਸਲ GPS ਲਗਾਓ", "Use real GPS"],
@@ -221,7 +226,8 @@ const T = {
 };
 const LANGS = ["hi", "pa", "en"];
 const DEMO = (/^[A-Z2-9]{6}$/.exec((new URLSearchParams(location.search).get("demo") || "").toUpperCase()) || [])[0];
-const box = (k) => (DEMO && k !== "lang" ? "pp_" + DEMO + "_" : "pp_") + k;
+const NTH = DEMO && (/^[1-5]$/.exec(new URLSearchParams(location.search).get("d") || "") || [])[0] || "";
+const box = (k) => (DEMO && k !== "lang" ? "pp_" + DEMO + NTH + "_" : "pp_") + k;
 const store = { get(k) {
   try {
     return JSON.parse(localStorage.getItem(box(k)));
@@ -258,7 +264,7 @@ const put = (el, h) => {
   return false;
 };
 const time = (x) => x ? new Date(x).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
-const plate = (v) => v.startsWith("DEMO") ? "DEMO" : v;
+const plate = (v) => v.startsWith("DEMO") ? "DEMO " + (v.slice(10) || 1) : v;
 const mapUrl = (s) => "https://www.google.com/maps/search/?api=1&query=" + (s.lat != null ? s.lat + "," + s.lng : encodeURIComponent(s.map || s.en));
 const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_go", "d_demo_join", "c_demo_join"]);
 const nap = (ms) => new Promise((ok) => setTimeout(ok, ms));

@@ -1,6 +1,7 @@
 "use strict";
 const sim = !DEMO ? null : {
   on: store.get("sim") !== false,
+  n: store.get("n") || 1,
   legs: {},
   a: null,
   z: null,
@@ -17,8 +18,8 @@ const sim = !DEMO ? null : {
     };
     this.a = at("pickup");
     this.z = at("drop");
-    const away = metres(this.a, { lat: 25.60015, lng: 85.23263 }) < 60 ? { lat: 25.595, lng: 85.24 } : { lat: this.a.lat - 6e-3, lng: this.a.lng + 9e-3 };
-    this.start = store.get("last") || away;
+    const away = metres(this.a, { lat: 25.60015, lng: 85.23263 }) < 60 ? { lat: 25.595, lng: 85.24 } : { lat: this.a.lat - 6e-3, lng: this.a.lng + 9e-3 }, far = [1, 0.6, 1.4, 0.3, 1.75][this.n - 1];
+    this.start = store.get("last") || { lat: this.a.lat + (away.lat - this.a.lat) * far, lng: this.a.lng + (away.lng - this.a.lng) * far };
     this.road("in", this.start, this.a);
     this.road("out", this.a, this.z);
     this.take();
@@ -112,7 +113,8 @@ const sim = !DEMO ? null : {
     this.take();
   },
   bar() {
-    return html`<div class="simbar"><span>${t(this.on ? "sim_on" : "sim_off")}</span><button class="btn small" data-do="sim">${t(this.on ? "sim_real" : "sim_fake")}</button></div>`;
+    const p = this.where();
+    return html`${this.on && p && !this.ride ? html`<p class="hint">${t("sim_dist", { n: this.n, m: Math.round(metres(p, this.a) / 10) * 10 })}</p>` : ""}<div class="simbar"><span>${t(this.on ? "sim_on" : "sim_off")}</span><button class="btn small" data-do="sim">${t(this.on ? "sim_real" : "sim_fake")}</button></div>`;
   }
 };
 window.sim = sim;

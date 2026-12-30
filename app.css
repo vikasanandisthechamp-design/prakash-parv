@@ -2903,6 +2903,24 @@ body.big .top .acts {
 .pairs .past {
   opacity: .6;
 }
+body.big .more {
+  display: none;
+}
+body.big.three .more {
+  display: flex;
+}
+body.big.three .pairs {
+  gap: clamp(8px, 1.4vw, 28px);
+}
+body.big.three .pairs section {
+  max-width: 230px;
+  order: -1;
+}
+body.big.three .hand {
+  border-radius: 20px;
+  box-shadow: 0 0 0 5px var(--ink);
+  margin: 5px;
+}
 @media (max-width:899px) {
   body.big {
     height: auto;
@@ -2919,4 +2937,14 @@ body.big .top .acts {
   body.big .top .acts {
     flex-wrap: wrap;
   }
+}
+body.big.three .steps {
+  font-size: 15px;
+  gap: 8px;
+}
+body.big.three .steps li {
+  padding-block: 6px;
+}
+body.big.three #which {
+  font-size: 18px;
 }

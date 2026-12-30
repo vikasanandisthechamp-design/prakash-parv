@@ -150,7 +150,7 @@ function draw() {
   const el = $("#job");
   if (!token || !me || !info) return put(el, "");
   $("#mode").hidden = info.mode === "live" && !DEMO;
-  $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial");
+  $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial", { n: DEMO });
   const b = me.booking, extra = b && html`<p><b>${t(b.party === 1 ? "person" : "persons", { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}`;
   let h;
   const G = groups(me), many = G.length > 1, aboard = G.filter((x) => x.status === "onboard");

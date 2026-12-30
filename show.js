@@ -2,6 +2,8 @@
 Object.assign(T, {
   site: ["360वां प्रकाश पर्व, पटना साहिब", "360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ", "360th Prakash Parv, Patna Sahib"],
   b_ride: ["ई-रिक्शा, नया डेमो", "ਈ-ਰਿਕਸ਼ਾ, ਨਵਾਂ ਡੈਮੋ", "E-rickshaw, new demo"],
+  b_three: ["1 यात्री, 3 चालक", "1 ਯਾਤਰੀ, 3 ਚਾਲਕ", "1 passenger, 3 drivers"],
+  w_three: ["किस चालक का फोन पहले बजता है?", "ਕਿਸ ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਪਹਿਲਾਂ ਵੱਜਦਾ ਹੈ?", "Which driver is asked first?"],
   b_tent: ["टेंट सिटी, नया डेमो", "ਟੈਂਟ ਸਿਟੀ, ਨਵਾਂ ਡੈਮੋ", "Tent City, new demo"],
   b_full: ["पूरी स्क्रीन", "ਪੂਰੀ ਸਕ੍ਰੀਨ", "Full screen"],
   p_ride: ["यात्री का फोन", "ਯਾਤਰੀ ਦਾ ਫ਼ੋਨ", "Passenger’s phone"],
@@ -24,21 +26,35 @@ const keep = (code, k, v) => {
 };
 function paint() {
   const tent = (show == null ? void 0 : show.kind) === "tent";
+  const three = (show == null ? void 0 : show.kind) === "three";
+  document.body.classList.toggle("three", three);
+  [2, 3, 4].forEach((i) => {
+    if (three) $("#n" + i).textContent = t("p_driver") + " " + (i - 1);
+  });
   $("#n1").textContent = t(tent ? "p_tent" : "p_ride");
-  $("#n2").textContent = t(tent ? "p_desk" : "p_driver");
-  $("#which").textContent = t(tent ? "w_tent" : "w_ride");
+  if (!three) $("#n2").textContent = t(tent ? "p_desk" : "p_driver");
+  $("#which").textContent = t(tent ? "w_tent" : three ? "w_three" : "w_ride");
   put($("#steps"), html`${STEPS[tent ? "tent" : "ride"].map((s, i) => html`<li class="${i === step ? "now" : i < step ? "past" : ""}"><span>${s[LANGS.indexOf(lang)]}</span></li>`)}`);
 }
 function frames() {
   const c = show.code, tent = show.kind === "tent";
   $("#f1").src = "./?demo=" + c + (tent ? "&show=tent" : "");
-  $("#f2").src = (tent ? "control" : "driver") + ".html?demo=" + c;
+  $("#f2").src = (tent ? "control" : "driver") + ".html?demo=" + c + (tent ? "" : "&d=1");
+  [3, 4].forEach((i) => {
+    $("#f" + i).src = show.kind === "three" ? "driver.html?demo=" + c + "&d=" + (i - 1) : "about:blank";
+  });
   step = -1;
   paint();
+  fit();
 }
 const begin = (kind, btn) => act(btn, async () => {
-  const r = await rpc("p_demo_start", {}), j = await rpc(kind === "tent" ? "c_demo_join" : "d_demo_join", { code: r.code });
-  keep(r.code, kind === "tent" ? "staff" : "driver", j.token);
+  const r = await rpc("p_demo_start", {});
+  if (kind === "tent") keep(r.code, "staff", (await rpc("c_demo_join", { code: r.code })).token);
+  else for (let i = 0; i < (kind === "three" ? 3 : 1); i++) {
+    const j = await rpc("d_demo_join", { code: r.code });
+    keep(r.code + j.n, "driver", j.token);
+    keep(r.code + j.n, "n", j.n);
+  }
   show = { code: r.code, kind, at: Date.now() };
   store.set("show", show);
   frames();
@@ -50,7 +66,7 @@ function look() {
   if (show.kind === "tent") n = has(A, "#tent .confirmed") ? 3 : has(B, "[data-do=tyes]") ? 2 : has(A, "#tent [data-tok]") ? 1 : 0;
   else {
     const on = A.querySelectorAll("#rides article:first-child .prog .on").length;
-    n = on === 4 ? 6 : on === 3 ? 5 : on === 2 ? 4 : on === 1 ? 3 : has(A, "#rides article") ? 2 : has(B, ".duty.on") ? 1 : 0;
+    n = on === 4 ? 6 : on === 3 ? 5 : on === 2 ? 4 : on === 1 ? 3 : has(A, "#rides article") ? 2 : has(B, ".duty.on") || show.kind === "three" && [3, 4].some((i) => has($("#f" + i).contentDocument, ".duty.on")) ? 1 : 0;
   }
   if (n !== step) {
     step = n;
@@ -63,6 +79,7 @@ const fit = () => document.querySelectorAll(".hand").forEach((h) => {
   h.style.width = 390 * k + "px";
 });
 $("#ride").onclick = (e) => begin("ride", e.currentTarget);
+$("#three").onclick = (e) => begin("three", e.currentTarget);
 $("#tent").onclick = (e) => begin("tent", e.currentTarget);
 $("#full").onclick = () => {
   var _a, _b;
@@ -77,5 +94,6 @@ paint();
 addEventListener("resize", fit);
 fit();
 setInterval(look, 400);
-if (show && Date.now() - show.at < 216e5) frames();
-else begin(new URLSearchParams(location.search).get("show") === "tent" ? "tent" : "ride");
+const asked = new URLSearchParams(location.search).get("show");
+if (show && Date.now() - show.at < 216e5 && (!asked || asked === show.kind)) frames();
+else begin(asked === "tent" || asked === "three" ? asked : "ride");

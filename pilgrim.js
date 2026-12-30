@@ -82,7 +82,7 @@ function drawInfo() {
   if (!info) return;
   $("#share").hidden = !info.share;
   $("#mode").hidden = info.mode === "live" && !DEMO;
-  $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial");
+  $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial", { n: DEMO });
   $("#notes").hidden = !info.notices.length;
   put($("#notes ul"), html`${info.notices.map((n) => html`<li>${n.body}<small>${time(n.at)}</small></li>`)}`);
   put($("#routes"), html`${info.routes.map((r) => html`<li class="${r.open ? "" : "shut"}"><h3>${label(r)}${r.open ? "" : " (" + t("closed") + ")"}</h3><ol>${r.stops.map((i) => html`<li><a href="${mapUrl(stop(i))}" target="_blank" rel="noopener">${label(stop(i))}</a></li>`)}</ol>${r.confirmed ? "" : html`<p class="hint draft">${t("draft")}</p>`}</li>`)}`);
@@ -272,7 +272,7 @@ if (DEMO) {
   geo.start = () => {
   };
   geo.fresh = async () => geo.pos;
-  let linked = false;
+  let linked = false, adding = false, count = 0;
   if (!store.get("me")) store.set("me", { name: "Demo Pilgrim", phone: "9" + String(Math.floor(Math.random() * 1e9)).padStart(9, "0") });
   loadInfo = async () => {
     info = await rpc("p_info");
@@ -288,19 +288,32 @@ if (DEMO) {
     $("#pairhow").textContent = t(TENT ? "pair_how_t" : "pair_how");
     $("#pairwait").textContent = t(TENT ? "pair_wait_t" : "pair_wait");
     $("#trydemo").textContent = t("demo_again");
+    if (info) link();
   };
-  words();
   document.addEventListener("lang", words);
   const link = () => {
     const on = TENT ? info.desk : info.routes[0].drivers > 0;
     if (on && !linked) {
       chime();
       toast(t(TENT ? "demo_linked_t" : "demo_linked"), false);
+    } else if (on && !TENT && info.routes[0].drivers > count) {
+      adding = false;
+      toast(t("drivers_on", { n: info.routes[0].drivers }), false);
     }
+    count = on && !TENT ? info.routes[0].drivers : 0;
     linked = on || linked;
     const wait = !linked && (TENT || !tokens.length);
-    $("#pair").hidden = !wait;
+    $("#pair").hidden = !wait && !adding;
     document.body.classList.toggle("pairing", wait);
+    $("#addphone").hidden = TENT || wait;
+    $("#addphone").textContent = t(adding ? "add_close" : "add_phone");
+    $("#pairwait").hidden = adding;
+    if (!TENT) $("#pairhow").textContent = t(adding ? "add_how" : "pair_how");
+  };
+  $("#addphone").onclick = () => {
+    adding = !adding;
+    link();
+    if (adding) $("#pair").scrollIntoView({ block: "nearest" });
   };
   const url = new URL("demo.html", location.href);
   url.search = "";
@@ -311,7 +324,8 @@ if (DEMO) {
   $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   $("#paircode").textContent = DEMO;
   $("#pairurl").textContent = url.host + url.pathname;
-  $("#pairhere").href = url.href;
+  $("#pairhere").href = url.href + (TENT ? "" : "-N");
+  words();
 }
 const me = store.get("me");
 if (me) $("#phone").value = me.phone;
