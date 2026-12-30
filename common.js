@@ -129,6 +129,16 @@ const T = {
   drive_to: ["यहां पहुंचाएं", "ਇੱਥੇ ਪਹੁੰਚਾਓ", "Take them to"],
   finish: ["सवारी पूरी हुई", "ਸਵਾਰੀ ਪੂਰੀ ਹੋਈ", "Ride complete"],
   needs_help: ["बुजुर्ग या दिव्यांग यात्री, बैठने में मदद करें", "ਬਜ਼ੁਰਗ ਜਾਂ ਦਿਵਿਆਂਗ ਯਾਤਰੀ, ਬੈਠਣ ਵਿੱਚ ਮਦਦ ਕਰੋ", "Elderly or disabled pilgrim, please help them board"],
+  may_share: ["इसी जगह जा रहे दूसरे यात्री भी इस ई-रिक्शा में बैठ सकते हैं।", "ਇਸੇ ਥਾਂ ਜਾ ਰਹੇ ਦੂਜੇ ਯਾਤਰੀ ਵੀ ਇਸ ਈ-ਰਿਕਸ਼ਾ ਵਿੱਚ ਬੈਠ ਸਕਦੇ ਹਨ।", "Others going to the same place may share this e-rickshaw."],
+  with_others: ["आपके साथ {n} और यात्री जाएंगे।", "ਤੁਹਾਡੇ ਨਾਲ {n} ਹੋਰ ਯਾਤਰੀ ਜਾਣਗੇ।", "You share this e-rickshaw with others ({n})."],
+  wait_others: ["बाकी यात्री बैठ रहे हैं, फिर ई-रिक्शा चलेगा।", "ਬਾਕੀ ਯਾਤਰੀ ਬੈਠ ਰਹੇ ਹਨ, ਫਿਰ ਈ-ਰਿਕਸ਼ਾ ਚੱਲੇਗਾ।", "The others are boarding. Then the e-rickshaw will leave."],
+  joined: ["इसी जगह से एक और बुकिंग जुड़ गई है", "ਇਸੇ ਥਾਂ ਤੋਂ ਇੱਕ ਹੋਰ ਬੁਕਿੰਗ ਜੁੜ ਗਈ ਹੈ", "One more booking from the same stop has joined"],
+  left_one: ["एक बुकिंग रद्द हो गई। बाकी यात्रियों को लेने जाएं।", "ਇੱਕ ਬੁਕਿੰਗ ਰੱਦ ਹੋ ਗਈ। ਬਾਕੀ ਯਾਤਰੀਆਂ ਨੂੰ ਲੈਣ ਜਾਓ।", "One booking was cancelled. The others are still waiting for you."],
+  on_board: ["बैठ गए", "ਬੈਠ ਗਏ", "On board"],
+  go_now: ["बाकी को छोड़कर चलें", "ਬਾਕੀਆਂ ਨੂੰ ਛੱਡ ਕੇ ਚੱਲੋ", "Go without the others"],
+  go_why: ["जो नहीं आए, उन्हें दूसरा ई-रिक्शा मिलेगा।", "ਜੋ ਨਹੀਂ ਆਏ, ਉਨ੍ਹਾਂ ਨੂੰ ਦੂਜਾ ਈ-ਰਿਕਸ਼ਾ ਮਿਲੇਗਾ।", "Those who did not come will get another e-rickshaw."],
+  otp_any: ["किसी भी यात्री का OTP लिखें", "ਕਿਸੇ ਵੀ ਯਾਤਰੀ ਦਾ OTP ਲਿਖੋ", "Type any passenger’s OTP"],
+  total: ["कुल {n} यात्री", "ਕੁੱਲ {n} ਯਾਤਰੀ", "{n} people in all"],
   no_fare: ["यात्री से किराया न लें", "ਯਾਤਰੀ ਤੋਂ ਕਿਰਾਇਆ ਨਾ ਲਵੋ", "Do not take any fare"],
   d_share: ["यात्री आपकी लोकेशन लाइव देख रहे हैं। यह पेज खुला और स्क्रीन चालू रखें।", "ਯਾਤਰੀ ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਲਾਈਵ ਵੇਖ ਰਹੇ ਹਨ। ਇਹ ਪੇਜ ਖੁੱਲ੍ਹਾ ਅਤੇ ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖੋ।", "The pilgrim sees you live. Keep this page open and the screen on."],
   d_nogps: ["लोकेशन नहीं मिल रही, इसलिए नई सवारी नहीं आएगी। फोन की लोकेशन चालू करें।", "ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲ ਰਹੀ, ਇਸ ਲਈ ਨਵੀਂ ਸਵਾਰੀ ਨਹੀਂ ਆਵੇਗੀ। ਫ਼ੋਨ ਦੀ ਲੋਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ।", "No location, so no new rides will come. Turn on phone location."],
@@ -250,7 +260,7 @@ const put = (el, h) => {
 const time = (x) => x ? new Date(x).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
 const plate = (v) => v.startsWith("DEMO") ? "DEMO" : v;
 const mapUrl = (s) => "https://www.google.com/maps/search/?api=1&query=" + (s.lat != null ? s.lat + "," + s.lng : encodeURIComponent(s.map || s.en));
-const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_demo_join", "c_demo_join"]);
+const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_go", "d_demo_join", "c_demo_join"]);
 const nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function rpc(fn, args) {
   for (let i = 0; ; i++) try {

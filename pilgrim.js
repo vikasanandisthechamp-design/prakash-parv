@@ -80,6 +80,7 @@ function drawMap(all = info ? points() : []) {
 }
 function drawInfo() {
   if (!info) return;
+  $("#share").hidden = !info.share;
   $("#mode").hidden = info.mode === "live" && !DEMO;
   $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial");
   $("#notes").hidden = !info.notices.length;
@@ -105,6 +106,7 @@ function card(tok, b) {
   ${b.code ? html`<div class="code">${t("code")}<b>${b.code}</b></div>` : ""}
   <p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? "person" : "persons", { n: b.party })}</p>
   ${b.status !== "cancelled" && b.status !== "absent" ? html`<ol class="prog">${[1, 2, 3, 4].map((i) => html`<li class="${i <= n ? "on" : ""}">${t("st" + i)}</li>`)}</ol>` : ""}
+  ${b.others ? html`<p>${t("with_others", { n: b.others.people })}${b.status === "onboard" && b.others.boarding ? " " + t("wait_others") : ""}</p>` : ""}
   ${b.ahead != null && b.status === "waiting" ? html`<p>${b.ahead ? t("ahead", { n: b.ahead }) : t("next")}</p>` : ""}
   ${["waiting", "offered"].includes(b.status) ? html`<p class="hint">${b.status === "offered" ? "" : on ? t("drivers_now", { n: on }) + ". " : t("no_driver_yet") + " "}${t("keep_open")}</p>` : ""}
   ${T["r_" + b.reason] ? html`<p>${t("r_" + b.reason)}</p>` : ""}

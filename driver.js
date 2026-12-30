@@ -78,9 +78,11 @@ async function wake() {
   }
 }
 const here = () => geo.pos && Date.now() - geo.pos.at < 6e4 ? { lat: geo.pos.lat, lng: geo.pos.lng } : { lat: null, lng: null };
+const groups = (v) => (v == null ? void 0 : v.groups) || ((v == null ? void 0 : v.booking) ? [v.booking] : []);
 function set(v) {
+  var _a2, _b;
   if (v.error) throw Object.assign(new Error(v.error), { key: v.error });
-  const last = me == null ? void 0 : me.booking, had = last == null ? void 0 : last.status, waited = me == null ? void 0 : me.pending;
+  const old = groups(me), cur = groups(v), had = (_a2 = me == null ? void 0 : me.booking) == null ? void 0 : _a2.status, waited = me == null ? void 0 : me.pending, known = !!me;
   me = v;
   if (waited && !v.pending) {
     chime();
@@ -89,17 +91,31 @@ function set(v) {
   skew = Date.parse(v.now) - Date.now();
   if (v.on_duty || v.booking) geo.start();
   else geo.stop();
-  const b = v.booking;
-  const left = last && last.id !== (b == null ? void 0 : b.id) && !ending;
-  if (left && had === "onboard") {
+  const b = v.booking, lost = ending ? [] : old.filter((x) => !cur.some((y) => y.id === x.id)), added = known && (b == null ? void 0 : b.status) !== "offered" && old.length && old[0].status !== "offered" ? cur.filter((x) => !old.some((y) => y.id === x.id)) : [];
+  if (lost.some((x) => x.status === "onboard")) {
     chime();
     toast(t("closed_by_p"), false);
   }
-  if (left && ["accepted", "arrived"].includes(had)) {
-    gone = true;
-    ring();
-    say("gone");
-  } else if (b && b.status !== "offered") gone = false;
+  if (lost.some((x) => ["accepted", "arrived"].includes(x.status))) {
+    if (cur.some((x) => x.status !== "offered")) {
+      chime();
+      toast(t("left_one"));
+    } else {
+      gone = true;
+      ring();
+      say("gone");
+    }
+  }
+  if (b && b.status !== "offered") gone = false;
+  if (added.length) {
+    chime();
+    try {
+      (_b = navigator.vibrate) == null ? void 0 : _b.call(navigator, [300, 100, 300]);
+    } catch (e) {
+    }
+    toast(t("joined"), false);
+    say("joined");
+  }
   if (window.sim) sim.follow(v, stop);
   ringing();
   draw();
@@ -137,14 +153,19 @@ function draw() {
   $("#mode .wrap").textContent = t(DEMO ? "demo_strip" : info.mode === "paused" ? "paused_strip" : "trial");
   const b = me.booking, extra = b && html`<p><b>${t(b.party === 1 ? "person" : "persons", { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}`;
   let h;
+  const G = groups(me), many = G.length > 1, aboard = G.filter((x) => x.status === "onboard");
   if ((b == null ? void 0 : b.status) === "offered") h = html`<section class="offer"><h2>${t("new_ride")}<span id="left"></span></h2>${leg("from", stop(b.from), away(stop(b.from)))}${leg("to", stop(b.to))}${extra}<button class="btn ok big wide" data-do="yes">${t("accept")}</button><button class="btn wide" data-do="no">${t("decline")}</button></section>`;
   else if (b) {
-    const s = b.status, call = DEMO ? "" : html`<a class="btn" href="tel:+91${b.phone}">${t("call_pilgrim")} ${b.phone}</a>`;
-    h = html`<section class="job"><h2>${s === "onboard" ? t("drive_to") : s === "arrived" ? t("ask_code") : t("go_pick")}</h2>
-    ${s === "onboard" ? leg("to", stop(b.to), away(stop(b.to))) : html`${leg("from", stop(b.from), s === "accepted" ? away(stop(b.from)) : null)}<p class="trip">${b.name}</p>`}${extra}
-    ${s === "accepted" ? html`<div class="acts">${stop(b.from).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.from))}">${t("open_map")}</a>` : ""}${call}</div><button class="btn main big wide" data-do="reached">${t("reached")}</button>` : ""}
-    ${s === "arrived" ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t("ask_code")}"><div class="acts">${call}</div><p class="hint" id="wait"></p><button class="btn" id="absent" data-do="absent" hidden>${t("absent")}</button>` : ""}
-    ${s === "onboard" ? html`${stop(b.to).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.to))}">${t("open_map")}</a>` : ""}<button class="btn ok big wide" data-do="finish">${t("finish")}</button>` : html`<button class="btn quiet" data-do="release">${t("problem")}</button>`}
+    const s = b.status, tel = (x) => DEMO || x.status === "onboard" ? "" : html`<a class="btn" href="tel:+91${x.phone}">${t("call_pilgrim")} ${x.phone}</a>`;
+    const missing = (x) => x.status === "arrived" ? html`<p class="hint" data-wait="${x.id}"></p><button class="btn" data-absent="${x.id}" data-do="absent" data-id="${x.id}" hidden>${t("absent")}</button>` : "";
+    const list = many ? html`<p><b>${t("total", { n: G.reduce((n, x) => n + x.party, 0) })}</b></p><ul class="groups">${[...G].sort((x, y) => x.id - y.id).map((x) => html`<li class="${x.status}"><p><b>${x.name}</b>, ${t(x.party === 1 ? "person" : "persons", { n: x.party })}${x.status === "onboard" && s !== "onboard" ? html` <span class="in">✓ ${t("on_board")}</span>` : ""}</p>${x.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}${s === "onboard" ? "" : html`<div class="acts">${tel(x)}</div>${missing(x)}`}</li>`)}</ul>` : extra;
+    h = html`<section class="job"><h2>${s === "onboard" ? t("drive_to") : s === "arrived" ? t(many ? "otp_any" : "ask_code") : t("go_pick")}</h2>
+    ${s === "arrived" && many ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t("otp_any")}">` : ""}
+    ${s === "onboard" ? leg("to", stop(b.to), away(stop(b.to))) : html`${leg("from", stop(b.from), s === "accepted" ? away(stop(b.from)) : null)}${many ? "" : html`<p class="trip">${b.name}</p>`}`}${list}
+    ${s === "accepted" ? html`<div class="acts">${stop(b.from).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.from))}">${t("open_map")}</a>` : ""}${many ? "" : tel(b)}</div><button class="btn main big wide" data-do="reached">${t("reached")}</button>` : ""}
+    ${s === "arrived" && !many ? html`<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${t("ask_code")}"><div class="acts">${tel(b)}</div>${missing(b)}` : ""}
+    ${s !== "onboard" && aboard.length ? html`<button class="btn main big wide" data-do="go">${t("go_now")}</button><p class="hint">${t("go_why")}</p>` : ""}
+    ${s === "onboard" ? html`${stop(b.to).lat == null ? html`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(stop(b.to))}">${t("open_map")}</a>` : ""}<button class="btn ok big wide" data-do="finish">${t("finish")}</button>` : aboard.length ? "" : html`<button class="btn quiet" data-do="release">${t("problem")}</button>`}
     <p class="hint on">${t("d_share")}</p><p class="hint">${t("no_fare")}</p></section>`;
   } else if (me.pending) h = html`<section class="duty"><p class="state">${t("pend_head")}</p><p class="wait">${t("pend")}</p><p class="hint">${t("pend_next")}</p></section>`;
   else h = html`<section class="duty ${me.on_duty ? "on" : ""}"><p class="state">${t(me.on_duty ? "is_on" : "is_off")}</p>${me.on_duty ? html`<p>${t("wait_ride")}</p>` : me.missed >= 3 ? html`<p class="warn">${t("missed")}</p>` : ""}<button class="btn big ${me.on_duty ? "" : "ok"}" data-do="duty">${t(me.on_duty ? "off_duty" : "on_duty")}</button></section>`;
@@ -170,10 +191,12 @@ function clock() {
   const b = me == null ? void 0 : me.booking;
   if (!b) return;
   if ($("#left")) $("#left").textContent = Math.max(0, Math.round(me.offer_seconds - (now() - Date.parse(b.offered_at)) / 1e3));
-  if ($("#wait")) {
-    const m = me.absent_minutes - (now() - Date.parse(b.arrived_at)) / 6e4;
-    $("#wait").textContent = m > 0 ? t("absent_in", { n: Math.ceil(m) }) : "";
-    $("#absent").hidden = m > 0;
+  for (const x of groups(me)) {
+    const w = document.querySelector(`[data-wait="${x.id}"]`);
+    if (!w) continue;
+    const m = me.absent_minutes - (now() - Date.parse(x.arrived_at)) / 6e4;
+    w.textContent = m > 0 ? t("absent_in", { n: Math.ceil(m) }) : "";
+    document.querySelector(`[data-absent="${x.id}"]`).hidden = m > 0;
   }
 }
 $("#login").onsubmit = (e) => {
@@ -230,8 +253,8 @@ $("#job").onclick = (e) => {
     sim.toggle();
     return draw();
   }
-  const k = b.dataset.do, booking = (_a2 = me.booking) == null ? void 0 : _a2.id;
-  if (["absent", "release"].includes(k) && !sure(b, t("confirm_tap"))) return;
+  const k = b.dataset.do, booking = +b.dataset.id || ((_a2 = me.booking) == null ? void 0 : _a2.id);
+  if (["absent", "release", "go"].includes(k) && !sure(b, t("confirm_tap"))) return;
   if (k === "logout") {
     token = me = null;
     store.set("driver", null);
@@ -242,23 +265,30 @@ $("#job").onclick = (e) => {
     if (d > 400 && !sure(b, t("not_drop", { d: far(d) }))) return;
   }
   if (k !== "logout") wake();
-  ending = ["finish", "release", "absent"].includes(k);
-  act(b, async () => set(await {
-    duty: async () => {
-      if (me.on_duty) return rpc("d_duty", { token, on_duty: false });
-      if (!await geo.fresh(2e4)) throw Object.assign(new Error("gps"), { key: "need_gps" });
-      return rpc("d_duty", { token, on_duty: true, ...here() });
-    },
-    yes: () => rpc("d_respond", { token, booking, accept: true }),
-    no: () => rpc("d_respond", { token, booking, accept: false }),
-    reached: async () => {
-      await geo.fresh(1e4);
-      return rpc("d_arrived", { token, booking, ...here() });
-    },
-    finish: () => rpc("d_finish", { token, booking, ...here() }),
-    absent: () => rpc("d_absent", { token, booking }),
-    release: () => rpc("d_release", { token, booking })
-  }[k]()));
+  ending = ["finish", "release", "absent", "go"].includes(k);
+  act(b, async () => {
+    try {
+      set(await {
+        duty: async () => {
+          if (me.on_duty) return rpc("d_duty", { token, on_duty: false });
+          if (!await geo.fresh(2e4)) throw Object.assign(new Error("gps"), { key: "need_gps" });
+          return rpc("d_duty", { token, on_duty: true, ...here() });
+        },
+        yes: () => rpc("d_respond", { token, booking, accept: true }),
+        no: () => rpc("d_respond", { token, booking, accept: false }),
+        reached: async () => {
+          await geo.fresh(1e4);
+          return rpc("d_arrived", { token, booking, ...here() });
+        },
+        finish: () => rpc("d_finish", { token, booking, ...here() }),
+        absent: () => rpc("d_absent", { token, booking }),
+        release: () => rpc("d_release", { token, booking }),
+        go: () => rpc("d_go", { token })
+      }[k]());
+    } finally {
+      ending = false;
+    }
+  });
 };
 $("#job").addEventListener("input", (e) => {
   var _a2;
@@ -268,7 +298,9 @@ $("#job").addEventListener("input", (e) => {
   c.disabled = true;
   act(null, async () => {
     try {
-      set(await rpc("d_start", { token, booking, code }));
+      const v = await rpc("d_start", { token, booking, code });
+      if (c.isConnected) c.value = "";
+      set(v);
     } finally {
       if (c.isConnected) {
         c.value = "";

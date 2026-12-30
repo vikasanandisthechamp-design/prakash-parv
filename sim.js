@@ -53,7 +53,8 @@ const sim = !DEMO ? null : {
     return { lat: a[0] + (b[0] - a[0]) * s, lng: a[1] + (b[1] - a[1]) * s };
   },
   follow(v) {
-    const b = v.booking;
+    var _a;
+    const b = v.booking, was = (_a = this.ride) == null ? void 0 : _a.status;
     if (this.ride && !b) {
       this.start = this.where();
       store.set("last", this.start);
@@ -63,7 +64,8 @@ const sim = !DEMO ? null : {
     if ((b == null ? void 0 : b.status) === "onboard" && this.board !== b.id) {
       this.board = b.id;
       const k = "board" + b.id;
-      this.t0 = store.get(k) || (store.set(k, now()), now());
+      this.t0 = store.get(k) || (was === "onboard" ? this.t0 : now());
+      store.set(k, this.t0);
     }
   },
   where() {

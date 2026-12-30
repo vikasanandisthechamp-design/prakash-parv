@@ -2065,6 +2065,25 @@ summary {
   gap: 12px;
   flex-wrap: wrap;
 }
+.groups {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.groups li {
+  display: grid;
+  gap: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.groups .in {
+  color: var(--ok);
+  font-weight: 700;
+  white-space: nowrap;
+}
 #code {
   font-size: 38px;
   letter-spacing: .3em;
