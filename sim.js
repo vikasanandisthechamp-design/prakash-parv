@@ -2,11 +2,12 @@
 const sim = !DEMO ? null : {
   on: store.get("sim") !== false,
   n: store.get("n") || 1,
-  legs: {},
   a: null,
   z: null,
   start: null,
   ride: null,
+  go: null,
+  leg: null,
   real: geo.start.bind(geo),
   fresh: geo.fresh.bind(geo),
   halt: geo.stop.bind(geo),
@@ -20,14 +21,12 @@ const sim = !DEMO ? null : {
     this.z = at("drop");
     const away = metres(this.a, { lat: 25.60015, lng: 85.23263 }) < 60 ? { lat: 25.595, lng: 85.24 } : { lat: this.a.lat - 6e-3, lng: this.a.lng + 9e-3 }, far = [1, 0.6, 1.4, 0.3, 1.75][this.n - 1];
     this.start = store.get("last") || { lat: this.a.lat + (away.lat - this.a.lat) * far, lng: this.a.lng + (away.lng - this.a.lng) * far };
-    this.road("in", this.start, this.a);
-    this.road("out", this.a, this.z);
+    if (this.ride) this.follow(me);
     this.take();
   },
   // The road between two points, from OpenStreetMap's demonstration router; a gentle curve if that is not reachable.
-  async road(k, p, q) {
-    const n = 40, bend = 0.12;
-    this.legs[k] = this.measure(Array.from({ length: n + 1 }, (_, i) => {
+  async road(p, q) {
+    const n = 40, bend = 0.12, leg = this.leg = this.measure(Array.from({ length: n + 1 }, (_, i) => {
       const f = i / n, s = Math.sin(f * Math.PI) * bend;
       return [p.lat + (q.lat - p.lat) * f + (q.lng - p.lng) * s, p.lng + (q.lng - p.lng) * f - (q.lat - p.lat) * s];
     }));
@@ -36,7 +35,7 @@ const sim = !DEMO ? null : {
       setTimeout(() => c.abort(), 6e3);
       const j = await (await fetch(`https://router.project-osrm.org/route/v1/driving/${p.lng.toFixed(5)},${p.lat.toFixed(5)};${q.lng.toFixed(5)},${q.lat.toFixed(5)}?overview=full&geometries=geojson`, { signal: c.signal, referrerPolicy: "no-referrer" })).json();
       const w = j.routes[0];
-      if (w && w.distance < 6e3) this.legs[k] = this.measure([[p.lat, p.lng], ...w.geometry.coordinates.map((x) => [x[1], x[0]]), [q.lat, q.lng]]);
+      if (w && w.distance < 6e3 && this.leg === leg) this.leg = this.measure([[p.lat, p.lng], ...w.geometry.coordinates.map((x) => [x[1], x[0]]), [q.lat, q.lng]]);
     } catch (e) {
     }
   },
@@ -55,27 +54,34 @@ const sim = !DEMO ? null : {
   },
   follow(v) {
     var _a;
-    const b = v.booking, was = (_a = this.ride) == null ? void 0 : _a.status;
-    if (this.ride && !b) {
-      this.start = this.where();
-      store.set("last", this.start);
-      this.legs.in && this.road("in", this.start, this.a);
-    }
+    const b = groups(v)[0];
     this.ride = b;
-    if ((b == null ? void 0 : b.status) === "onboard" && this.board !== b.id) {
-      this.board = b.id;
-      const k = "board" + b.id;
-      this.t0 = store.get(k) || (was === "onboard" ? this.t0 : now());
-      store.set(k, this.t0);
+    if (!this.a) return;
+    const to = b && stop(b.status === "onboard" ? b.to : b.from), at = to && { lat: to.lat, lng: to.lng };
+    if (!b) {
+      if (this.go) {
+        this.start = this.where();
+        store.set("last", this.start);
+        this.go = null;
+        store.set("go", null);
+      }
+      return;
     }
+    if (b.status === "arrived") {
+      this.start = at;
+      store.set("last", at);
+      this.go = null;
+      return store.set("go", null);
+    }
+    const key = b.status + to.id;
+    if (((_a = this.go) == null ? void 0 : _a.key) === key) return;
+    const kept = store.get("go"), empty = !groups(v).some((x) => x.status === "onboard"), from = this.where() || this.start;
+    this.go = (kept == null ? void 0 : kept.key) === key ? kept : { key, from, to: at, t0: now(), sec: empty ? 55 : Math.max(12, 75 * metres(from, at) / metres(this.a, this.z)) };
+    store.set("go", this.go);
+    this.road(this.go.from, this.go.to);
   },
   where() {
-    const b = this.ride;
-    if (!this.a) return null;
-    if (!b || b.status === "offered") return this.start;
-    if (b.status === "accepted") return this.along(this.legs.in, (now() - Date.parse(b.accepted_at) - 1500) / 55e3);
-    if (b.status === "arrived") return this.a;
-    return this.along(this.legs.out, (now() - this.t0 - 1500) / 45e3);
+    return this.go && this.leg ? this.along(this.leg, (now() - this.go.t0 - 1500) / 1e3 / this.go.sec) : this.start;
   },
   step() {
     const p = this.where();

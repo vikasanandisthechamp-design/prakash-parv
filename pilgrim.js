@@ -1,6 +1,8 @@
 "use strict";
 var _a;
-let info = null, rides = {}, tokens = store.get("tokens") || [], party = 1, showForm = false, telling = null, pending = store.get("pending");
+let info = null, rides = {}, tokens = store.get("tokens") || [], party = 0, showForm = false, telling = null, pending = store.get("pending");
+let stand = DEMO && store.get("stand") || 0;
+const pickups = () => info.stops.filter((x) => x.pickup).sort((a, b) => a.id - b.id);
 const stop = (id) => info.stops.find((s) => s.id === id), label = (x) => x ? x[lang] : "";
 const LIVE = ["waiting", "offered", "accepted", "arrived", "onboard"];
 const openRoutes = () => info.routes.filter((r) => r.open);
@@ -38,7 +40,7 @@ function drawForm() {
   else if (geo.state === "denied" || geo.state === "failed" && !p) w = html`<p class="warn">${t("loc_" + geo.state)}</p>${checkBtn()}`;
   else if (!p) w = geo.state === "asking" ? html`<p>${t("loc_wait")}</p>` : html`<p>${t("loc_why")}</p>${checkBtn()}<div><p class="lab">${t("points")}</p><ul class="near">${all.slice(0, 5).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${label(s)}</a><span>${t("way")}</span></li>`)}</ul></div>`;
   else if (p.acc > 300) w = html`<p class="warn">${t("loc_weak")}</p>${checkBtn()}`;
-  else if (here.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(here.find((s) => s.id === pick) || here[0])}</b></div>`;
+  else if (here.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(here.find((s) => s.id === pick) || here[0])}</b></div>${DEMO && pickups().length > 1 ? html`<div class="chips"><p class="hint">${t("stand_at")}</p>${pickups().map((s, i) => html`<button type="button" data-stand="${i}" aria-pressed="${i === stand}">${label(s)}</button>`)}</div>` : ""}`;
   else w = html`<div class="go"><b>${t("go_first", { p: label(near) })}</b><p>${t("go_why", { d: far(near.d) })}</p><a class="btn main wide" href="${way(near)}" target="_blank" rel="noopener">${t("way")}</a></div>
     ${all.length > 1 ? html`<div><p class="hint"><b>${t("others")}</b></p><ul class="near">${all.filter((s) => s !== near).slice(0, 4).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${label(s)}</a><span>${far(s.d)}</span></li>`)}</ul></div>` : ""}`;
   put($("#where"), w);
@@ -58,7 +60,7 @@ function drawForm() {
   el.hidden = !r || !!DEMO;
   if (r) put(el, html`<b>${label(r)}.</b> ${r.drivers ? t("drivers_now", { n: r.drivers }) : t("no_drivers")}${r.confirmed ? "" : html`<br><span class="draft">${t("draft")}</span>`}`);
   party = Math.min(party, info.max_party);
-  $("#party").textContent = party;
+  put($("#party"), html`${Array.from({ length: info.max_party }, (_, i) => html`<button type="button" value="${i + 1}" aria-pressed="${party === i + 1}">${i + 1}</button>`)}`);
   $("#limit").hidden = party < info.max_party;
   $("#limit").textContent = t("more_people", { n: info.max_party });
   drawMap(all);
@@ -106,7 +108,7 @@ function card(tok, b) {
   ${b.code ? html`<div class="code">${t("code")}<b>${b.code}</b></div>` : ""}
   <p class="trip">${label(stop(b.from))} → ${label(stop(b.to))}, ${t(b.party === 1 ? "person" : "persons", { n: b.party })}</p>
   ${b.status !== "cancelled" && b.status !== "absent" ? html`<ol class="prog">${[1, 2, 3, 4].map((i) => html`<li class="${i <= n ? "on" : ""}">${t("st" + i)}</li>`)}</ol>` : ""}
-  ${b.others ? html`<p>${t("with_others", { n: b.others.people })}${b.status === "onboard" && b.others.boarding ? " " + t("wait_others") : ""}</p>` : ""}
+  ${b.others ? html`<p>${t("with_others", { n: b.others.people })}${b.others.halts ? " " + t("halts_before", { n: b.others.halts }) : ""}${b.status === "onboard" && b.others.boarding ? " " + t("wait_others") : ""}</p>` : ""}
   ${b.ahead != null && b.status === "waiting" ? html`<p>${b.ahead ? t("ahead", { n: b.ahead }) : t("next")}</p>` : ""}
   ${["waiting", "offered"].includes(b.status) ? html`<p class="hint">${b.status === "offered" ? "" : on ? t("drivers_now", { n: on }) + ". " : t("no_driver_yet") + " "}${t("keep_open")}</p>` : ""}
   ${T["r_" + b.reason] ? html`<p>${t("r_" + b.reason)}</p>` : ""}
@@ -153,6 +155,7 @@ function booked(tok, b) {
   save();
   hold(null);
   showForm = false;
+  party = 0;
   drawRides();
 }
 async function refresh() {
@@ -191,13 +194,15 @@ $("#tolist").onclick = (e) => {
   }
 };
 $("#from").onchange = $("#to").onchange = drawForm;
-$("#less").onclick = () => {
-  party = Math.max(1, party - 1);
-  drawForm();
-};
-$("#plus").onclick = () => {
-  party = Math.min((info == null ? void 0 : info.max_party) || 4, party + 1);
-  drawForm();
+$("#party").onclick = (e) => {
+  var _a2;
+  const b = e.target.closest("[value]");
+  if (b) {
+    party = +b.value;
+    $("#party").classList.remove("miss");
+    drawForm();
+    (_a2 = $(`#party [value="${party}"]`)) == null ? void 0 : _a2.focus();
+  }
 };
 $("#more").onclick = () => {
   showForm = true;
@@ -205,6 +210,12 @@ $("#more").onclick = () => {
   $("#form").scrollIntoView({ block: "start" });
 };
 $("#where").onclick = (e) => {
+  const k = e.target.closest("[data-stand]");
+  if (k) {
+    stand = +k.dataset.stand;
+    store.set("stand", stand);
+    return void loadInfo();
+  }
   if (e.target.closest("[data-geo]")) {
     geo.stop();
     geo.pos = null;
@@ -218,6 +229,11 @@ $("#form").onsubmit = (e) => {
     var _a2, _b, _c, _d;
     const f = +$("#from").value, to = +$("#to").value, r = f && to && findRoute(f, to), phone = $("#phone").value, name = ((_a2 = store.get("me")) == null ? void 0 : _a2.name) || "";
     if (!r) return toast(t("e_bad_stop_pick"));
+    if (!party) {
+      $("#party").classList.add("miss");
+      $("#party").scrollIntoView({ block: "center" });
+      return toast(t("pick_people"));
+    }
     const at = await geo.fresh(2e4), board = byBoard(points()).length ? KEY : null;
     if (!at && !board) return toast(t("e_need_location"));
     if (!pending) hold({ token: secret(), at: Date.now() });
@@ -276,7 +292,7 @@ if (DEMO) {
   if (!store.get("me")) store.set("me", { name: "Demo Pilgrim", phone: "9" + String(Math.floor(Math.random() * 1e9)).padStart(9, "0") });
   loadInfo = async () => {
     info = await rpc("p_info");
-    const s = info.stops.find((x) => x.pickup);
+    const s = pickups()[stand] || pickups()[0];
     geo.pos = { lat: s.lat, lng: s.lng, acc: 10, at: Date.now() };
     geo.state = "on";
     drawInfo();
