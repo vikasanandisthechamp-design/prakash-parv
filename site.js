@@ -239,7 +239,7 @@ document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener
   scrollTo({ top: 0, behavior: "instant" });
 }));
 if (known || direct) enter();
-else import(new URL("takht.js?v=c45caca5", document.baseURI)).then((m) => {
+else import(new URL("takht.js?v=c6728635", document.baseURI)).then((m) => {
   if (!$("#scene")) return;
   if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");

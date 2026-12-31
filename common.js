@@ -149,7 +149,7 @@ const T = {
   left_one: ["एक बुकिंग रद्द हो गई। बाकी यात्रियों को लेने जाएं।", "ਇੱਕ ਬੁਕਿੰਗ ਰੱਦ ਹੋ ਗਈ। ਬਾਕੀ ਯਾਤਰੀਆਂ ਨੂੰ ਲੈਣ ਜਾਓ।", "One booking was cancelled. The others are still waiting for you."],
   on_board: ["बैठ गए", "ਬੈਠ ਗਏ", "On board"],
   go_now: ["बाकी को छोड़कर चलें", "ਬਾਕੀਆਂ ਨੂੰ ਛੱਡ ਕੇ ਚੱਲੋ", "Go without the others"],
-  go_why: ["जो नहीं आए, उन्हें दूसरा ई-रिक्शा मिलेगा।", "ਜੋ ਨਹੀਂ ਆਏ, ਉਨ੍ਹਾਂ ਨੂੰ ਦੂਜਾ ਈ-ਰਿਕਸ਼ਾ ਮਿਲੇਗਾ।", "Those who did not come will get another e-rickshaw."],
+  go_left: ["जो नहीं आए, उन्हें दूसरा ई-रिक्शा मिलेगा।", "ਜੋ ਨਹੀਂ ਆਏ, ਉਨ੍ਹਾਂ ਨੂੰ ਦੂਜਾ ਈ-ਰਿਕਸ਼ਾ ਮਿਲੇਗਾ।", "Those who did not come will get another e-rickshaw."],
   otp_any: ["किसी भी यात्री का OTP लिखें", "ਕਿਸੇ ਵੀ ਯਾਤਰੀ ਦਾ OTP ਲਿਖੋ", "Type any passenger’s OTP"],
   total: ["कुल {n} यात्री", "ਕੁੱਲ {n} ਯਾਤਰੀ", "{n} people in all"],
   no_fare: ["यात्री से किराया न लें", "ਯਾਤਰੀ ਤੋਂ ਕਿਰਾਇਆ ਨਾ ਲਵੋ", "Do not take any fare"],
