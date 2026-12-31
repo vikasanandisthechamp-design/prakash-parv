@@ -24,7 +24,7 @@ const qr = (text) => {
   q2.make();
   return new Safe(q2.createSvgTag({ cellSize: 4, margin: 2, scalable: true }));
 };
-const base = () => location.href.replace(/[^/]*$/, ""), joinUrl = () => base() + "driver.html#join-" + B.joining.code;
+const base = () => location.href.replace(/[^/]*$/, ""), joinUrl = () => base() + "driver#join-" + B.joining.code;
 const waiting = () => B.drivers.filter((x) => x.pending), over = () => B.live.filter((x) => x.status === "waiting" && !x.away && Date.parse(B.now) - Date.parse(x.created_at) > 3e5);
 const ALERTS = () => {
   const o = over(), P2 = B.problems, free = B.drivers.filter((d) => d.on_duty && d.online && !d.busy).length, lost = B.live.filter((b) => ["accepted", "arrived"].includes(b.status) && B.drivers.some((d) => d.id === b.driver && !d.online));
@@ -179,7 +179,8 @@ const V = {
     <div class="scroll"><table><thead><tr><th>Vehicle</th><th>Name</th><th>Phone</th><th>Route</th><th>State</th><th>Rides today</th><th></th></tr></thead><tbody id="dl">${rowsD(L)}</tbody></table></div>`;
   },
   joinbox: () => html`${waiting().length ? html`<h3>Waiting for your approval</h3><p class="hint">These drivers registered by themselves. Check the vehicle and phone number, then approve.</p><ul class="alerts">${waiting().map((x) => html`<li><b>${x.vehicle}</b> <span>${x.name}, <a href="tel:+91${x.phone}">${x.phone}</a></span><button class="btn main" data-do="approve" data-id="${x.id}">Approve</button><button class="btn" data-do="refuse" data-id="${x.id}">Refuse</button></li>`)}</ul>` : ""}
-    <div class="join2"><div><h3>Register drivers with a QR code</h3>${B.joining ? html`<p>A driver scans this, fills in name, phone, vehicle number and a PIN, and can start duty at once. It works until ${new Date(B.joining.until).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}. Show it only to drivers you have checked.</p><div class="acts"><button class="btn" data-do="joincopy">Copy the link</button><button class="btn" data-do="joinprint">Print</button><button class="btn" data-do="joinoff">Stop this code</button></div>` : html`<p>Show the code at the registration desk. Drivers who scan it need no further approval. Without the code, drivers can still register on the driver page and wait here for your approval.</p><div class="acts"><button class="btn main" data-do="joinon">Make a code for 12 hours</button></div>`}</div>${B.joining ? html`<div class="qr">${qr(joinUrl())}</div>` : ""}</div>`,
+    <div class="join2"><div><h3>Register drivers with a QR code</h3>${B.joining ? html`<p>A driver scans this, fills in name, phone, vehicle number and a PIN, and can start duty at once. It works until ${new Date(B.joining.until).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}. Show it only to drivers you have checked.</p><div class="acts"><button class="btn" data-do="joincopy">Copy the link</button><button class="btn" data-do="joinprint">Print</button><button class="btn" data-do="joinoff">Stop this code</button></div>` : html`<p>Show the code at the registration desk. Drivers who scan it need no further approval. </p><div class="acts"><button class="btn main" data-do="joinon">Make a code for 12 hours</button></div>`}
+      <h3>Address for drivers</h3><p class="wrapany"><b>${base().replace(/^https?:\/\//, "")}driver</b></p><p class="hint">Any driver can open this, register and then wait here for your approval. Passengers use the home page.</p><div class="acts"><button class="btn" data-do="drivercopy">Copy the address</button></div></div>${B.joining ? html`<div class="qr">${qr(joinUrl())}</div>` : ""}</div>`,
   routes() {
     const r = (edit == null ? void 0 : edit.r) && B.info.routes.find((x) => x.id === edit.r) || {}, s = (edit == null ? void 0 : edit.s) && B.info.stops.find((x) => x.id === edit.s) || {}, link = base();
     return html`<form class="form" data-save="stops"><h3>Paste pickup and drop points</h3><div class="full"><label for="scsv">One point per line: name, pickup or drop or both, and a Google Maps link or position. If you like, add the route name, the Hindi name and the Punjabi name</label><textarea id="scsv" rows="5" placeholder="Kangan Ghat, pickup, 25.6001, 85.2326&#10;Takht Sahib, drop, https://maps.app.goo.gl/…"></textarea><p class="hint">A name already in the list gets the new position. Points without a route name join one shared route, so any of its pickup points can book to any of its drop points.</p></div><button class="btn main">Save points</button></form>
@@ -431,6 +432,10 @@ $("#alerts").onclick = $("#tab").onclick = (e) => {
   if (k === "joincopy") return act(b, async () => {
     await navigator.clipboard.writeText(joinUrl());
     toast("Link copied. Send it only to drivers you have checked.", false);
+  });
+  if (k === "drivercopy") return act(b, async () => {
+    await navigator.clipboard.writeText(base() + "driver");
+    toast("Address copied. Send it to drivers.", false);
   });
   if (k === "joinprint") return sheet(html`<section><h1>चालक पंजीकरण</h1><h2>Driver registration</h2><div>${qr(joinUrl())}</div><p>फोन के कैमरे से स्कैन करें। नाम, मोबाइल, वाहन नंबर और पिन भरें।</p><p>Scan with your phone’s camera. Fill in your name, mobile number, vehicle number and a PIN.</p></section>`);
   if (k === "boards") return act(b, async () => {

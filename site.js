@@ -14,10 +14,8 @@ Object.assign(T, {
   q_health: ["अस्पताल और सुरक्षा", "ਹਸਪਤਾਲ ਅਤੇ ਸੁਰੱਖਿਆ", "Hospitals and safety"],
   n_routes: ["निःशुल्क मार्ग", "ਮੁਫ਼ਤ ਰੂਟ", "Free routes"],
   q_routes: ["ई-रिक्शा कहां चलेगा", "ਈ-ਰਿਕਸ਼ਾ ਕਿੱਥੇ ਚੱਲੇਗਾ", "Where e-rickshaws run"],
-  i_ride: ["मुझे सवारी चाहिए", "ਮੈਨੂੰ ਸਵਾਰੀ ਚਾਹੀਦੀ ਹੈ", "I need a ride"],
-  i_ride_sub: ["निःशुल्क ई-रिक्शा और पूरी जानकारी", "ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ ਅਤੇ ਪੂਰੀ ਜਾਣਕਾਰੀ", "Free e-rickshaw and visitor guide"],
+  gate_what: ["निःशुल्क ई-रिक्शा और पूरी जानकारी", "ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ ਅਤੇ ਪੂਰੀ ਜਾਣਕਾਰੀ", "Free e-rickshaw and visitor guide"],
   i_drive: ["मैं ई-रिक्शा चालक हूं", "ਮੈਂ ਈ-ਰਿਕਸ਼ਾ ਚਾਲਕ ਹਾਂ", "I drive an e-rickshaw"],
-  i_drive_sub: ["पंजीकरण करें और ड्यूटी शुरू करें", "ਰਜਿਸਟਰ ਕਰੋ ਅਤੇ ਡਿਊਟੀ ਸ਼ੁਰੂ ਕਰੋ", "Register and start duty"],
   brand: ["प्रकाश पर्व 360", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ 360", "Prakash Parv 360"],
   sahib: ["पटना साहिब", "ਪਟਨਾ ਸਾਹਿਬ", "Patna Sahib"],
   n_guide: ["जानकारी", "ਜਾਣਕਾਰੀ", "Guide"],
@@ -130,12 +128,11 @@ const hours = (h) => lang === "en" ? h : h.replace("Mon-Fri", lang === "hi" ? "�
 const MENU = [["tent", "parking", "facilities"], ["travel", "stay", "langar", "places", "health", "safety", "routes-at"]], TABS = ["ride", "events", "help", "guide"];
 const SCREEN = { events: "events", help: "help", guide: "menu", parking: "near", facilities: "near", near: "near", ...Object.fromEntries(["tent", ...MENU[1]].map((k) => [k, k])) };
 const menuRow = (k, i = k) => html`<a href="#${k}">${icon(i)}<span><b>${t("n_" + i)}</b><small>${t("q_" + i)}</small></span></a>`;
-const menuView = () => html`<div class="wrap"><h2>${t("n_guide")}</h2><div class="menus">${MENU.map((g) => html`<nav class="menu">${g.map((k) => menuRow(k, k === "routes-at" ? "routes" : k))}</nav>`)}
-  <nav class="menu"><a href="driver.html">${icon("ride")}<span><b>${t("i_drive")}</b><small>${t("i_drive_sub")}</small></span></a></nav></div></div>
+const menuView = () => html`<div class="wrap"><h2>${t("n_guide")}</h2><div class="menus">${MENU.map((g) => html`<nav class="menu">${g.map((k) => menuRow(k, k === "routes-at" ? "routes" : k))}</nav>`)}</div></div>
   <div class="foot"><p class="own">${CONFIG.owner[lang]}</p><p>${t("control")}: <span id="helpline"></span></p><p class="trialnote">${t("draft_note")}</p><p>${t("updated", { d: G.version.split("-").reverse().join(".") })}</p>
   <details><summary>${t("sources")}</summary><ul>${Object.values(G.sources).map((s) => html`<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a> <small>${s.date}</small></li>`)}</ul></details>
   <details><summary>${t("credits")}</summary><ul><li>Kirtan: <a href="https://commons.wikimedia.org/wiki/File:Video_of_a_kirtan_performance_at_Gurdwara_Guru_Nanak_Mission_Centre_in_Springdale,_Brampton,_Ontario,_Canada,_23_February_2026_02.webm" target="_blank" rel="noopener">recorded at Gurdwara Guru Nanak Mission Centre, Brampton, 23 February 2026</a>, by MaplesyrupSushi, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Sound only, levelled and looped; this version carries the same licence.</li><li>Photograph: <a href="https://commons.wikimedia.org/wiki/File:Takht_Sri_Patna_Sahib_02.jpg" target="_blank" rel="noopener">Takht Sri Patna Sahib</a>, by Shivamsetu, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, reduced in size.</li><li>Maps: OpenStreetMap contributors.</li></ul></details>
-  <nav><a href="control.html">${t("control_link")}</a><a href="demo.html">${t("try_demo")}</a></nav></div>`;
+  <nav><a href="driver">${t("i_drive")}</a><a href="control.html">${t("control_link")}</a><a href="demo.html">${t("try_demo")}</a></nav></div>`;
 function draw() {
   put($("#guide"), html`<a class="back" href="#guide">${icon("back")}${t("n_guide")}</a>
   <section id="menu">${menuView()}</section><section id="tent"></section><section id="near"></section>
@@ -229,22 +226,20 @@ document.addEventListener("visibilitychange", () => {
   else K.play().catch(() => {
   });
 });
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, role = DEMO ? "passenger" : store.get("role"), direct = location.hash.length > 1 || new URLSearchParams(location.search).has("stop");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, known = DEMO || store.get("role") === "passenger", direct = location.hash.length > 1 || new URLSearchParams(location.search).has("stop");
 if (location.hash === "#ride") store.set("role", "passenger");
-if (role === "driver" && !direct) location.replace("driver.html");
 function enter() {
   document.body.classList.add("in");
   $("#gate").remove();
 }
-document.querySelectorAll("[data-role]").forEach((b) => b.onclick = () => {
-  store.set("role", b.dataset.role);
-  if (b.dataset.role === "driver") return location.assign("driver.html");
+document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener("click", () => {
+  store.set("role", "passenger");
   if (!store.get("mute")) sound(true);
   enter();
   scrollTo({ top: 0, behavior: "instant" });
-});
-if (role || direct) enter();
-else import(new URL("takht.js?v=97fd3745", document.baseURI)).then((m) => {
+}));
+if (known || direct) enter();
+else import(new URL("takht.js?v=c45caca5", document.baseURI)).then((m) => {
   if (!$("#scene")) return;
   if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");

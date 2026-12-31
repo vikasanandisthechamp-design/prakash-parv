@@ -1,4 +1,11 @@
 {
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/driver",
+      "destination": "/driver.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

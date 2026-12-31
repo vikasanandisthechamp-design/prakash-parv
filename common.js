@@ -102,7 +102,6 @@ const T = {
   seen_ago: ["{n} मिनट पुरानी लोकेशन। चालक का फोन अभी लोकेशन नहीं भेज रहा।", "{n} ਮਿੰਟ ਪੁਰਾਣੀ ਲੋਕੇਸ਼ਨ। ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਹੁਣ ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਭੇਜ ਰਿਹਾ।", "Location from {n} min ago. The driver’s phone is not sending it now."],
   seen_none: ["चालक की लोकेशन अभी नहीं मिल रही।", "ਚਾਲਕ ਦੀ ਲੋਕੇਸ਼ਨ ਹੁਣ ਨਹੀਂ ਮਿਲ ਰਹੀ।", "The driver’s location is not available now."],
   stay_near: ["पिकअप स्थान पर ही रहें।", "ਪਿਕਅੱਪ ਥਾਂ ਤੇ ਹੀ ਰਹੋ।", "Please stay at the pickup point."],
-  driver_link: ["चालक लॉगिन", "ਚਾਲਕ ਲੌਗਇਨ", "Driver login"],
   control_link: ["नियंत्रण कक्ष लॉगिन", "ਕੰਟਰੋਲ ਰੂਮ ਲੌਗਇਨ", "Control room login"],
   // driver
   d_title: ["चालक", "ਚਾਲਕ", "Driver"],

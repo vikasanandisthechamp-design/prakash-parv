@@ -6,7 +6,6 @@ if (joinCode) {
   fresh = true;
   history.replaceState(null, "", location.pathname);
 }
-if (!DEMO) store.set("role", "driver");
 document.documentElement.style.overflowAnchor = "none";
 const stop = (id) => info.stops.find((s) => s.id === id), label = (x) => x ? x[lang] : "";
 const now = () => Date.now() + skew;

@@ -1,4 +1,4 @@
-const V = "pp-97fd3745", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("vendor/leaflet.css", "vendor/leaflet.js");
+const V = "pp-c45caca5", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("vendor/leaflet.css", "vendor/leaflet.js");
 const keep = async () => {
   const c = await caches.open(V), files = new Set(MORE);
   await Promise.all(PAGES.map(async (u) => {
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (e) => {
   if (q.method !== "GET" || q.headers.has("range")) return;
   if (u.origin !== location.origin || /\/(api|media)\//.test(u.pathname)) return;
   if (q.mode === "navigate") {
-    const page = u.origin + u.pathname;
+    const page = u.origin + u.pathname.replace(/\/driver$/, "/driver.html");
     return e.respondWith((async () => {
       const net = fetch(q).then((r) => put(V, page, r)), old = await caches.match(page);
       if (!old) return net;
