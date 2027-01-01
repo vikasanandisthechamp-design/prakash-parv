@@ -320,7 +320,7 @@ document.addEventListener("visibilitychange", () => {
 geo.change = draw;
 i18n(draw);
 draw();
-Install.bar($("#install"), true);
+Install.bar($("#install"), () => !Install.first() && !joinCode && (token ? me && !me.on_duty && !me.booking : ![...document.querySelectorAll("#login input")].some((x) => x.value)));
 $("#other").hidden = !!DEMO;
 setInterval(clock, 1e3);
 addEventListener("pointerdown", () => {

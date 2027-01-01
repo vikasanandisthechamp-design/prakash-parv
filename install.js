@@ -1,10 +1,11 @@
 "use strict";
 Object.assign(T, {
-  in_bar: ["यह ऐप फोन में रखें", "ਇਹ ਐਪ ਫ਼ੋਨ ਵਿੱਚ ਰੱਖੋ", "Keep this app on your phone"],
+  in_bar: ["ऐप इंस्टॉल करें", "ਐਪ ਇੰਸਟਾਲ ਕਰੋ", "Install the app"],
+  in_why: ["आइकन जुड़ जाएगा। अगली बार लिंक की जरूरत नहीं।", "ਆਈਕਨ ਜੁੜ ਜਾਵੇਗਾ। ਅਗਲੀ ਵਾਰ ਲਿੰਕ ਦੀ ਲੋੜ ਨਹੀਂ।", "Adds an icon. No link needed next time."],
+  in_no: ["अभी नहीं", "ਹਾਲੇ ਨਹੀਂ", "Not now"],
   in_btn: ["इंस्टॉल करें", "ਇੰਸਟਾਲ ਕਰੋ", "Install"],
   in_done: ["इंस्टॉल हो गया। अब इसे होम स्क्रीन से खोलें।", "ਇੰਸਟਾਲ ਹੋ ਗਿਆ। ਹੁਣ ਇਸ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ।", "Installed. Open it from your home screen now."],
   in_head: ["फोन में इंस्टॉल करें", "ਫ਼ੋਨ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ", "Install on your phone"],
-  in_close: ["बंद करें", "ਬੰਦ ਕਰੋ", "Close"],
   in_later: ["अभी ब्राउज़र में ही चलाएं", "ਹਾਲੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਚਲਾਓ", "Continue in the browser for now"],
   in_wait: ["फोन तैयारी कर रहा है। आधे मिनट में यहां इंस्टॉल का बटन आएगा।", "ਫ਼ੋਨ ਤਿਆਰੀ ਕਰ ਰਿਹਾ ਹੈ। ਅੱਧੇ ਮਿੰਟ ਵਿੱਚ ਇੱਥੇ ਇੰਸਟਾਲ ਦਾ ਬਟਨ ਆਵੇਗਾ।", "The phone is getting ready. An install button appears here in about half a minute."],
   in_ready: ["तैयार है।", "ਤਿਆਰ ਹੈ।", "Ready."],
@@ -21,54 +22,68 @@ Object.assign(T, {
   in_first: ["पहले ऐप इंस्टॉल करें, फिर उसी में पंजीकरण करें। iPhone ब्राउज़र का लॉगिन ऐप में नहीं ले जाता।", "ਪਹਿਲਾਂ ਐਪ ਇੰਸਟਾਲ ਕਰੋ, ਫਿਰ ਉਸੇ ਵਿੱਚ ਰਜਿਸਟਰ ਕਰੋ। iPhone ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਲੌਗਇਨ ਐਪ ਵਿੱਚ ਨਹੀਂ ਲੈ ਜਾਂਦਾ।", "Install the app first, then register inside it. An iPhone does not carry a browser login into the app."]
 });
 const Install = (() => {
+  var _a;
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, android = /Android/.test(ua);
   const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const inside = !standalone && (/FBA[NV]|Instagram|Line\//.test(ua) || (android ? /; wv\)/.test(ua) : ios && !/Safari\//.test(ua)));
-  const sign = (d) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`), SHARE = sign("M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"), PLUS = sign("M4 4h16v16H4zM12 8v8m-4-4h8"), TICK = sign("m5 12 5 5 9-10"), DOTS = new Safe('<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="4.5"><path d="M12 4h.01M12 12h.01M12 20h.01"/></svg>'), PHONE = sign("M7 2.500h10v19H7zM12 6v7m-3-3 3 3 3-3M10.500 18.500h3"), CROSS = sign("m6 6 12 12M18 6 6 18");
-  let ready = null, bar = null, sheet = null, still = false;
+  const sign = (d) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`), SHARE = sign("M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"), PLUS = sign("M4 4h16v16H4zM12 8v8m-4-4h8"), TICK = sign("m5 12 5 5 9-10"), DOTS = new Safe('<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="4.5"><path d="M12 4h.01M12 12h.01M12 20h.01"/></svg>');
+  const KEY = ((_a = document.body) == null ? void 0 : _a.classList.contains("driver")) ? "installed_driver" : "installed", ICON = () => $("link[rel=apple-touch-icon]").getAttribute("href");
+  let ready = null, bar = null, sheet = null, pressed = false, asked = false, free = null;
   const steps = (l) => html`<ol class="howto">${l.map(([s, k]) => html`<li>${s}<span>${t(k)}</span></li>`)}</ol>`;
   const IOS = [[SHARE, "in_share"], [PLUS, "in_home"], [TICK, "in_ok"]];
-  const how = () => inside ? android ? html`<p>${t("in_out")}</p><a class="btn main big wide" href="${`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`}">${t("in_chrome")}</a>` : html`<p>${t("in_out")}</p>${steps([[DOTS, "in_dots"], [TICK, "in_open"]])}` : ios ? steps(IOS) : ready ? html`<p>${t("in_ready")}</p><button class="btn main big wide" data-in="go">${t("in_btn")}</button>` : html`<p class="wait">${t("in_wait")}</p><p><b>${t("in_or")}</b></p>${steps([[DOTS, "in_menu"], [PLUS, "in_add"]])}`;
-  const wanted = () => !DEMO && !standalone && (ios || android || ready) && !store.get("installed");
+  const how = () => inside ? android ? html`<p>${t("in_out")}</p><a class="btn main big wide" href="${`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`}">${t("in_chrome")}</a>` : html`<p>${t("in_out")}</p>${steps([[DOTS, "in_dots"], [TICK, "in_open"]])}` : ios ? steps(IOS) : ready || !pressed ? html`${pressed ? html`<p>${t("in_ready")}</p>` : ""}<button class="btn main big wide" data-in="go">${t("in_btn")}</button>` : html`<p class="wait">${t("in_wait")}</p><p><b>${t("in_or")}</b></p>${steps([[DOTS, "in_menu"], [PLUS, "in_add"]])}`;
+  const wanted = () => !DEMO && !standalone && (ios || android || ready) && !store.get(KEY);
   function draw() {
     if (bar) {
-      bar.hidden = !wanted() || !still && Date.now() - (store.get("noinst") || 0) < 2592e5;
-      put(bar, html`<div class="inbar">${PHONE}<b>${t("in_bar")}</b><button class="btn main small" data-in="go">${t(inside && android ? "in_chrome" : "in_btn")}</button>${still ? "" : html`<button class="x" data-in="no" aria-label="${t("in_close")}">${CROSS}</button>`}</div>`);
+      bar.hidden = !wanted();
+      put(bar, html`<button class="inbar" data-in="go"><img src="${ICON()}" alt="" width="48" height="48"><span><b>${t("in_bar")}</b><small>${t("in_why")}</small></span><i>${t(inside && android ? "in_chrome" : "in_btn")}</i></button>`);
     }
-    if (sheet) put(sheet, html`<div class="card" role="dialog" aria-modal="true" aria-label="${t("in_head")}"><h2>${t("in_head")}</h2>${how()}<button class="btn wide" data-in="shut">${t("in_close")}</button></div>`);
+    if (sheet) put(sheet, html`<div class="card" role="dialog" aria-modal="true" aria-label="${t("in_bar")}"><div class="inhead"><img src="${ICON()}" alt="" width="72" height="72"><div><h2>${t("in_bar")}</h2><p>${t("in_why")}</p></div></div>${how()}<button class="btn wide" data-in="shut">${t("in_no")}</button></div>`);
   }
-  const shut = () => {
-    sheet == null ? void 0 : sheet.remove();
-    sheet = null;
-  };
-  async function go() {
-    var _a;
-    if (ready) {
-      const e = ready;
-      ready = null;
-      shut();
-      e.prompt();
-      const { outcome } = await e.userChoice;
-      if (outcome === "accepted") store.set("installed", true);
-      return draw();
-    }
+  const show = () => {
+    var _a2;
+    asked = true;
     if (!sheet) {
       sheet = document.createElement("div");
       sheet.className = "over";
       document.body.append(sheet);
     }
     draw();
-    (_a = sheet.querySelector("a,button")) == null ? void 0 : _a.focus();
+    (_a2 = sheet.querySelector("a.btn,button")) == null ? void 0 : _a2.focus();
+  };
+  const shut = () => {
+    if (sheet) store.set(KEY + "_no", Date.now());
+    sheet == null ? void 0 : sheet.remove();
+    sheet = null;
+    pressed = false;
+  };
+  async function go() {
+    if (ready) {
+      const e = ready;
+      ready = null;
+      shut();
+      e.prompt();
+      const { outcome } = await e.userChoice;
+      if (outcome === "accepted") store.set(KEY, true);
+      return draw();
+    }
+    pressed = true;
+    show();
   }
+  const ask = () => {
+    var _a2;
+    if (!asked && free && wanted() && Date.now() - (store.get(KEY + "_no") || 0) > 72e6 && !/^(INPUT|SELECT|TEXTAREA)$/.test((_a2 = document.activeElement) == null ? void 0 : _a2.tagName) && free()) show();
+  };
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     ready = e;
-    store.set("installed", null);
+    store.set(KEY, null);
     draw();
+    ask();
   });
   addEventListener("appinstalled", () => {
     ready = null;
-    store.set("installed", true);
+    store.set(KEY, true);
     shut();
     draw();
     toast(t("in_done"), false);
@@ -76,22 +91,16 @@ const Install = (() => {
   document.addEventListener("click", (e) => {
     if (e.target === sheet) return shut();
     const b = e.target.closest("[data-in]");
-    if (!b) return;
-    const k = b.dataset.in;
-    if (k === "go") go();
-    else if (k === "shut") shut();
-    else {
-      store.set("noinst", Date.now());
-      draw();
-    }
+    if (b) b.dataset.in === "go" ? go() : shut();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") shut();
   });
   document.addEventListener("lang", draw);
-  return { bar(el, stay) {
+  return { bar(el, when) {
     bar = el;
-    still = !!stay;
+    free = when;
     draw();
+    if (!DEMO && !standalone) setInterval(ask, 700);
   }, how, first: () => !DEMO && !standalone && (ios || inside), standalone };
 })();

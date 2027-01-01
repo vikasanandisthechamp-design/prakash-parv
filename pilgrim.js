@@ -355,7 +355,12 @@ poll(async () => {
   var _a2;
   return ((_a2 = rides[x]) == null ? void 0 : _a2.status) === "waiting";
 }) ? 25e3 : 6e4);
-poll(refresh, () => DEMO ? 1500 : busy() ? 2800 : 3e4);
+let looked = false;
+const quiet = () => looked && !busy() && !party && !pending;
+poll(async () => {
+  await refresh();
+  looked = true;
+}, () => DEMO ? 1500 : busy() ? 2800 : 3e4);
 (_a = navigator.permissions) == null ? void 0 : _a.query({ name: "geolocation" }).then((s) => {
   if (s.state === "granted") geo.start();
 }, () => {

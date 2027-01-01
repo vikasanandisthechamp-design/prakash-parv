@@ -581,41 +581,55 @@ svg {
 .inbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 12px 9px 20px;
+  gap: 14px;
+  width: 100%;
+  padding: 12px var(--side);
+  border: 0;
   background: var(--blue);
   color: #fff;
+  text-align: left;
   line-height: 1.25;
+  cursor: pointer;
 }
-.inbar svg {
+.inbar img,
+.inhead img {
   flex: none;
-  width: 28px;
-  height: 28px;
+  border-radius: 22%;
+  background: #fff;
+}
+.inbar span {
+  flex: 1;
+  min-width: 0;
 }
 .inbar b {
-  flex: 1;
-  font-size: 17px;
-  font-weight: 600;
+  display: block;
+  font-size: 21px;
+  font-weight: 750;
 }
-.inbar .btn.main {
-  background: #fff;
-  border-color: #fff;
-  color: var(--blue);
+.inbar small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
 }
-.inbar .x {
+.inbar i {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+  max-width: 40%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--kesri);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 750;
+  text-align: center;
 }
-.inbar .x svg {
-  width: 22px;
-  height: 22px;
+.inhead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.inhead p {
+  line-height: 1.4;
 }
 .over {
   position: fixed;
@@ -641,6 +655,10 @@ svg {
 }
 .over h2 {
   font-size: 26px;
+}
+.over .card .btn.main {
+  min-height: 64px;
+  font-size: 22px;
 }
 .howto {
   counter-reset: n;
