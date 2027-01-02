@@ -11,6 +11,13 @@
  "background_color": "#ffffff",
  "theme_color": "#ff9a1f",
  "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "manifest.webmanifest",
+   "id": "https://prakash-parv.vercel.app/"
+  }
+ ],
  "icons": [
   {
    "src": "icons/ride-192.png",

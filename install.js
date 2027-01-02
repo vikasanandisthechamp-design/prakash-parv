@@ -5,6 +5,7 @@ Object.assign(T, {
   in_no: ["अभी नहीं", "ਹਾਲੇ ਨਹੀਂ", "Not now"],
   in_btn: ["इंस्टॉल करें", "ਇੰਸਟਾਲ ਕਰੋ", "Install"],
   in_done: ["इंस्टॉल हो गया। अब इसे होम स्क्रीन से खोलें।", "ਇੰਸਟਾਲ ਹੋ ਗਿਆ। ਹੁਣ ਇਸ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ।", "Installed. Open it from your home screen now."],
+  in_have: ["इंस्टॉल हो चुका है, यह बटन हटाएं", "ਇੰਸਟਾਲ ਹੋ ਚੁੱਕਾ ਹੈ, ਇਹ ਬਟਨ ਹਟਾਓ", "Already installed, remove this button"],
   in_head: ["फोन में इंस्टॉल करें", "ਫ਼ੋਨ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ", "Install on your phone"],
   in_later: ["अभी ब्राउज़र में ही चलाएं", "ਹਾਲੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਚਲਾਓ", "Continue in the browser for now"],
   in_wait: ["फोन तैयारी कर रहा है। आधे मिनट में यहां इंस्टॉल का बटन आएगा।", "ਫ਼ੋਨ ਤਿਆਰੀ ਕਰ ਰਿਹਾ ਹੈ। ਅੱਧੇ ਮਿੰਟ ਵਿੱਚ ਇੱਥੇ ਇੰਸਟਾਲ ਦਾ ਬਟਨ ਆਵੇਗਾ।", "The phone is getting ready. An install button appears here in about half a minute."],
@@ -24,21 +25,21 @@ Object.assign(T, {
 const Install = (() => {
   var _a;
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, android = /Android/.test(ua);
-  const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  const standalone = navigator.standalone === true || ["standalone", "minimal-ui", "window-controls-overlay"].some((m) => matchMedia(`(display-mode: ${m})`).matches);
   const inside = !standalone && (/FBA[NV]|Instagram|Line\//.test(ua) || (android ? /; wv\)/.test(ua) : ios && !/Safari\//.test(ua)));
   const sign = (d) => new Safe(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`), SHARE = sign("M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"), PLUS = sign("M4 4h16v16H4zM12 8v8m-4-4h8"), TICK = sign("m5 12 5 5 9-10"), DOTS = new Safe('<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="4.5"><path d="M12 4h.01M12 12h.01M12 20h.01"/></svg>');
   const KEY = ((_a = document.body) == null ? void 0 : _a.classList.contains("driver")) ? "installed_driver" : "installed", ICON = () => $("link[rel=apple-touch-icon]").getAttribute("href");
-  let ready = null, bar = null, sheet = null, pressed = false, asked = false, free = null;
+  let ready = null, bar = null, sheet = null, pressed = false, asked = false, free = null, here = false;
   const steps = (l) => html`<ol class="howto">${l.map(([s, k]) => html`<li>${s}<span>${t(k)}</span></li>`)}</ol>`;
   const IOS = [[SHARE, "in_share"], [PLUS, "in_home"], [TICK, "in_ok"]];
   const how = () => inside ? android ? html`<p>${t("in_out")}</p><a class="btn main big wide" href="${`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`}">${t("in_chrome")}</a>` : html`<p>${t("in_out")}</p>${steps([[DOTS, "in_dots"], [TICK, "in_open"]])}` : ios ? steps(IOS) : ready || !pressed ? html`${pressed ? html`<p>${t("in_ready")}</p>` : ""}<button class="btn main big wide" data-in="go">${t("in_btn")}</button>` : html`<p class="wait">${t("in_wait")}</p><p><b>${t("in_or")}</b></p>${steps([[DOTS, "in_menu"], [PLUS, "in_add"]])}`;
-  const wanted = () => !DEMO && !standalone && (ios || android || ready) && !store.get(KEY);
+  const wanted = () => !DEMO && !standalone && (ios || android || ready) && !here && !store.get(KEY);
   function draw() {
     if (bar) {
       bar.hidden = !wanted();
       put(bar, html`<button class="inbar" data-in="go"><img src="${ICON()}" alt="" width="48" height="48"><span><b>${t("in_bar")}</b><small>${t("in_why")}</small></span><i>${t(inside && android ? "in_chrome" : "in_btn")}</i></button>`);
     }
-    if (sheet) put(sheet, html`<div class="card" role="dialog" aria-modal="true" aria-label="${t("in_bar")}"><div class="inhead"><img src="${ICON()}" alt="" width="72" height="72"><div><h2>${t("in_bar")}</h2><p>${t("in_why")}</p></div></div>${how()}<button class="btn wide" data-in="shut">${t("in_no")}</button></div>`);
+    if (sheet) put(sheet, html`<div class="card" role="dialog" aria-modal="true" aria-label="${t("in_bar")}"><div class="inhead"><img src="${ICON()}" alt="" width="72" height="72"><div><h2>${t("in_bar")}</h2><p>${t("in_why")}</p></div></div>${how()}<button class="btn wide" data-in="shut">${t("in_no")}</button>${inside || ready ? "" : html`<button class="btn quiet wide" data-in="have">${t("in_have")}</button>`}</div>`);
   }
   const show = () => {
     var _a2;
@@ -64,7 +65,7 @@ const Install = (() => {
       shut();
       e.prompt();
       const { outcome } = await e.userChoice;
-      if (outcome === "accepted") store.set(KEY, true);
+      if (outcome === "accepted") have();
       return draw();
     }
     pressed = true;
@@ -74,24 +75,54 @@ const Install = (() => {
     var _a2;
     if (!asked && free && wanted() && Date.now() - (store.get(KEY + "_no") || 0) > 72e6 && !/^(INPUT|SELECT|TEXTAREA)$/.test((_a2 = document.activeElement) == null ? void 0 : _a2.tagName) && free()) show();
   };
-  addEventListener("beforeinstallprompt", (e) => {
+  const have = () => {
+    here = true;
+    ready = null;
+    store.set(KEY, Date.now());
+    shut();
+    draw();
+  };
+  const look = async () => {
+    try {
+      return (await navigator.getInstalledRelatedApps()).some((a) => a.platform === "webapp");
+    } catch (e) {
+      return false;
+    }
+  };
+  const opened = standalone && !document.referrer.startsWith(location.origin);
+  if (!DEMO) {
+    if (opened) store.set(KEY, Date.now());
+    else if (!standalone) {
+      const see = async () => {
+        if (!here && await look()) have();
+      };
+      see();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          if (store.get(KEY)) draw();
+          see();
+        }
+      });
+    }
+  }
+  addEventListener("beforeinstallprompt", async (e) => {
     e.preventDefault();
+    if (await look()) return have();
+    if (Date.now() - (store.get(KEY) || 0) < 6e5) return;
+    here = false;
     ready = e;
     store.set(KEY, null);
     draw();
     ask();
   });
   addEventListener("appinstalled", () => {
-    ready = null;
-    store.set(KEY, true);
-    shut();
-    draw();
+    have();
     toast(t("in_done"), false);
   });
   document.addEventListener("click", (e) => {
     if (e.target === sheet) return shut();
     const b = e.target.closest("[data-in]");
-    if (b) b.dataset.in === "go" ? go() : shut();
+    if (b) b.dataset.in === "go" ? go() : b.dataset.in === "have" ? have() : shut();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") shut();

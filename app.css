@@ -95,7 +95,7 @@ body {
   background: #fdf6e9;
   color: var(--text);
   font:
-    450 18px/1.55 "Anek Latin",
+    450 16.5px/1.5 "Anek Latin",
     "Anek Devanagari",
     "Anek Gurmukhi",
     "Noto Sans Devanagari",
@@ -143,10 +143,10 @@ h2 {
   letter-spacing: -.01em;
 }
 h2 {
-  font-size: clamp(29px, 4vw, 40px);
+  font-size: clamp(26px, 3.6vw, 36px);
 }
 h3 {
-  font-size: 21px;
+  font-size: 19.3px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -156,7 +156,7 @@ h3 {
   letter-spacing: 0;
 }
 small {
-  font-size: 16px;
+  font-size: 15px;
 }
 .wrap {
   max-width: calc(var(--w) + 40px);
@@ -235,7 +235,7 @@ svg {
 }
 .brand b {
   display: block;
-  font-size: 20px;
+  font-size: 18.4px;
   font-weight: 750;
 }
 .brand small {
@@ -248,7 +248,7 @@ svg {
     display: none;
   }
   .brand b {
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 .links {
@@ -282,7 +282,7 @@ svg {
   background: none;
   color: var(--ink);
   font-weight: 650;
-  font-size: 17px;
+  font-size: 16px;
   cursor: pointer;
 }
 .langs button[aria-pressed=true] {
@@ -426,7 +426,7 @@ svg {
   border-radius: 12px;
   background: #ffcf3f;
   color: #3d0710;
-  font-size: 20px;
+  font-size: 18.4px;
   font-weight: 750;
   cursor: pointer;
 }
@@ -526,7 +526,7 @@ svg {
   gap: 0 12px;
 }
 .panel h2 {
-  font-size: 28px;
+  font-size: 25.8px;
 }
 .free {
   color: var(--ok);
@@ -544,7 +544,7 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 14px;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--soft);
 }
 .mode .wrap {
@@ -575,7 +575,7 @@ svg {
   gap: 26px;
 }
 .under h2 {
-  font-size: 22px;
+  font-size: 20.2px;
 }
 .three {
   display: grid;
@@ -601,7 +601,7 @@ svg {
   color: var(--deep);
 }
 .three b {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
 }
 .leaders {
@@ -630,7 +630,7 @@ svg {
 }
 .leaders b {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink);
 }
 .leaders p {
@@ -663,7 +663,7 @@ svg {
 }
 .inbar b {
   display: block;
-  font-size: 21px;
+  font-size: 19.3px;
   font-weight: 750;
 }
 .inbar small {
@@ -679,7 +679,7 @@ svg {
   background: var(--kesri);
   color: var(--ink);
   font-style: normal;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 750;
   text-align: center;
 }
@@ -714,11 +714,11 @@ svg {
   gap: 16px;
 }
 .over h2 {
-  font-size: 26px;
+  font-size: 23.9px;
 }
 .over .card .btn.main {
   min-height: 64px;
-  font-size: 22px;
+  font-size: 20.2px;
 }
 .howto {
   counter-reset: n;
@@ -760,7 +760,7 @@ svg {
   border-bottom: 1px solid var(--line);
   background: none;
   color: var(--ink);
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
@@ -824,7 +824,7 @@ svg {
   border-radius: 12px;
   background: #fff;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -850,7 +850,7 @@ svg {
 }
 .none p:first-child {
   font-weight: 600;
-  font-size: 20px;
+  font-size: 18.4px;
   line-height: 1.45;
   color: var(--ink);
 }
@@ -897,7 +897,7 @@ svg {
   border-radius: 14px;
   background: #fff;
   color: var(--ink);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -931,7 +931,7 @@ svg {
 }
 .btn.big {
   min-height: 62px;
-  font-size: 21px;
+  font-size: 19.3px;
 }
 .btn.ok {
   background: var(--ok);
@@ -943,7 +943,7 @@ svg {
 }
 .btn.small {
   min-height: 44px;
-  font-size: 16px;
+  font-size: 15px;
   padding: 4px 14px;
 }
 .btn:disabled {
@@ -954,7 +954,7 @@ label,
 .lab {
   display: block;
   font-weight: 650;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--ink);
   margin-bottom: 5px;
 }
@@ -969,7 +969,7 @@ textarea {
   background: #fff;
   color: var(--text);
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
 }
 ::placeholder {
   color: #7a6659;
@@ -1012,7 +1012,7 @@ input[type=checkbox] {
   border-radius: 12px;
   background: #fff;
   color: var(--ink);
-  font-size: 24px;
+  font-size: 22.1px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1062,14 +1062,14 @@ input[type=checkbox] {
   border: 1.5px solid #a08468;
   border-radius: 12px;
   background: #fff;
-  font-size: 26px;
+  font-size: 23.9px;
   line-height: 1;
   cursor: pointer;
 }
 .step output {
   flex: 1;
   text-align: center;
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 750;
   color: var(--ink);
 }
@@ -1077,7 +1077,7 @@ input[type=checkbox] {
   background: var(--warn);
   color: #5c2700;
   padding-block: 10px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 .strip.off {
@@ -1110,7 +1110,7 @@ input[type=checkbox] {
   background: var(--bad);
 }
 .hint {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--soft);
   line-height: 1.45;
 }
@@ -1150,10 +1150,10 @@ input[type=checkbox] {
 }
 .at small {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
 }
 .at b {
-  font-size: 22px;
+  font-size: 20.2px;
   line-height: 1.3;
 }
 .go {
@@ -1161,7 +1161,7 @@ input[type=checkbox] {
   gap: 12px;
 }
 .go b {
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink);
@@ -1194,7 +1194,7 @@ input[type=checkbox] {
   display: none;
 }
 .state {
-  font-size: 30px;
+  font-size: 27.6px;
   font-weight: 750;
   line-height: 1.25;
   color: var(--ink);
@@ -1203,7 +1203,7 @@ input[type=checkbox] {
   font-weight: 600;
 }
 .eta {
-  font-size: 22px;
+  font-size: 20.2px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1218,7 +1218,7 @@ input[type=checkbox] {
 }
 .code b {
   display: block;
-  font-size: 62px;
+  font-size: 57px;
   line-height: 1.15;
   letter-spacing: .18em;
   margin-right: -.18em;
@@ -1233,7 +1233,7 @@ input[type=checkbox] {
   border-radius: 8px;
   padding: 2px 12px;
   font-weight: 750;
-  font-size: 21px;
+  font-size: 19.3px;
   letter-spacing: .04em;
   background: #fff;
   color: var(--ink);
@@ -1259,7 +1259,7 @@ input[type=checkbox] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.25;
   color: var(--soft);
 }
@@ -1390,7 +1390,7 @@ input[type=checkbox] {
 }
 .pair small {
   color: var(--soft);
-  font-size: 16px;
+  font-size: 15px;
 }
 .pair b {
   overflow-wrap: anywhere;
@@ -1399,7 +1399,7 @@ input[type=checkbox] {
   color: var(--ink);
 }
 .pair strong {
-  font-size: 32px;
+  font-size: 29.4px;
   letter-spacing: .08em;
   line-height: 1.2;
   color: var(--ink);
@@ -1485,7 +1485,7 @@ input[type=checkbox] {
 }
 .menu b {
   display: block;
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 650;
 }
 .menu small {
@@ -1512,10 +1512,10 @@ input[type=checkbox] {
   line-height: 1.2;
 }
 .days small {
-  font-size: 16px;
+  font-size: 15px;
 }
 .days b {
-  font-size: 27px;
+  font-size: 24.8px;
   font-weight: 700;
 }
 .days .main {
@@ -1536,11 +1536,11 @@ input[type=checkbox] {
   display: flex;
   gap: 16px;
   align-items: center;
-  font-size: 20px;
+  font-size: 18.4px;
   line-height: 1.35;
 }
 .day-name .num {
-  font-size: 76px;
+  font-size: 69.9px;
   font-weight: 750;
   line-height: 1;
   color: var(--ink);
@@ -1564,7 +1564,7 @@ input[type=checkbox] {
   padding-bottom: 0;
 }
 .day h3 {
-  font-size: 23px;
+  font-size: 21.2px;
 }
 .place {
   display: flex;
@@ -1583,16 +1583,16 @@ input[type=checkbox] {
   gap: 4px 14px;
   align-items: baseline;
   color: var(--soft);
-  font-size: 17px;
+  font-size: 16px;
   padding-left: 30px;
 }
 .time b {
-  font-size: 22px;
+  font-size: 20.2px;
   color: var(--ink);
 }
 .tbc {
   display: inline-block;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   font-style: normal;
   line-height: 1.5;
@@ -1620,7 +1620,7 @@ input[type=checkbox] {
 }
 .sos b {
   display: block;
-  font-size: 40px;
+  font-size: 36.8px;
   font-weight: 750;
   line-height: 1.2;
   white-space: nowrap;
@@ -1634,7 +1634,7 @@ input[type=checkbox] {
   font-weight: 600;
 }
 .phones h3 {
-  font-size: 24px;
+  font-size: 22.1px;
 }
 .phones li {
   display: grid;
@@ -1647,7 +1647,7 @@ input[type=checkbox] {
 }
 .phones small {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--soft);
 }
 .tel {
@@ -1667,7 +1667,7 @@ input[type=checkbox] {
   background: #fdf2dd;
   color: var(--ink);
   font-weight: 700;
-  font-size: 19px;
+  font-size: 17.5px;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -1688,7 +1688,7 @@ input[type=checkbox] {
 }
 .facts dt {
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18.4px;
   line-height: 1.3;
   color: var(--ink);
   margin-bottom: 4px;
@@ -1720,7 +1720,7 @@ input[type=checkbox] {
   border: 0;
   border-radius: 11px;
   background: none;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 650;
   color: var(--ink);
   cursor: pointer;
@@ -1750,12 +1750,12 @@ input[type=checkbox] {
   display: block;
   font-weight: 700;
   color: var(--ink);
-  font-size: 20px;
+  font-size: 18.4px;
   line-height: 1.35;
 }
 .road span,
 .trains small {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--soft);
 }
 .trains small {
@@ -1814,10 +1814,10 @@ summary {
   border-radius: 22px;
 }
 .places h3 {
-  font-size: 23px;
+  font-size: 21.2px;
 }
 .places .first h3 {
-  font-size: 32px;
+  font-size: 29.4px;
 }
 .wherep {
   color: var(--deep);
@@ -1888,7 +1888,7 @@ summary {
   display: block;
   color: var(--soft);
   font-weight: 450;
-  font-size: 16px;
+  font-size: 15px;
 }
 .special {
   background: var(--tint);
@@ -1968,11 +1968,11 @@ summary {
   padding-inline: 20px;
   margin-top: 28px;
   background: var(--tint);
-  font-size: 17px;
+  font-size: 16px;
   padding-block: 26px;
 }
 .own {
-  font-size: 22px;
+  font-size: 20.2px;
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
@@ -2000,7 +2000,7 @@ summary {
 }
 .top strong {
   flex: 1;
-  font-size: 20px;
+  font-size: 18.4px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -2035,7 +2035,7 @@ summary {
 }
 .duty .btn.big {
   min-height: 84px;
-  font-size: 26px;
+  font-size: 23.9px;
 }
 .duty.on .state {
   color: var(--ok);
@@ -2054,7 +2054,7 @@ summary {
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   text-align: center;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--soft);
   line-height: 1.3;
@@ -2109,7 +2109,7 @@ summary {
   color: #fff;
   display: flex;
   justify-content: space-between;
-  font-size: 33px;
+  font-size: 30.4px;
 }
 .offer h2 span {
   color: var(--kesri);
@@ -2137,10 +2137,10 @@ summary {
   gap: 2px;
 }
 .leg small {
-  font-size: 17px;
+  font-size: 16px;
 }
 .leg b {
-  font-size: 25px;
+  font-size: 23px;
   line-height: 1.25;
 }
 .leg span {
@@ -2151,7 +2151,7 @@ summary {
   gap: 18px;
 }
 .job h2 {
-  font-size: 29px;
+  font-size: 26.7px;
 }
 .stats {
   display: flex;
@@ -2179,7 +2179,7 @@ summary {
   white-space: nowrap;
 }
 #code {
-  font-size: 38px;
+  font-size: 35px;
   letter-spacing: .3em;
   text-align: center;
   font-weight: 750;
@@ -2193,7 +2193,7 @@ summary {
   gap: 8px 14px;
   border-top: 1px solid var(--line);
   padding-top: 14px;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--soft);
 }
 .start {
@@ -2221,7 +2221,7 @@ summary {
   align-content: start;
 }
 .phones2 h2 {
-  font-size: 29px;
+  font-size: 26.7px;
 }
 .one {
   background: var(--tint);
@@ -2231,7 +2231,7 @@ summary {
   border: 1.5px solid var(--line);
 }
 #room {
-  font-size: 32px;
+  font-size: 29.4px;
   font-weight: 750;
   text-align: center;
   letter-spacing: .14em;
@@ -2252,7 +2252,7 @@ summary {
 }
 .steps li::before {
   content: counter(s);
-  font-size: 28px;
+  font-size: 25.8px;
   font-weight: 750;
   line-height: 1;
   color: var(--ink);
@@ -2269,14 +2269,14 @@ summary {
   margin-bottom: 52px;
 }
 .join h2 {
-  font-size: 26px;
+  font-size: 23.9px;
 }
 .how {
   display: grid;
   gap: 40px;
 }
 .how h2 {
-  font-size: 29px;
+  font-size: 26.7px;
   margin-bottom: 18px;
 }
 @media (min-width:700px) {
@@ -2299,7 +2299,7 @@ summary {
   border-radius: var(--r);
   background: var(--line);
   overflow: hidden;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.35;
 }
 .ctl .nums > * {
@@ -2308,7 +2308,7 @@ summary {
 }
 .ctl .nums div > b {
   display: block;
-  font-size: 32px;
+  font-size: 29.4px;
   line-height: 1.15;
   font-weight: 750;
   color: var(--ink);
@@ -2324,7 +2324,7 @@ summary {
   color: var(--soft);
 }
 .ctl h1 {
-  font-size: 30px;
+  font-size: 27.6px;
   margin-top: 24px;
 }
 #alerts {
@@ -2373,7 +2373,7 @@ summary {
   background: none;
   min-height: 44px;
   padding: 6px 14px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
@@ -2426,7 +2426,7 @@ summary {
   .menu-btn::after {
     content: "All pages";
     font-weight: 600;
-    font-size: 16px;
+    font-size: 15px;
     color: var(--soft);
   }
   .menu-btn[aria-expanded=true]::after {
@@ -2466,7 +2466,7 @@ summary {
     padding: 9px 14px;
   }
   .ctl .nums div > b {
-    font-size: 26px;
+    font-size: 23.9px;
   }
 }
 .tab {
@@ -2480,7 +2480,7 @@ summary {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 17px;
+  font-size: 16px;
 }
 th,
 td {
@@ -2520,12 +2520,12 @@ tr.late td {
 }
 td .btn {
   min-height: 42px;
-  font-size: 16px;
+  font-size: 15px;
   padding: 4px 14px;
 }
 td select {
   min-height: 42px;
-  font-size: 16px;
+  font-size: 15px;
   width: auto;
   max-width: 200px;
 }
@@ -2537,7 +2537,7 @@ td select {
   border-radius: 13px;
   background: var(--kesri);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 15px;
   text-align: center;
 }
 .todo {
@@ -2569,7 +2569,7 @@ td select {
   color: #fff;
 }
 .todo b {
-  font-size: 20px;
+  font-size: 18.4px;
   color: var(--ink);
 }
 .todo p {
@@ -2593,7 +2593,7 @@ td select {
 }
 td input {
   min-height: 42px;
-  font-size: 16px;
+  font-size: 15px;
   min-width: 150px;
 }
 .form {
@@ -2721,7 +2721,7 @@ td input {
     gap: 8px;
   }
   .day-name .num {
-    font-size: 120px;
+    font-size: 110.4px;
   }
   .day li:first-child {
     border: 0;
@@ -2742,7 +2742,7 @@ td input {
     gap: 56px;
   }
   .places .first h3 {
-    font-size: 36px;
+    font-size: 33.1px;
   }
   .phones {
     gap: 44px 72px;
@@ -2790,7 +2790,7 @@ td input {
   }
   .stack .btn {
     min-height: 52px;
-    font-size: 18px;
+    font-size: 16px;
   }
   .stack td:last-child {
     display: flex;
@@ -2976,7 +2976,7 @@ body.big .top .acts {
   align-self: center;
 }
 .pairs .lab {
-  font-size: 26px;
+  font-size: 23.9px;
   margin-bottom: 18px;
 }
 .pairs .steps {
@@ -2985,7 +2985,7 @@ body.big .top .acts {
 .pairs .steps li {
   padding: 9px 14px;
   border-radius: 12px;
-  font-size: 21px;
+  font-size: 19.3px;
   line-height: 1.35;
 }
 .pairs .now {
@@ -3069,7 +3069,7 @@ body.big.three .pairs .lab {
 }
 a.tellbox b {
   display: block;
-  font-size: 19px;
+  font-size: 17.5px;
   color: var(--bad);
 }
 .btn.red {
@@ -3134,7 +3134,7 @@ a.tellbox b {
   border-radius: var(--r);
   background: #fff;
   color: var(--ink);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 650;
   line-height: 1.25;
   cursor: pointer;
@@ -3165,7 +3165,7 @@ a.tellbox b {
   border-bottom: 1px solid var(--line);
 }
 .mine b {
-  font-size: 20px;
+  font-size: 18.4px;
 }
 .mine span {
   flex: 1;
@@ -3373,7 +3373,7 @@ a.tellbox b {
 }
 .head h2 {
   color: #fff;
-  font-size: 29px;
+  font-size: 26.7px;
   line-height: 1.2;
 }
 .head .free {
@@ -3401,7 +3401,7 @@ a.tellbox b {
   display: none;
 }
 .ready .head h2 {
-  font-size: 25px;
+  font-size: 23px;
 }
 .near li {
   min-height: 54px;
@@ -3493,7 +3493,7 @@ nav#three svg {
   color: var(--blue);
 }
 nav#three b {
-  font-size: 16.5px;
+  font-size: 15px;
   font-weight: 700;
 }
 nav#three .tentcard {
@@ -3522,7 +3522,7 @@ nav#three .tentcard {
       #000 32%);
 }
 nav#three .tentcard b {
-  font-size: 23px;
+  font-size: 21.2px;
 }
 .tentcard small {
   line-height: 1.3;
@@ -3544,7 +3544,7 @@ nav#three .tentcard b {
 }
 .guide h2,
 .drv .job > h2:first-child {
-  font-size: 25px;
+  font-size: 23px;
 }
 .guide .wrap > h2,
 .duo h2 {
@@ -3645,7 +3645,7 @@ nav#three .tentcard b {
   background: var(--tint);
 }
 .day-name .num {
-  font-size: 58px;
+  font-size: 53.4px;
   color: var(--blue);
 }
 .day ul {
@@ -3663,7 +3663,7 @@ nav#three .tentcard b {
   border-top: 1px solid var(--line);
 }
 .day h3 {
-  font-size: 21px;
+  font-size: 19.3px;
 }
 .sos {
   margin: 16px 0 20px;
@@ -3688,13 +3688,13 @@ nav#three .tentcard b {
   border-color: #a30d20;
 }
 .sos b {
-  font-size: 36px;
+  font-size: 33.1px;
 }
 .phones {
   gap: 14px;
 }
 .phones h3 {
-  font-size: 21px;
+  font-size: 19.3px;
   margin-bottom: 4px;
 }
 .phones li:last-child {
@@ -3737,7 +3737,7 @@ nav#three .tentcard b {
   padding: 16px 18px;
 }
 .places .first h3 {
-  font-size: 25px;
+  font-size: 23px;
 }
 .places img {
   border-radius: 0;
@@ -3796,7 +3796,7 @@ nav#three .tentcard b {
 .drv .duty:not(.on):has(.btn.ok)::before {
   content: "";
   height: 150px;
-  background: url(media/rickshaw.webp) 50%/contain no-repeat;
+  background: url(media/rickshaw.webp?v=2) 50%/contain no-repeat;
 }
 .duty:not(.on):has(.btn.ok) .state {
   color: #fff;
@@ -3896,7 +3896,7 @@ nav#three .tentcard b {
     padding: 0;
   }
   .guide h2 {
-    font-size: 30px;
+    font-size: 27.6px;
   }
   .in:not(.demo) .home :is(.map, .pic) {
     border-radius: 0;
@@ -4003,7 +4003,7 @@ a.tellbox.good b,
   text-align: center;
 }
 .tell-page .rate b {
-  font-size: 20px;
+  font-size: 18.4px;
 }
 .tell-page .stars button {
   width: 56px;
@@ -4026,10 +4026,10 @@ a.tellbox.good b,
 }
 .slides output {
   color: var(--soft);
-  font-size: 16px;
+  font-size: 15px;
 }
 .slides div:has(.set) output {
-  font-size: 21px;
+  font-size: 19.3px;
   font-weight: 750;
   color: var(--blue);
 }
@@ -4037,7 +4037,7 @@ a.tellbox.good b,
   display: flex;
   justify-content: space-between;
   color: var(--soft);
-  font-size: 16px;
+  font-size: 15px;
   margin-top: -14px;
 }
 input[type=range] {
@@ -4154,4 +4154,454 @@ div.tellbox .btn {
 }
 .map.leaflet-container {
   background: #f8f1e3;
+}
+html {
+  background: #fdf0d0;
+}
+body {
+  background: none;
+}
+body:not(.ctl)::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background:
+    url(media/gurdwara.webp) 50% calc(100% - 52px - env(safe-area-inset-bottom))/max(100%, min(640px, 100vw)) auto no-repeat,
+    radial-gradient(
+      70% 34% at 50% 42%,
+      #fffdf6,
+      #fffdf600),
+    radial-gradient(
+      90% 40% at 0 12%,
+      #ffd98acc,
+      #ffd98a00),
+    radial-gradient(
+      90% 40% at 100% 20%,
+      #ffcf73b3,
+      #ffcf7300),
+    radial-gradient(
+      120% 34% at 50% 100%,
+      #ffc35e,
+      #ffc35e00),
+    linear-gradient(
+      #fdeabf,
+      #fff6e0 45%,
+      #ffe3a6);
+}
+body:not(.ctl)::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: calc(var(--ban) + 44px) 0 auto;
+  height: 112px;
+  pointer-events: none;
+  background: url(media/corner.webp) 0 0/126px auto no-repeat, url(media/corner-r.webp) 100% 0/126px auto no-repeat;
+}
+@media (max-width:599px) {
+  .top .row {
+    background: linear-gradient(#8f0d1e, #5f0613);
+    border-bottom: 3px solid #f2b632;
+  }
+}
+@media (min-width:600px) {
+  .top {
+    background: linear-gradient(#fff6df, #ffdf9c);
+  }
+}
+.dock {
+  background: linear-gradient(#fffdf6, #fff1cf);
+  border-top: 2px solid #f2b632;
+}
+.panel,
+.drv .job,
+.drv .duty,
+.menu a,
+.day li,
+.day-name,
+.facts > div,
+.places article,
+.trains li,
+.routes > li,
+.phones > section,
+.spots li,
+.none,
+.mine li,
+.tell-page form,
+.tellbox,
+nav#three a {
+  background: linear-gradient(#fffefa, #fff8e8);
+  border: 1.5px solid #e9b949;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 4px #f6dfa5,
+    0 3px 0 #e8c26a,
+    0 10px 22px #8a4b0a26;
+}
+.guide .wrap > h2,
+.duo h2,
+.sec h2,
+.offer-head {
+  border: 0;
+  border-radius: 0;
+  margin: 0 auto;
+  padding: 11px 34px 12px;
+  min-height: 58px;
+  width: fit-content;
+  min-width: min(100%, 300px);
+  max-width: 100%;
+  text-align: center;
+  justify-content: center;
+  color: #fff1c4;
+  background: none;
+  box-shadow: none;
+  border-image: url(media/plate.svg) 30 60 fill/16px 32px stretch;
+  filter: drop-shadow(0 4px 7px #5a0a1447);
+  font-size: 22px;
+  line-height: 1.25;
+}
+.sec.bad h2 {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  border-image: url(media/plate-red.svg) 30 60 fill/16px 32px stretch;
+}
+.guide .wrap > h2::after {
+  content: none;
+}
+.guide .wrap > h2 + * {
+  margin-top: 0;
+}
+.guide .wrap > h2 {
+  position: relative;
+  margin-bottom: 34px;
+}
+.guide .wrap > h2::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  translate: -50% 0;
+  width: 190px;
+  height: 29px;
+  background: url(media/flourish.webp) 50%/contain no-repeat;
+}
+nav#three svg,
+.menu svg,
+.spots .ico {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 32% 22%,
+      #ffffff70,
+      #fff0 46%),
+    linear-gradient(var(--a,#ffb52c), var(--b,#ef7d00));
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px #efb633,
+    0 4px 8px #7a3b0740;
+  stroke-width: 2;
+}
+.spots .ico svg {
+  width: 24px;
+  height: 24px;
+}
+[href="#parking"] svg,
+[href="#travel"] svg {
+  --a:#3c6fd1;
+  --b:#1f3f93;
+}
+[href="#facilities"] svg,
+[href="#places"] svg {
+  --a:#22a06b;
+  --b:#08683f;
+}
+[href="#langar"] svg,
+[href="#events"] svg {
+  --a:#ff9f2e;
+  --b:#e45f00;
+}
+[href="#routes-at"] svg,
+[href="#live"] svg {
+  --a:#8a55c8;
+  --b:#54278f;
+}
+[href="#help"] svg,
+[href="#complaint"] svg,
+[href="#safety"] svg {
+  --a:#e5354a;
+  --b:#a80f24;
+}
+[href="#tent"] svg,
+[href="#ride"] svg {
+  --a:#b3182d;
+  --b:#720a1a;
+}
+nav#three a {
+  min-height: 88px;
+  gap: 8px;
+}
+nav#three b {
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+.menu a {
+  min-height: 112px;
+  padding: 14px 14px 12px;
+}
+.menu:first-child a:first-child svg {
+  background:
+    radial-gradient(
+      circle at 32% 22%,
+      #ffffff70,
+      #fff0 46%),
+    linear-gradient(var(--a,#b3182d), var(--b,#720a1a));
+}
+.head {
+  margin: -18px -18px 0;
+  min-height: 132px;
+  padding: 14px 50% 14px 20px;
+  border-bottom: 3px solid #f2b632;
+  background:
+    linear-gradient(
+      90deg,
+      #fff6dc 42%,
+      #fff6dc00 72%),
+    url(media/gurdwara.webp) 112% 14px/76% auto no-repeat,
+    linear-gradient(
+      #ffd88a,
+      #ffe9b8 55%,
+      #ffc65c);
+}
+.head h2 {
+  color: #7b0f1e;
+  font-size: 25px;
+}
+.head .free {
+  background: linear-gradient(#1f9a63, #08683f);
+  color: #fff;
+  border: 1.5px solid #ffe08a;
+  font-size: 15px;
+}
+.ready .head {
+  background:
+    linear-gradient(
+      100deg,
+      #6b0815,
+      #a10d20 55%,
+      #6b0815);
+}
+.ready .head h2 {
+  color: #fff1c4;
+}
+nav#three .tentcard,
+.menu:first-child a:first-child {
+  background: linear-gradient(#ffe9a8, #ffcb52);
+}
+.tentcard small {
+  font-size: 15px;
+}
+.btn.main,
+.duty:not(.on) .btn.ok,
+.offer .ok {
+  background:
+    linear-gradient(
+      #fff0a8,
+      #ffd24a 42%,
+      #ffb01f 58%,
+      #f79a12);
+  border-color: #d98a0b;
+  text-shadow: 0 1px 0 #fff6;
+}
+.btn.main:hover {
+  background:
+    linear-gradient(
+      #fff0a8,
+      #ffc938 45%,
+      #f79a12);
+}
+.btn:not(.main):not(.quiet):not(.ok):not(.red) {
+  background-image: linear-gradient(#fffefa, #fff3d6);
+}
+.inbar {
+  background: linear-gradient(#fffefa, #fff0c8);
+  border-color: #e9b949;
+}
+.inbar i {
+  background: linear-gradient(#a81226, #6b0815);
+}
+.day li {
+  border-left: 5px solid #ef7d00;
+}
+.day-name {
+  background: linear-gradient(#ffe9a8, #ffd169);
+}
+.days button {
+  background: linear-gradient(#fffefa, #fff3d6);
+  border-color: #e9b949;
+}
+.sos a {
+  background: linear-gradient(#fffefa, #fff0c8);
+  border-color: #e9b949;
+}
+.sos .red {
+  background:
+    linear-gradient(
+      100deg,
+      #e02a3f,
+      #a30d20);
+  border-color: #ffd36b;
+}
+.sos b {
+  font-size: 31px;
+}
+.drv .duty:not(.on):has(.btn.ok) {
+  background:
+    linear-gradient(#fff6dc00 30%, #fff6dc 62%),
+    url(media/gurdwara.webp) 50% 12px/112% auto no-repeat,
+    linear-gradient(#ffd88a, #ffe9b8);
+  border-color: #e9b949;
+  color: var(--ink);
+}
+.duty:not(.on):has(.btn.ok) .state {
+  color: var(--ink);
+}
+.code {
+  background:
+    linear-gradient(
+      100deg,
+      #6b0815,
+      #a10d20 55%,
+      #6b0815);
+}
+.foot {
+  background: linear-gradient(#fff3d2f2, #ffe2a0f2);
+  border-top: 2px solid #f2b632;
+}
+.dock svg {
+  width: 50px;
+  height: 28px;
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+}
+.btn {
+  min-height: 50px;
+}
+.back,
+.lead,
+.sub,
+.guide .wrap > p.hint {
+  position: relative;
+}
+.lead,
+.guide .wrap > .hint,
+.sub {
+  background: #fffaebeb;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+main {
+  padding-bottom: 0;
+}
+.guide:not([hidden]) + .foot {
+  position: relative;
+}
+.back {
+  background: #fffaeb;
+  border: 1.5px solid #e9b949;
+  border-radius: 12px;
+  padding: 0 14px 0 8px;
+  margin: 10px 0 0 14px;
+  min-height: 40px;
+}
+@media (min-width:600px) {
+  body:not(.ctl)::after {
+    top: var(--ban);
+  }
+}
+.answer .btn:not(.ok) {
+  color: var(--ink);
+}
+body.big::before {
+  background-image:
+    none,
+    radial-gradient(
+      70% 40% at 50% 46%,
+      #fffdf6,
+      #fffdf600),
+    radial-gradient(
+      90% 40% at 0 12%,
+      #ffd98acc,
+      #ffd98a00),
+    radial-gradient(
+      90% 40% at 100% 20%,
+      #ffcf73b3,
+      #ffcf7300),
+    radial-gradient(
+      120% 34% at 50% 100%,
+      #ffc35e,
+      #ffc35e00),
+    linear-gradient(
+      #fdeabf,
+      #fff6e0 45%,
+      #ffe3a6);
+}
+.pairs section,
+.start + .join,
+.join,
+.join2 {
+  background: linear-gradient(#fffefa, #fff8e8);
+  border: 1.5px solid #e9b949;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 4px #f6dfa5,
+    0 3px 0 #e8c26a,
+    0 10px 22px #8a4b0a26;
+}
+.pairs section {
+  padding: 20px 16px;
+}
+.big.three .pairs section {
+  padding: 14px 8px;
+}
+.stats,
+.mode:not([hidden]),
+.other:not([hidden]),
+.sim,
+.stages,
+.gps,
+.how {
+  background: #fffaebf2;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+#job > .hint,
+.simbar {
+  background: #fffaebf2;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.tell-page .stars {
+  width: 100%;
+  justify-content: center;
+}
+@media (max-width:359px) {
+  .phones li {
+    grid-template-columns: 1fr;
+  }
 }

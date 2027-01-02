@@ -11,6 +11,13 @@
  "background_color": "#ffffff",
  "theme_color": "#ff9a1f",
  "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "driver.webmanifest",
+   "id": "https://prakash-parv.vercel.app/driver.html"
+  }
+ ],
  "icons": [
   {
    "src": "icons/driver-192.png",
