@@ -39,7 +39,7 @@ const live = {
     if (!this.map) {
       this.map = L.map(el, { zoomControl: true, attributionControl: true, fadeAnimation: false }).setView([points[0].lat, points[0].lng], 15);
       this.map.attributionControl.setPrefix("");
-      const T = L.tileLayer(CONFIG.tiles, { maxZoom: 19, maxNativeZoom: 16, attribution: CONFIG.tilesCredit, keepBuffer: 4, updateWhenIdle: false }).addTo(this.map);
+      const T = L.tileLayer(CONFIG.tiles, { maxZoom: 19, maxNativeZoom: 16, attribution: CONFIG.tilesCredit, keepBuffer: 4, updateWhenIdle: false });
       const far = T.getTileUrl;
       T.getTileUrl = (c) => {
         const r = OWN[c.z];
@@ -51,6 +51,7 @@ const live = {
           if (k.isConnected) k.src = u + (n > 1 ? "?r=" + n : "");
         }, 900 * n);
       });
+      T.addTo(this.map);
       if (window.ResizeObserver) new ResizeObserver(() => {
         if (!el.offsetHeight || this.size === el.offsetWidth + "x" + el.offsetHeight) return;
         this.map.invalidateSize({ animate: false });
