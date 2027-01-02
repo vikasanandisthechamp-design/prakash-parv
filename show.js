@@ -73,11 +73,16 @@ function look() {
     paint();
   }
 }
-const fit = () => document.querySelectorAll(".hand").forEach((h) => {
-  const f = h.firstElementChild, k = h.clientHeight / 844;
-  f.style.transform = `scale(${k})`;
-  h.style.width = 390 * k + "px";
-});
+const fit = () => {
+  const box = $(".pairs"), hands = [...document.querySelectorAll(".hand")].filter((h) => h.offsetParent), c = getComputedStyle(box), cap = $("#n1").offsetHeight + 8, edge = 2 * parseFloat(getComputedStyle(hands[0]).marginLeft);
+  const wide = box.clientWidth - parseFloat(c.paddingLeft) * 2 - $(".pairs section").offsetWidth - hands.length * (parseFloat(c.columnGap) + edge), high = innerWidth < 900 ? 640 : box.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - cap - edge;
+  const k = innerWidth < 900 ? high / 844 : Math.min(high / 844, wide / hands.length / 390);
+  hands.forEach((h) => {
+    h.firstElementChild.style.transform = `scale(${k})`;
+    h.style.width = 390 * k + "px";
+    h.style.height = 844 * k + "px";
+  });
+};
 $("#ride").onclick = (e) => begin("ride", e.currentTarget);
 $("#three").onclick = (e) => begin("three", e.currentTarget);
 $("#tent").onclick = (e) => begin("tent", e.currentTarget);

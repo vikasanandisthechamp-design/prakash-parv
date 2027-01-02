@@ -240,7 +240,7 @@ document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener
   scrollTo({ top: 0, behavior: "instant" });
 }));
 if (known || direct) enter();
-else import(new URL("takht.js?v=80f60758", document.baseURI)).then((m) => {
+else import(new URL("takht.js?v=661bd3d3", document.baseURI)).then((m) => {
   if (!$("#scene")) return;
   if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");

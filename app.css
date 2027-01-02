@@ -2872,6 +2872,8 @@ body.big {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border: 0;
+  padding: 0;
 }
 body.big .top .wrap {
   max-width: none;
@@ -2896,13 +2898,12 @@ body.big .top .acts {
   align-items: center;
 }
 .pairs figcaption {
-  font-size: 22px;
+  font-size: clamp(18px, 2.8vh, 28px);
   font-weight: 750;
   color: var(--ink);
 }
 .hand {
-  flex: 1;
-  min-height: 0;
+  flex: none;
   overflow: hidden;
   overflow: clip;
   position: relative;
@@ -2920,7 +2921,7 @@ body.big .top .acts {
   background: #fff;
 }
 .pairs section {
-  flex: 0 1 400px;
+  flex: 0 0 clamp(230px, 27vw, 500px);
   align-self: center;
 }
 .pairs .lab {
@@ -2954,7 +2955,7 @@ body.big.three .pairs {
   gap: clamp(8px, 1.4vw, 28px);
 }
 body.big.three .pairs section {
-  max-width: 230px;
+  flex-basis: clamp(150px, 16vw, 290px);
   order: -1;
 }
 body.big.three .hand {
@@ -2970,24 +2971,28 @@ body.big.three .hand {
   .pairs {
     flex-wrap: wrap;
   }
-  .hand {
-    height: 640px;
-    flex: none;
+  .pairs section {
+    flex-basis: 100%;
   }
   body.big .top .wrap,
   body.big .top .acts {
     flex-wrap: wrap;
   }
 }
-body.big.three .steps {
-  font-size: 15px;
-  gap: 8px;
+.pairs .lab {
+  font-size: clamp(18px, 3.2vh, 34px);
+  margin-bottom: 1.8vh;
 }
-body.big.three .steps li {
-  padding-block: 6px;
+.pairs .steps li {
+  font-size: clamp(14px, 2.5vh, 27px);
+  padding-block: clamp(4px, 1vh, 9px);
 }
-body.big.three #which {
-  font-size: 18px;
+body.big.three .pairs .steps li {
+  font-size: clamp(13px, min(2.2vh, 1.35vw), 24px);
+  padding-inline: 8px;
+}
+body.big.three .pairs .lab {
+  font-size: clamp(15px, 1.6vw, 25px);
 }
 .tellbox {
   display: flex;
