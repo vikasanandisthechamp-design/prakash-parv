@@ -15,14 +15,10 @@ Object.assign(T, {
   n_routes: ["निःशुल्क मार्ग", "ਮੁਫ਼ਤ ਰੂਟ", "Free routes"],
   q_routes: ["ई-रिक्शा कहां चलेगा", "ਈ-ਰਿਕਸ਼ਾ ਕਿੱਥੇ ਚੱਲੇਗਾ", "Where e-rickshaws run"],
   i_drive: ["मैं ई-रिक्शा चालक हूं", "ਮੈਂ ਈ-ਰਿਕਸ਼ਾ ਚਾਲਕ ਹਾਂ", "I drive an e-rickshaw"],
-  g_of: ["श्री गुरु गोबिंद सिंह जी महाराज का", "ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਦਾ", "Sri Guru Gobind Singh Ji Maharaj"],
-  g_takht: ["तख्त श्री हरिमंदिर जी, पटना साहिब", "ਤਖ਼ਤ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਜੀ, ਪਟਨਾ ਸਾਹਿਬ", "Takht Sri Harmandir Ji, Patna Sahib"],
-  g_when: ["9 से 16 जनवरी 2027", "9 ਤੋਂ 16 ਜਨਵਰੀ 2027", "9 to 16 January 2027"],
-  g_nagar: ["नगर कीर्तन, 14 जनवरी", "ਨਗਰ ਕੀਰਤਨ, 14 ਜਨਵਰੀ", "Nagar Kirtan, 14 January"],
-  g_main: ["मुख्य प्रकाशोत्सव, 15 जनवरी", "ਮੁੱਖ ਪ੍ਰਕਾਸ਼ ਉਤਸਵ, 15 ਜਨਵਰੀ", "Main Prakash Utsav, 15 January"],
-  g_motto: ["बिहार है तैयार, जी आयां नूं", "ਬਿਹਾਰ ਹੈ ਤਿਆਰ, ਜੀ ਆਇਆਂ ਨੂੰ", "Bihar Hai Taiyar, Ji Aayan Nu"],
   g_ride: ["मुफ्त ई-⁠रिक्शा बुक करें", "ਮੁਫ਼ਤ ਈ-⁠ਰਿਕਸ਼ਾ ਬੁੱਕ ਕਰੋ", "Book a free e-⁠rickshaw"],
   g_tent: ["टेंट सिटी में जगह बुक करें", "ਟੈਂਟ ਸਿਟੀ ਵਿੱਚ ਥਾਂ ਬੁੱਕ ਕਰੋ", "Book a place in Tent City"],
+  g_way: ["रास्ते और पिकअप स्थान", "ਰਸਤੇ ਅਤੇ ਪਿਕਅੱਪ ਥਾਵਾਂ", "Routes and pickup points"],
+  g_safe: ["सुरक्षा और अलर्ट", "ਸੁਰੱਖਿਆ ਅਤੇ ਅਲਰਟ", "Safety and alerts"],
   g_skip: ["आगे बढ़ें", "ਅੱਗੇ ਵਧੋ", "Skip"],
   brand: ["प्रकाश पर्व 360", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ 360", "Prakash Parv 360"],
   sahib: ["पटना साहिब", "ਪਟਨਾ ਸਾਹਿਬ", "Patna Sahib"],
@@ -257,15 +253,28 @@ else {
   const first = !store.get("role"), go = () => {
     if (first && !store.get("mute")) sound(true);
     enter();
-  };
+  }, img = $("#poster"), names = () => document.querySelectorAll(".g-post a").forEach((a) => a.setAttribute("aria-label", t(a.dataset.l)));
   document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener("click", go));
   $("#skip").onclick = go;
-  document.querySelectorAll(".g-do a").forEach((a) => a.addEventListener("click", go));
-  ticking = setInterval(() => {
-    if (document.hidden) return;
-    if (--left <= 0) enter();
-    else $("#left").textContent = left;
-  }, 1e3);
+  document.querySelectorAll(".g-post a").forEach((a) => a.addEventListener("click", go));
+  names();
+  const count = () => {
+    if (ticking || entered) return;
+    $("#gate").classList.add("run");
+    ticking = setInterval(() => {
+      if (document.hidden) return;
+      if (--left <= 0) enter();
+      else $("#left").textContent = left;
+    }, 1e3);
+  };
+  if (img.complete && img.naturalWidth) count();
+  else {
+    img.onload = count;
+    img.onerror = enter;
+    setTimeout(() => {
+      if (!ticking) enter();
+    }, 4e3);
+  }
 }
 store.set("role", "passenger");
 document.addEventListener("lang", () => {
