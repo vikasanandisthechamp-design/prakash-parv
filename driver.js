@@ -139,6 +139,7 @@ function draw() {
   $("#first").hidden = !first;
   if (first) put($("#first"), html`<h2>${t("in_head")}</h2><p>${t("in_first")}</p>${Install.how()}<button class="btn quiet" data-browser>${t("in_later")}</button>`);
   $("#login").hidden = !!token || !!DEMO || first;
+  document.body.classList.toggle("asked", !!asked());
   document.body.classList.toggle("busy", first || !!(me == null ? void 0 : me.on_duty) || !!(me == null ? void 0 : me.booking));
   stages(first);
   $("#lhead").textContent = t(fresh ? "reg_head" : "log_head");
@@ -157,7 +158,7 @@ function draw() {
   const o = asked(), b = groups(me)[0], extra = b && html`<p><b>${t(b.party === 1 ? "person" : "persons", { n: b.party })}</b></p>${b.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}`;
   let h;
   const all = groups(me), G = b ? all.filter((x) => b.status === "onboard" ? x.status === "onboard" && x.to === b.to : x.from === b.from) : [], many = G.length > 1, next = b && all.length > 1 ? later(b, all) : [], on = people(all.filter((x) => x.status === "onboard")), aboard = all.filter((x) => x.status === "onboard");
-  const ask = o && html`<section class="offer"><h2>${t(b ? "add_on" : "new_ride")}<span id="left"></span></h2>${leg("from", stop(o.from), away(stop(o.from)))}${leg("to", stop(o.to))}<p><b>${t(o.party === 1 ? "person" : "persons", { n: o.party })}</b></p>${o.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}${b ? html`<p>${t("seats_now", { n: people(all), m: me.seats })}</p>` : ""}<button class="btn ok big wide" data-do="yes" data-id="${o.id}">${t(b ? "add_yes" : "accept")}</button><button class="btn wide" data-do="no" data-id="${o.id}">${t("decline")}</button></section>`;
+  const ask = o && html`<section class="offer"><h2>${t(b ? "add_on" : "new_ride")}<span id="left"></span></h2>${leg("from", stop(o.from), away(stop(o.from)))}${leg("to", stop(o.to))}<p><b>${t(o.party === 1 ? "person" : "persons", { n: o.party })}</b></p>${o.assist ? html`<p class="warn">${t("needs_help")}</p>` : ""}${b ? html`<p>${t("seats_now", { n: people(all), m: me.seats })}</p>` : ""}<div class="answer"><button class="btn ok big wide" data-do="yes" data-id="${o.id}">${t(b ? "add_yes" : "accept")}</button><button class="btn wide" data-do="no" data-id="${o.id}">${t("decline")}</button></div></section>`;
   if (o && !b) h = "";
   else if (b) {
     const s = b.status, tel = (x) => DEMO || x.status === "onboard" ? "" : html`<a class="btn" href="tel:+91${x.phone}">${t("call_pilgrim")} ${x.phone}</a>`;

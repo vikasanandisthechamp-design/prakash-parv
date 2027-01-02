@@ -3193,3 +3193,40 @@ a.tellbox b {
     margin-top: 0;
   }
 }
+@media (max-width:599px) {
+  .drv .map {
+    height: 27svh;
+  }
+  .asked .drv .map,
+  .asked .top .row {
+    display: none;
+  }
+  .drv {
+    padding-top: 16px;
+  }
+  .drv .map {
+    margin-top: -16px;
+  }
+  .answer,
+  .job > .btn.big {
+    position: sticky;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 2;
+  }
+  .job > .btn.big {
+    box-shadow: 0 0 0 10px #fff;
+  }
+  .offer {
+    padding: 18px;
+    gap: 12px;
+  }
+  .answer {
+    background: var(--blue);
+    padding-top: 6px;
+    box-shadow: 0 10px 0 var(--blue);
+  }
+}
+.answer {
+  display: grid;
+  gap: 12px;
+}

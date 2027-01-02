@@ -1,4 +1,4 @@
-const V = "pp-cd32b78d", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("banner.webp?v=1", "poster.webp?v=1", "poster-s.webp", "vendor/leaflet.css", "vendor/leaflet.js");
+const V = "pp-6dbd505e", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("banner.webp?v=1", "poster.webp?v=1", "poster-s.webp", "vendor/leaflet.css", "vendor/leaflet.js");
 const keep = async () => {
   const c = await caches.open(V), files = new Set(MORE);
   await Promise.all(PAGES.map(async (u) => {

@@ -133,6 +133,7 @@ function drawRides() {
         (_a2 = navigator.vibrate) == null ? void 0 : _a2.call(navigator, [300, 100, 300]);
       } catch (e) {
       }
+      if (["arrived", "completed"].includes(s) && !$("#ride").hidden && mine.length === 1) scrollTo({ top: 0 });
     }
     before[x] = s;
   }
