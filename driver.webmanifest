@@ -16,6 +16,11 @@
    "platform": "webapp",
    "url": "driver.webmanifest",
    "id": "https://prakash-parv.vercel.app/driver.html"
+  },
+  {
+   "platform": "webapp",
+   "url": "driver.webmanifest",
+   "id": "https://prakashparv.com/driver.html"
   }
  ],
  "icons": [

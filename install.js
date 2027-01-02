@@ -22,6 +22,10 @@ Object.assign(T, {
   in_open: ["“Open in Safari” या “Open in browser” चुनें", "“Open in Safari” ਜਾਂ “Open in browser” ਚੁਣੋ", "Choose “Open in Safari” or “Open in browser”"],
   in_first: ["पहले ऐप इंस्टॉल करें, फिर उसी में पंजीकरण करें। iPhone ब्राउज़र का लॉगिन ऐप में नहीं ले जाता।", "ਪਹਿਲਾਂ ਐਪ ਇੰਸਟਾਲ ਕਰੋ, ਫਿਰ ਉਸੇ ਵਿੱਚ ਰਜਿਸਟਰ ਕਰੋ। iPhone ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਲੌਗਇਨ ਐਪ ਵਿੱਚ ਨਹੀਂ ਲੈ ਜਾਂਦਾ।", "Install the app first, then register inside it. An iPhone does not carry a browser login into the app."]
 });
+if (CONFIG.home && location.hostname === CONFIG.old && !DEMO && !navigator.standalone && !["standalone", "minimal-ui", "window-controls-overlay"].some((m) => matchMedia(`(display-mode: ${m})`).matches) && !["driver", "pending", "riding", "tokens", "stays", "installed", "installed_driver"].some((k) => {
+  const v = store.get(k);
+  return Array.isArray(v) ? v.length : v;
+})) location.replace(CONFIG.home + location.pathname + location.search + location.hash);
 const Install = (() => {
   var _a;
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, android = /Android/.test(ua);

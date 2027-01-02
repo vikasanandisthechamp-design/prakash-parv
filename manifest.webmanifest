@@ -16,6 +16,11 @@
    "platform": "webapp",
    "url": "manifest.webmanifest",
    "id": "https://prakash-parv.vercel.app/"
+  },
+  {
+   "platform": "webapp",
+   "url": "manifest.webmanifest",
+   "id": "https://prakashparv.com/"
   }
  ],
  "icons": [

@@ -2,6 +2,8 @@
 window.CONFIG = {
   apiUrl: 'https://lsbnybjliwjixchxlgxv.supabase.co',            // e.g. https://xxxx.supabase.co  (empty = same address as these pages)
   apiKey: 'sb_publishable_vheXeGeBHp5dHSSzqfZHLg_ZniIwDfR',            // the publishable key; never a secret or service key
+  // The official address, once it works, e.g. 'https://prakashparv.com'. Then links to the old address open there. Empty = nobody is moved.
+  home: '', old: 'prakash-parv.vercel.app',
   // Reads the position from a short Google Maps link (api/place.mjs on Vercel). Empty = only full links and numbers can be pasted.
   resolver: 'https://prakash-parv.vercel.app/api/place',
   // Patna's map is our own (map/). This outside server is used only for places beyond it.
