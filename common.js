@@ -5,6 +5,7 @@ const T = {
   pair_how_t: ["दूसरे फोन के कैमरे से यह कोड स्कैन करें। वह नियंत्रण कक्ष बन जाएगा।", "ਦੂਜੇ ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਨਾਲ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਉਹ ਕੰਟਰੋਲ ਰੂਮ ਬਣ ਜਾਵੇਗਾ।", "Scan this with the second phone’s camera. That phone becomes the control room."],
   pair_wait_t: ["नियंत्रण कक्ष के जुड़ने का इंतजार", "ਕੰਟਰੋਲ ਰੂਮ ਦੇ ਜੁੜਨ ਦੀ ਉਡੀਕ", "Waiting for the control room to connect"],
   demo_linked_t: ["नियंत्रण कक्ष जुड़ गया। अब अनुरोध भेजें।", "ਕੰਟਰੋਲ ਰੂਮ ਜੁੜ ਗਿਆ। ਹੁਣ ਬੇਨਤੀ ਭੇਜੋ।", "The control room is connected. Now send a request."],
+  policy_link: ["निजता नीति", "ਨਿੱਜਤਾ ਨੀਤੀ", "Privacy policy"],
   demo_strip: ["डेमो {n}। असली बुकिंग नहीं।", "ਡੈਮੋ {n}। ਅਸਲ ਬੁਕਿੰਗ ਨਹੀਂ।", "Demo {n}. Not a real booking."],
   demo_linked: ["चालक का फोन जुड़ गया और ड्यूटी पर है।", "ਚਾਲਕ ਦਾ ਫ਼ੋਨ ਜੁੜ ਗਿਆ ਅਤੇ ਡਿਊਟੀ ਤੇ ਹੈ।", "Driver’s phone connected and on duty."],
   stand_at: ["डेमो: यह फोन यहां है", "ਡੈਮੋ: ਇਹ ਫ਼ੋਨ ਇੱਥੇ ਹੈ", "Demo: this phone stands at"],
