@@ -188,7 +188,7 @@ $("#guide").addEventListener("click", (e) => {
   drawNear();
   (_a = b.dataset.side ? $(`[data-side="${side}"]`) : b.dataset.kind != null ? $(`[data-kind="${kind}"]`) : null) == null ? void 0 : _a.focus({ preventScroll: true });
 });
-const drawThree = () => put($("#three"), html`${["tent", "parking", "facilities"].map((k) => html`<a href="#${k}">${icon(k)}<b>${t("n_" + k)}</b></a>`)}`);
+const drawThree = () => put($("#three"), html`<a class="tentcard" href="#tent"><b>${t("n_tent")}</b><small>${t("q_tent")}</small><img src="media/tents.webp" alt="" width="609" height="282"></a>${["parking", "facilities", "langar", "travel", "places", "routes-at"].map((k) => html`<a href="#${k}">${icon(k === "routes-at" ? "routes" : k)}<b>${t("n_" + (k === "routes-at" ? "routes" : k))}</b></a>`)}`);
 function jump(h) {
   if (h !== "#parking" && h !== "#facilities") return false;
   side = h.slice(1);

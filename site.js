@@ -129,7 +129,7 @@ function helpView() {
 }
 const hours = (h) => lang === "en" ? h : h.replace("Mon-Fri", lang === "hi" ? "सोम-शुक्र" : "ਸੋਮ-ਸ਼ੁੱਕਰ").replace("20 Dec 2026 to 20 Jan 2027", lang === "hi" ? "20 दिसंबर से 20 जनवरी" : "20 ਦਸੰਬਰ ਤੋਂ 20 ਜਨਵਰੀ");
 const MENU = [["tent", "parking", "facilities"], ["travel", "stay", "langar", "places", "health", "safety", "routes-at"]], TABS = ["ride", "events", "complaint", "help", "guide"];
-const SCREEN = { complaint: "complaint", events: "events", help: "help", guide: "menu", parking: "near", facilities: "near", near: "near", ...Object.fromEntries(["tent", ...MENU[1]].map((k) => [k, k])) };
+const SCREEN = { complaint: "complaint", feedback: "complaint", events: "events", help: "help", guide: "menu", parking: "near", facilities: "near", near: "near", ...Object.fromEntries(["tent", ...MENU[1]].map((k) => [k, k])) };
 const menuRow = (k, i = k) => html`<a href="#${k}">${icon(i)}<span><b>${t("n_" + i)}</b><small>${t("q_" + i)}</small></span></a>`;
 const menuView = () => html`<div class="wrap"><h2>${t("n_guide")}</h2><div class="menus">${MENU.map((g) => html`<nav class="menu">${g.map((k) => menuRow(k, k === "routes-at" ? "routes" : k))}</nav>`)}</div></div>
   <div class="foot"><p class="own">${CONFIG.owner[lang]}</p><p>${t("control")}: <span id="helpline"></span></p><p class="trialnote">${t("draft_note")}</p><p>${t("updated", { d: G.version.split("-").reverse().join(".") })}</p>
@@ -152,8 +152,8 @@ function draw() {
   soundLabel();
 }
 function open() {
-  const k = DEMO && location.hash === "#complaint" ? "complaint" : DEMO ? TENT_DEMO ? "tent" : "ride" : location.hash.slice(1), s = SCREEN[k], tab = TABS.includes(k) ? k : s ? "guide" : "ride";
-  document.body.classList.toggle("telling", k === "complaint");
+  const k = DEMO && ["#complaint", "#feedback"].includes(location.hash) ? location.hash.slice(1) : DEMO ? TENT_DEMO ? "tent" : "ride" : location.hash.slice(1), s = SCREEN[k], tab = TABS.includes(k) ? k : k === "feedback" ? "complaint" : s ? "guide" : "ride";
+  document.body.classList.toggle("telling", SCREEN[k] === "complaint");
   $("#ride").hidden = !!s;
   $("#guide").hidden = !s;
   document.querySelectorAll("#guide>section").forEach((e) => e.hidden = e.id !== s && !(TENT_DEMO && e.id === "near"));

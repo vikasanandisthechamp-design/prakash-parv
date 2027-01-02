@@ -38,7 +38,18 @@ const live = {
     if (!this.map) {
       this.map = L.map(el, { zoomControl: true, attributionControl: true }).setView([points[0].lat, points[0].lng], 15);
       this.map.attributionControl.setPrefix("");
-      L.tileLayer(CONFIG.tiles, { maxZoom: 19, attribution: CONFIG.tilesCredit }).addTo(this.map);
+      const T = L.tileLayer(CONFIG.tiles, { maxZoom: 19, attribution: CONFIG.tilesCredit, keepBuffer: 4, updateWhenIdle: false }).addTo(this.map);
+      T.on("tileerror", (e) => {
+        const k = e.tile, n = k.tries = (k.tries || 0) + 1, u = T.getTileUrl(e.coords);
+        if (n < 5) setTimeout(() => {
+          if (k.isConnected) k.src = u + (n > 1 ? "?r=" + n : "");
+        }, 900 * n);
+      });
+      if (window.ResizeObserver) new ResizeObserver(() => {
+        if (!el.offsetHeight) return;
+        this.map.invalidateSize({ animate: false });
+        this.fit();
+      }).observe(el);
       this.map.on("click", (e) => {
         var _a2;
         return (_a2 = this.onclick) == null ? void 0 : _a2.call(this, e.latlng);
@@ -69,9 +80,13 @@ const live = {
     const auto = points.find((p) => p.kind === "auto"), lost = auto && key === this.key && !this.map.getBounds().contains([auto.lat, auto.lng]);
     if (key !== this.key || lost) {
       this.key = key;
+      this.all = points;
       this.map.invalidateSize();
-      this.map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false });
+      this.fit();
     }
+  },
+  fit() {
+    if (this.all && this.map.getSize().y) this.map.fitBounds(L.latLngBounds(this.all.map((p) => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false });
   },
   // Where the e-rickshaw has already been on this leg.
   track(key, p) {

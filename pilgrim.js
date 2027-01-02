@@ -25,7 +25,7 @@ function points() {
   }).sort((a, b) => a.d - b.d || (b.id === wanted) - (a.id === wanted));
 }
 const way = (s) => "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + s.lat + "," + s.lng;
-const checkBtn = () => html`<button type="button" class="btn main wide" data-geo>${t("loc_btn")}</button>`;
+const checkBtn = () => html`<button type="button" class="btn main wide" data-geo>${icon("pin")}&nbsp;${t("loc_btn")}</button>`;
 let here = [];
 function drawForm() {
   if (!info) return;
@@ -38,7 +38,7 @@ function drawForm() {
   if (!all.length) w = html`<p class="warn">${t("no_points")}</p>`;
   else if (board.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(board[0])}</b></div><p class="hint">${t("by_board")}</p>`;
   else if (geo.state === "denied" || geo.state === "failed" && !p) w = html`<p class="warn">${t("loc_" + geo.state)}</p>${checkBtn()}`;
-  else if (!p) w = geo.state === "asking" ? html`<p>${t("loc_wait")}</p>` : html`<p>${t("loc_why")}</p>${checkBtn()}<div><p class="lab">${t("points")}</p><ul class="near">${all.slice(0, 5).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${label(s)}</a><span>${t("way")}</span></li>`)}</ul></div>`;
+  else if (!p) w = geo.state === "asking" ? html`<p>${t("loc_wait")}</p>` : html`<p>${t("loc_why")}</p>${checkBtn()}<details><summary>${t("points")}</summary><ul class="near">${all.slice(0, 5).map((s) => html`<li><a href="${way(s)}" target="_blank" rel="noopener">${icon("pin")}${label(s)}</a><span>${t("way")}</span></li>`)}</ul></details>`;
   else if (p.acc > 300) w = html`<p class="warn">${t("loc_weak")}</p>${checkBtn()}`;
   else if (here.length) w = html`<div class="at"><small>${t("at_point")}</small><b>${label(here.find((s) => s.id === pick) || here[0])}</b></div>${DEMO && pickups().length > 1 ? html`<div class="chips"><p class="hint">${t("stand_at")}</p>${pickups().map((s, i) => html`<button type="button" data-stand="${i}" aria-pressed="${i === stand}">${label(s)}</button>`)}</div>` : ""}`;
   else w = html`<div class="go"><b>${t("go_first", { p: label(near) })}</b><p>${t("go_why", { d: far(near.d) })}</p><a class="btn main wide" href="${way(near)}" target="_blank" rel="noopener">${t("way")}</a></div>
@@ -73,7 +73,7 @@ function drawMap(all = info ? points() : []) {
     live.track(ride.id + ride.status, d);
     const was = el.hidden, y = $("#rides").getBoundingClientRect(), seen = y.bottom > 0 && y.top < innerHeight;
     return live.show(el, "r" + ride.id + ride.status + (d.lat != null), [{ id: "go", lat: go.lat, lng: go.lng, kind: "stop", text: label(go) }, ...ride.status === "onboard" ? [] : me2, ...d.lat != null ? [{ id: "auto", lat: d.lat, lng: d.lng, kind: "auto", text: plate(d.vehicle) }] : []]).then(() => {
-      if (was && seen && !el.hidden) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80 });
+      if (was && seen && !el.hidden) scrollTo({ top: el.getBoundingClientRect().top + scrollY - $(".ban").getBoundingClientRect().height - (innerWidth > 599 ? 4 : 0) });
     });
   }
   if ($("#form").hidden || !me2.length || !all.length) return live.hide(el);
