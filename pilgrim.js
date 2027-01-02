@@ -1,6 +1,6 @@
 "use strict";
 var _a;
-let info = null, rides = {}, tokens = store.get("tokens") || [], party = 0, showForm = false, telling = null, pending = store.get("pending");
+let info = null, rides = {}, tokens = store.get("tokens") || [], party = 0, showForm = false, pending = store.get("pending");
 let stand = DEMO && store.get("stand") || 0;
 const pickups = () => info.stops.filter((x) => x.pickup).sort((a, b) => a.id - b.id);
 const stop = (id) => info.stops.find((s) => s.id === id), label = (x) => x ? x[lang] : "";
@@ -116,9 +116,7 @@ function card(tok, b) {
   ${d ? html`<div><p class="hint">${t("check_vehicle")}</p><div class="who"><span class="plate">${plate(d.vehicle)}</span><b>${d.name}</b></div></div>` : ""}
   ${b.late ? html`<p class="warn">${t("late")}</p><button class="btn main" data-do="rematch" data-tok="${tok}">${t("rematch")}</button>` : ""}
   ${d && !DEMO ? html`<div class="acts"><a class="btn" href="tel:+91${d.phone}">${t("call_driver")} ${d.phone}</a></div>` : ""}
-  ${b.problem ? html`<p class="warn">${t("reported")}${info.helpline ? html` <a href="tel:${info.helpline}">${info.helpline}</a>` : ""}</p>` : telling === tok ? html`<div class="acts tell">${["money", "rude", "unsafe", "other"].map((k) => html`<button class="btn" data-do="problem" data-what="${k}" data-tok="${tok}">${t("q_" + k)}</button>`)}</div>` : ""}
-  ${(b.problem || telling === tok) && !DEMO ? html`<a class="btn wide" href="tel:112">${t("call112")}</a>` : ""}
-  ${d && !b.problem && telling !== tok ? html`<button class="btn quiet" data-do="tell" data-tok="${tok}">${t("report")}</button>` : ""}
+  ${typeof tellBox === "function" ? tellBox(tok, b) : ""}
   ${live2 ? b.status === "onboard" ? "" : html`<button class="btn quiet" data-do="cancel" data-tok="${tok}">${t("cancel")}</button>` : html`<button class="btn" data-do="close" data-tok="${tok}">${t("close")}</button>`}</article>`;
 }
 let before = {};
@@ -255,15 +253,6 @@ $("#rides").onclick = (e) => {
   const b = e.target.closest("[data-do]");
   if (!b) return;
   const token = b.dataset.tok, what = b.dataset.do;
-  if (what === "tell") {
-    telling = token;
-    return drawRides();
-  }
-  if (what === "problem") return void act(b, async () => {
-    rides[token] = await rpc("p_problem", { token, what: b.dataset.what });
-    telling = null;
-    drawRides();
-  });
   if (what === "close") {
     tokens = tokens.filter((x) => x !== token);
     delete rides[token];

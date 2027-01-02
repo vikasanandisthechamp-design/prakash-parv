@@ -180,11 +180,6 @@ const T = {
   say_ride: ["नई सवारी। {a} से {b}।", "ਨਵੀਂ ਸਵਾਰੀ। {a} ਤੋਂ {b}।", "New ride. {a} to {b}."],
   keep_open: ["यह पेज खुला रखें। कतार में आपकी जगह सुरक्षित है।", "ਇਹ ਪੇਜ ਖੁੱਲ੍ਹਾ ਰੱਖੋ। ਕਤਾਰ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਸੁਰੱਖਿਅਤ ਹੈ।", "Keep this page open. Your place in the queue is safe."],
   checking: ["नेटवर्क कमजोर है। देख रहे हैं कि बुकिंग हुई या नहीं…", "ਨੈੱਟਵਰਕ ਕਮਜ਼ੋਰ ਹੈ। ਵੇਖ ਰਹੇ ਹਾਂ ਕਿ ਬੁਕਿੰਗ ਹੋਈ ਜਾਂ ਨਹੀਂ…", "Weak network. Checking whether your booking went through…"],
-  report: ["शिकायत करें", "ਸ਼ਿਕਾਇਤ ਕਰੋ", "Report a problem"],
-  q_money: ["पैसे मांगे", "ਪੈਸੇ ਮੰਗੇ", "Asked for money"],
-  q_rude: ["बुरा व्यवहार", "ਮਾੜਾ ਵਿਹਾਰ", "Bad behaviour"],
-  q_unsafe: ["असुरक्षित लग रहा है", "ਅਸੁਰੱਖਿਅਤ ਲੱਗ ਰਿਹਾ ਹੈ", "I feel unsafe"],
-  q_other: ["दूसरी समस्या", "ਹੋਰ ਸਮੱਸਿਆ", "Something else"],
   reported: ["शिकायत नियंत्रण कक्ष को भेज दी गई है।", "ਸ਼ਿਕਾਇਤ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।", "Your report has gone to the control room."],
   call112: ["खतरे में 112 पर फोन करें", "ਖ਼ਤਰੇ ਵਿੱਚ 112 ਤੇ ਫ਼ੋਨ ਕਰੋ", "In danger, call 112"],
   by_board: ["बोर्ड का QR मिल गया, इसलिए लोकेशन के बिना भी बुक कर सकते हैं।", "ਬੋਰਡ ਦਾ QR ਮਿਲ ਗਿਆ, ਇਸ ਲਈ ਲੋਕੇਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਵੀ ਬੁੱਕ ਕਰ ਸਕਦੇ ਹੋ।", "You scanned the board here, so you can book without location."],
@@ -275,7 +270,7 @@ const put = (el, h) => {
 const time = (x) => x ? new Date(x).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
 const plate = (v) => v.startsWith("DEMO") ? "DEMO " + (v.slice(10) || 1) : v;
 const mapUrl = (s) => "https://www.google.com/maps/search/?api=1&query=" + (s.lat != null ? s.lat + "," + s.lng : encodeURIComponent(s.map || s.en));
-const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_problem", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_go", "d_demo_join", "c_demo_join"]);
+const AGAIN = /* @__PURE__ */ new Set(["p_book", "p_cancel", "p_finish", "p_complain", "p_stay_ask", "d_duty", "d_respond", "d_arrived", "d_start", "d_finish", "d_go", "d_demo_join", "c_demo_join"]);
 const nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function rpc(fn, args) {
   for (let i = 0; ; i++) try {

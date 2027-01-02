@@ -2,8 +2,8 @@
 var _a;
 lang = "en";
 let token = store.get("staff"), B = null, tab = DEMO ? "stays" : "live", edit = null, q = "";
-const TABS = DEMO ? { stays: "Tent City", places: "Parking and facilities", live: "Live rides" } : { live: "Live rides", book: "Book for someone", find: "Find a ride", drivers: "Drivers", stays: "Tent City", notices: "Notices", programme: "Programme", places: "Parking and facilities", numbers: "Phone numbers", setup: "Setup list", routes: "Routes and stops", staff: "Staff and records", settings: "Settings" };
-const GROUPS = DEMO ? { "": Object.keys(TABS) } : { "Every day": ["live", "book", "find", "drivers", "stays"], "What visitors see": ["notices", "programme", "places", "numbers"], "Setting up": ["setup", "routes", "staff", "settings"] };
+const TABS = DEMO ? { stays: "Tent City", complaints: "Complaints", places: "Parking and facilities", live: "Live rides" } : { live: "Live rides", book: "Book for someone", complaints: "Complaints", find: "Find a ride", drivers: "Drivers", stays: "Tent City", notices: "Notices", programme: "Programme", places: "Parking and facilities", numbers: "Phone numbers", setup: "Setup list", routes: "Routes and stops", staff: "Staff and records", settings: "Settings" };
+const GROUPS = DEMO ? { "": Object.keys(TABS) } : { "Every day": ["live", "complaints", "book", "find", "drivers", "stays"], "What visitors see": ["notices", "programme", "places", "numbers"], "Setting up": ["setup", "routes", "staff", "settings"] };
 const NAMES = { waiting: "Waiting", offered: "Asking driver", accepted: "Driver coming", arrived: "Driver reached", onboard: "On ride" };
 const KINDS = { parking: "Parking", medical: "Medical", toilet: "Toilets", water: "Drinking water", help: "Help desk", police: "Police", langar: "Langar", cloak: "Cloakroom", bus: "Bus stop" }, STATES = { open: "Open", full: "Full", closed: "Hidden" }, ASK = { requested: "Waiting", confirmed: "Confirmed", declined: "Declined", cancelled: "Cancelled" };
 let P = null, F = null, find2 = "", S = null, show1 = "requested", find1 = "";
@@ -17,7 +17,8 @@ onError = (e) => {
   const m = String(e.key).match(/^row_(\d+): (.*)/);
   toast(m ? `Row ${m[1]}: ${ERR[m[2]] || m[2]} Nothing was saved.` : ERR[e.key] || errText(e));
 };
-const WHAT = { money: "Asked for money", rude: "Bad behaviour", unsafe: "FEELS UNSAFE", other: "Other problem" };
+const WHAT = { money: "Money was charged", rude: "Bad behaviour", unsafe: "FELT UNSAFE", other: "Other complaint", feedback: "Feedback" };
+let K = null, show3 = "open";
 const qr = (text) => {
   const q2 = qrcode(0, "M");
   q2.addData(text);
@@ -29,6 +30,8 @@ const waiting = () => B.drivers.filter((x) => x.pending), over = () => B.live.fi
 const ALERTS = () => {
   const o = over(), P2 = B.problems, free = B.drivers.filter((d) => d.on_duty && d.online && !d.busy).length, lost = B.live.filter((b) => ["accepted", "arrived"].includes(b.status) && B.drivers.some((d) => d.id === b.driver && !d.online));
   return [
+    ...B.complaints.list.map((c) => html`<li class="bad"><b>${WHAT[c.kind]}</b> <span>Complaint ${c.id}, ${time(c.at)}.${c.vehicle ? ` Vehicle ${plate(c.vehicle)}.` : ""}${c.phone ? html` Passenger <a href="tel:+91${c.phone}">${c.phone}</a>.` : ""}</span><button class="btn" data-tab="complaints">Open</button></li>`),
+    ...B.complaints.open > B.complaints.list.length ? [html`<li class="bad"><b>${B.complaints.open - B.complaints.list.length} more complaints</b> <span>See Complaints.</span></li>`] : [],
     ...P2.map((p) => html`<li class="bad"><b>${WHAT[p.what]}</b> <span>Ride ${p.id}, ${time(p.at)}. Pilgrim <a href="tel:+91${p.phone}">${p.phone}</a>. Driver ${p.driver}, ${p.vehicle}, <a href="tel:+91${p.driver_phone}">${p.driver_phone}</a>.</span><button class="btn" data-do="solved" data-id="${p.id}">Settled</button></li>`),
     ...o.length ? [html`<li class="bad"><b>${o.length} waiting more than 5 minutes</b> <span>${free ? `${free} drivers are free but not on that route or too far away.` : "No driver is free. Ask more drivers to start duty."}</span></li>`] : [],
     ...lost.map((b) => html`<li><b>Ride ${b.id}: the driver’s phone is silent</b> <span>After 10 minutes the ride goes to another driver by itself.</span></li>`)
@@ -115,7 +118,7 @@ function tabs() {
   $("#page").textContent = $("#menu").textContent = TABS[tab];
   put($("#tabs"), html`${Object.entries(GROUPS).map(([g, l]) => html`<div>${g ? html`<p>${g}</p>` : ""}${l.map((k) => {
     const v = TABS[k];
-    const n = k === "setup" ? TODO().filter((x) => !x[1]).length : k === "stays" ? B.stays_waiting : k === "drivers" ? waiting().length : k === "live" ? B.problems.length : 0;
+    const n = k === "setup" ? TODO().filter((x) => !x[1]).length : k === "stays" ? B.stays_waiting : k === "drivers" ? waiting().length : k === "live" ? B.problems.length : k === "complaints" ? B.complaints.open : 0;
     return html`<button data-tab="${k}" aria-current="${k === tab ? "page" : "false"}">${v}${n ? html` <em>${n}</em>` : ""}</button>`;
   })}</div>`)}`);
 }
@@ -151,6 +154,18 @@ const V = {
     const o = (id, l, x) => html`<div><label for="${id}">${l}</label><select id="${id}"><option value="">Choose</option>${x.map((s) => html`<option value="${s.id}">${s.en}</option>`)}</select></div>`, S2 = B.info.stops.filter((s) => s.open);
     return html`<p class="hint">For a pilgrim standing at a pickup point without a phone. This skips the location check, so first make sure they are there. Afterwards tell them the boarding code shown under Live rides.</p>
     <form class="form" data-save="book"><h3>Book for a pilgrim</h3>${o("k_from", "Pickup point", S2.filter((s) => s.pickup))}${o("k_to", "Drop point", S2.filter((s) => s.drop))}${f("k_name", "Name")}${f("k_phone", "Phone the driver can call")}${f("k_party", "People", 1, "inputmode=numeric")}${chk("k_assist", "Elderly or disabled")}<button class="btn main">Book ride</button></form>`;
+  },
+  complaints() {
+    if (!K) return html`<p>Loading…</p>`;
+    const n = K.counts;
+    return html`<p class="hint">Passengers send these from the red Complain button. The driver does not see them. Call the passenger, deal with the driver, then press Settled; the passenger sees that it was settled.</p>
+    <div class="acts seg3">${[["open", "Open", n.open], ["done", "Settled", n.done], ["feedback", "Feedback", n.feedback]].map(([k, l, c]) => html`<button class="btn ${show3 === k ? "main" : ""}" data-do="cshow" data-show="${k}" aria-pressed="${show3 === k}">${l} ${c}</button>`)}</div>
+    ${show3 === "feedback" && n.stars ? html`<p><b>${n.stars} out of 5</b> on average</p>` : ""}
+    ${!K.list.length ? html`<p>${show3 === "open" ? "No open complaints." : "Nothing here yet."}</p>` : html`<div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>When</th><th>What</th><th>Passenger</th><th>Driver</th><th></th></tr></thead><tbody>${K.list.map((c) => html`<tr class="${c.kind === "unsafe" && !c.done ? "late" : ""}"><td data-l="Complaint">${c.id}</td><td data-l="When">${when(c.at)}</td>
+      <td><b>${WHAT[c.kind]}${c.stars ? `, ${c.stars} of 5` : ""}</b>${c.body ? html`<br><span class="wrapany">${c.body}</span>` : ""}</td>
+      <td data-l="Passenger">${c.name && c.name !== "-" ? html`${c.name}<br>` : ""}${[.../* @__PURE__ */ new Set([c.phone, c.ride_phone])].filter((x) => x && x !== "-").map((x) => html`<a href="tel:+91${x}">${x}</a> `)}${!c.phone && !c.ride_phone ? "No number given" : ""}${c.ride ? html`<br>Ride ${c.ride}: ${stopName(c.from)} → ${stopName(c.to)}` : ""}</td>
+      <td data-l="Driver">${c.vehicle ? html`<b>${plate(c.vehicle)}</b><br>` : ""}${c.driver ? html`${c.driver}${c.driver_phone && c.driver_phone !== "-" ? html`, <a href="tel:+91${c.driver_phone}">${c.driver_phone}</a>` : ""}` : c.vehicle ? "Not a registered vehicle" : "Not given"}${c.times > 1 ? html`<br><b>${c.times} complaints so far</b>` : ""}</td>
+      <td>${c.kind === "feedback" ? "" : html`<button class="btn ${c.done ? "" : "main"}" data-do="${c.done ? "creopen" : "csettle"}" data-id="${c.id}">${c.done ? "Open again" : "Settled"}</button>`}</td></tr>`)}</tbody></table></div>`}`;
   },
   stays() {
     var _a2;
@@ -246,7 +261,8 @@ const typing = () => $("#tab").contains(document.activeElement) && /INPUT|SELECT
 const load = async (force) => {
   const k = token, r = await rpc("c_board", { token });
   if (k !== token) return;
-  const first = !B, was = B == null ? void 0 : B.stays_waiting, p0 = B == null ? void 0 : B.problems.length, w0 = B && waiting().length;
+  r.complaints || (r.complaints = { open: 0, last: 0, list: [] });
+  const first = !B, c0 = B == null ? void 0 : B.complaints, was = B == null ? void 0 : B.stays_waiting, p0 = B == null ? void 0 : B.problems.length, w0 = B && waiting().length;
   r.problems || (r.problems = []);
   B = r;
   if (first) {
@@ -255,8 +271,12 @@ const load = async (force) => {
     if (tab === "stays") await loadStays();
   } else {
     nums();
-    if (was !== r.stays_waiting || p0 !== r.problems.length || w0 !== waiting().length) tabs();
-    if (r.problems.length > p0) {
+    if (was !== r.stays_waiting || p0 !== r.problems.length || c0.open !== r.complaints.open || w0 !== waiting().length) tabs();
+    if (tab === "complaints" && (c0.open !== r.complaints.open || c0.last !== r.complaints.last)) await loadComplaints();
+    if (r.complaints.last > c0.last && r.complaints.open > 0) {
+      chime();
+      toast("New complaint from a passenger. See Complaints.");
+    } else if (r.problems.length > p0) {
       chime();
       toast("A pilgrim has reported a problem. See Live rides.");
     } else if (waiting().length > w0) {
@@ -287,11 +307,15 @@ $("#login").onsubmit = (e) => {
 $("#out").onclick = () => {
   rpc("c_logout", { token }).catch(() => {
   });
-  token = B = P = F = null;
+  token = B = P = F = K = null;
   find2 = "";
   tab = "live";
   store.set("staff", null);
   show();
+};
+const loadComplaints = async () => {
+  K = await rpc("c_complaints", { token, show: show3 });
+  if (tab === "complaints") draw();
 };
 const loadStays = async () => {
   S = await rpc("c_stays", { token, show: show1, find: find1 });
@@ -316,12 +340,13 @@ const openTab = (e) => {
     tabs();
     draw();
     if (k === "stays") act(null, loadStays);
+    if (k === "complaints") act(null, loadComplaints);
     if (k === "staff") act(null, loadStaff);
   }
 };
 $("#tabs").onclick = openTab;
 $("#main").addEventListener("click", (e) => {
-  if (e.target.closest(".todo")) {
+  if (e.target.closest(".todo,.alerts")) {
     openTab(e);
     scrollTo({ top: 0 });
   }
@@ -439,9 +464,9 @@ $("#alerts").onclick = $("#tab").onclick = (e) => {
   });
   if (k === "joinprint") return sheet(html`<section><h1>चालक पंजीकरण</h1><h2>Driver registration</h2><div>${qr(joinUrl())}</div><p>फोन के कैमरे से स्कैन करें। नाम, मोबाइल, वाहन नंबर और पिन भरें।</p><p>Scan with your phone’s camera. Fill in your name, mobile number, vehicle number and a PIN.</p></section>`);
   if (k === "boards") return act(b, async () => {
-    const K = await rpc("c_boards", { token }), on = new Set(B.info.routes.filter((r2) => r2.open).flatMap((r2) => r2.stops)), L = B.info.stops.filter((s) => s.open && s.pickup && s.lat != null && on.has(s.id));
+    const K2 = await rpc("c_boards", { token }), on = new Set(B.info.routes.filter((r2) => r2.open).flatMap((r2) => r2.stops)), L = B.info.stops.filter((s) => s.open && s.pickup && s.lat != null && on.has(s.id));
     if (!L.length) return toast("No pickup point has a position yet.");
-    sheet(html`${L.map((s) => html`<section><h1>${s.hi}</h1><h2>${s.pa}</h2><h2>${s.en}</h2><div>${qr(base() + "?stop=" + s.id + "&k=" + K[s.id])}</div><p><b>निःशुल्क ई-रिक्शा</b> के लिए स्कैन करें</p><p><b>ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ</b> ਲਈ ਸਕੈਨ ਕਰੋ</p><p>Scan for a <b>free e-rickshaw</b></p><small>${CONFIG.owner.hi}</small></section>`)}`);
+    sheet(html`${L.map((s) => html`<section><h1>${s.hi}</h1><h2>${s.pa}</h2><h2>${s.en}</h2><div>${qr(base() + "?stop=" + s.id + "&k=" + K2[s.id])}</div><p><b>निःशुल्क ई-रिक्शा</b> के लिए स्कैन करें</p><p><b>ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ</b> ਲਈ ਸਕੈਨ ਕਰੋ</p><p>Scan for a <b>free e-rickshaw</b></p><small>${CONFIG.owner.hi}</small></section>`)}`);
   });
   if (k === "approve" || k === "refuse") {
     if (k === "refuse" && !sure(b, "Tap again")) return;
@@ -451,6 +476,15 @@ $("#alerts").onclick = $("#tab").onclick = (e) => {
       await load();
     });
   }
+  if (k === "cshow") {
+    show3 = b.dataset.show;
+    return act(b, loadComplaints);
+  }
+  if (k === "csettle" || k === "creopen") return act(b, async () => {
+    await rpc("c_complaint_done", { token, complaint: id, done: k === "csettle" });
+    await loadComplaints();
+    await load();
+  });
   if (k === "solved") return act(b, async () => {
     await rpc("c_solved", { token, booking: id });
     await load();
@@ -635,4 +669,4 @@ if (DEMO) {
 show();
 poll(async () => {
   if (token) await load();
-}, () => DEMO ? 1500 : document.hidden ? 2e4 : ["live", "drivers", "stays"].includes(tab) ? 5e3 : 12e3);
+}, () => DEMO ? 1500 : document.hidden ? 2e4 : ["live", "drivers", "stays", "complaints"].includes(tab) ? 5e3 : 12e3);
