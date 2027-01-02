@@ -1292,13 +1292,13 @@ input[type=checkbox] {
 .demo :is(.dock, .self, .sound, .links, .under) {
   display: none;
 }
-.pairing :is(.guide, .pic, .map) {
+.pairing:not(.telling) :is(.guide, .pic, .map) {
   display: none;
 }
-.pairing .home {
+.pairing:not(.telling) .home {
   display: block !important;
 }
-.pairing .sheet {
+.pairing:not(.telling) .sheet {
   margin-top: 0;
 }
 .demo .pic {
@@ -3027,7 +3027,7 @@ a.tellbox b {
   color: #fff;
 }
 .riding #tell,
-.pairing #tell {
+.pairing:not(.telling) #tell {
   display: none;
 }
 .dock .t-complaint,

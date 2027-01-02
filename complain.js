@@ -53,9 +53,14 @@ const rideNow = () => tokens.find((k) => {
   var _a;
   return RODE.includes((_a = rides[k]) == null ? void 0 : _a.status) && carOf(k);
 }), stars = (n, act2) => html`<div class="stars" role="group" aria-label="${t("c_stars")}">${[1, 2, 3, 4, 5].map((i) => html`<button type="button" ${new Safe(act2)} value="${i}" aria-pressed="${i <= n}" aria-label="${t("c_star", { n: i })}">${STAR}</button>`)}</div>`;
+let landed = location.hash === "#complaint";
 function tellBox(tok, b) {
   const k = told.rides[tok], c = told.seen[k];
   carOf(tok);
+  if (landed) {
+    landed = false;
+    setTimeout(pickRide);
+  }
   if (!RODE.includes(b.status)) return "";
   return html`${b.status === "completed" && !((c == null ? void 0 : c.kind) === "feedback") ? html`<div class="rate"><b>${t("c_stars")}</b>${stars(0, `data-rate="${tok}"`)}</div>` : ""}
   ${b.problem ? html`<p class="warn">${t("reported")}${c && c.kind !== "feedback" ? html` ${t("c_no")}: <b>${c.id}</b>.` : ""}</p>` : html`<div class="tellbox">${icon("complaint")}<p><b>${t("c_free")}</b></p><button class="btn red" data-tell="${tok}">${t("c_btn")}</button></div>`}`;
@@ -146,14 +151,16 @@ $("#guide").addEventListener("submit", (e) => {
     scrollTo({ top: 0 });
   });
 });
+function pickRide() {
+  const k = rideNow();
+  if (location.hash === "#complaint" && !say.kind && !say.ride && !told.last && k && !told.rides[k]) {
+    say.ride = k;
+    drawComplaint();
+  }
+}
 addEventListener("hashchange", () => {
-  if (location.hash === "#complaint" && !say.kind && !say.ride && !told.last) {
-    const k = rideNow();
-    if (k && !told.rides[k]) {
-      say.ride = k;
-      drawComplaint();
-    }
-  } else if (location.hash !== "#complaint") told.last = null;
+  if (location.hash === "#complaint") pickRide();
+  else if (location.hash !== "#complaint") told.last = null;
 });
 const allTold = () => {
   drawBand();

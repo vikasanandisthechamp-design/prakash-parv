@@ -1,7 +1,7 @@
 "use strict";
 var _a;
 lang = "en";
-let token = store.get("staff"), B = null, tab = DEMO ? "stays" : "live", edit = null, q = "";
+let token = store.get("staff"), B = null, tab = DEMO ? new URLSearchParams(location.search).get("show") === "tell" ? "complaints" : "stays" : "live", edit = null, q = "";
 const TABS = DEMO ? { stays: "Tent City", complaints: "Complaints", places: "Parking and facilities", live: "Live rides" } : { live: "Live rides", book: "Book for someone", complaints: "Complaints", find: "Find a ride", drivers: "Drivers", stays: "Tent City", notices: "Notices", programme: "Programme", places: "Parking and facilities", numbers: "Phone numbers", setup: "Setup list", routes: "Routes and stops", staff: "Staff and records", settings: "Settings" };
 const GROUPS = DEMO ? { "": Object.keys(TABS) } : { "Every day": ["live", "complaints", "book", "find", "drivers", "stays"], "What visitors see": ["notices", "programme", "places", "numbers"], "Setting up": ["setup", "routes", "staff", "settings"] };
 const NAMES = { waiting: "Waiting", offered: "Asking driver", accepted: "Driver coming", arrived: "Driver reached", onboard: "On ride" };
@@ -269,6 +269,7 @@ const load = async (force) => {
     if (!DEMO && r.settings.mode === "trial") tab = "setup";
     show();
     if (tab === "stays") await loadStays();
+    if (tab === "complaints") await loadComplaints();
   } else {
     nums();
     if (was !== r.stays_waiting || p0 !== r.problems.length || c0.open !== r.complaints.open || w0 !== waiting().length) tabs();

@@ -151,6 +151,7 @@ function draw() {
 }
 function open() {
   const k = DEMO && location.hash === "#complaint" ? "complaint" : DEMO ? TENT_DEMO ? "tent" : "ride" : location.hash.slice(1), s = SCREEN[k], tab = TABS.includes(k) ? k : s ? "guide" : "ride";
+  document.body.classList.toggle("telling", k === "complaint");
   $("#ride").hidden = !!s;
   $("#guide").hidden = !s;
   document.querySelectorAll("#guide>section").forEach((e) => e.hidden = e.id !== s && !(TENT_DEMO && e.id === "near"));
@@ -240,7 +241,7 @@ document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener
   scrollTo({ top: 0, behavior: "instant" });
 }));
 if (known || direct) enter();
-else import(new URL("takht.js?v=661bd3d3", document.baseURI)).then((m) => {
+else import(new URL("takht.js?v=51d6fb46", document.baseURI)).then((m) => {
   if (!$("#scene")) return;
   if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
   document.body.classList.add("lit");
