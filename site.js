@@ -14,8 +14,16 @@ Object.assign(T, {
   q_health: ["अस्पताल और सुरक्षा", "ਹਸਪਤਾਲ ਅਤੇ ਸੁਰੱਖਿਆ", "Hospitals and safety"],
   n_routes: ["निःशुल्क मार्ग", "ਮੁਫ਼ਤ ਰੂਟ", "Free routes"],
   q_routes: ["ई-रिक्शा कहां चलेगा", "ਈ-ਰਿਕਸ਼ਾ ਕਿੱਥੇ ਚੱਲੇਗਾ", "Where e-rickshaws run"],
-  gate_what: ["निःशुल्क ई-रिक्शा और पूरी जानकारी", "ਮੁਫ਼ਤ ਈ-ਰਿਕਸ਼ਾ ਅਤੇ ਪੂਰੀ ਜਾਣਕਾਰੀ", "Free e-rickshaw and visitor guide"],
   i_drive: ["मैं ई-रिक्शा चालक हूं", "ਮੈਂ ਈ-ਰਿਕਸ਼ਾ ਚਾਲਕ ਹਾਂ", "I drive an e-rickshaw"],
+  g_of: ["श्री गुरु गोबिंद सिंह जी महाराज का", "ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਦਾ", "Sri Guru Gobind Singh Ji Maharaj"],
+  g_takht: ["तख्त श्री हरिमंदिर जी, पटना साहिब", "ਤਖ਼ਤ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਜੀ, ਪਟਨਾ ਸਾਹਿਬ", "Takht Sri Harmandir Ji, Patna Sahib"],
+  g_when: ["9 से 16 जनवरी 2027", "9 ਤੋਂ 16 ਜਨਵਰੀ 2027", "9 to 16 January 2027"],
+  g_nagar: ["नगर कीर्तन, 14 जनवरी", "ਨਗਰ ਕੀਰਤਨ, 14 ਜਨਵਰੀ", "Nagar Kirtan, 14 January"],
+  g_main: ["मुख्य प्रकाशोत्सव, 15 जनवरी", "ਮੁੱਖ ਪ੍ਰਕਾਸ਼ ਉਤਸਵ, 15 ਜਨਵਰੀ", "Main Prakash Utsav, 15 January"],
+  g_motto: ["बिहार है तैयार, जी आयां नूं", "ਬਿਹਾਰ ਹੈ ਤਿਆਰ, ਜੀ ਆਇਆਂ ਨੂੰ", "Bihar Hai Taiyar, Ji Aayan Nu"],
+  g_ride: ["मुफ्त ई-⁠रिक्शा बुक करें", "ਮੁਫ਼ਤ ਈ-⁠ਰਿਕਸ਼ਾ ਬੁੱਕ ਕਰੋ", "Book a free e-⁠rickshaw"],
+  g_tent: ["टेंट सिटी में जगह बुक करें", "ਟੈਂਟ ਸਿਟੀ ਵਿੱਚ ਥਾਂ ਬੁੱਕ ਕਰੋ", "Book a place in Tent City"],
+  g_skip: ["आगे बढ़ें", "ਅੱਗੇ ਵਧੋ", "Skip"],
   brand: ["प्रकाश पर्व 360", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ 360", "Prakash Parv 360"],
   sahib: ["पटना साहिब", "ਪਟਨਾ ਸਾਹਿਬ", "Patna Sahib"],
   n_guide: ["जानकारी", "ਜਾਣਕਾਰੀ", "Guide"],
@@ -28,9 +36,7 @@ Object.assign(T, {
   n_safety: ["सुरक्षा", "ਸੁਰੱਖਿਆ", "Safety"],
   q_safety: ["जानने योग्य बातें", "ਜਾਣਨ ਯੋਗ ਗੱਲਾਂ", "Good to know"],
   site: ["प्रकाश पर्व, पटना साहिब", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ, ਪਟਨਾ ਸਾਹਿਬ", "Prakash Parv, Patna Sahib"],
-  hail: ["जी आयां नूं", "ਜੀ ਆਇਆਂ ਨੂੰ", "Ji aayan nu"],
   parv: ["360वां प्रकाश पर्व", "360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "360th Prakash Parv"],
-  parv_when: ["तख्त श्री हरिमंदिर जी, पटना साहिब। 9 से 16 जनवरी 2027", "ਤਖ਼ਤ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਜੀ, ਪਟਨਾ ਸਾਹਿਬ। 9 ਤੋਂ 16 ਜਨਵਰੀ 2027", "Takht Sri Harmandir Ji, Patna Sahib. 9 to 16 January 2027"],
   off: ["रद्द", "ਰੱਦ", "Cancelled"],
   event_nos: ["प्रकाश पर्व के नंबर", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਦੇ ਨੰਬਰ", "Prakash Parv numbers"],
   days_left: ["{n} दिन बाद", "{n} ਦਿਨ ਬਾਅਦ", "{n} days to go"],
@@ -228,24 +234,40 @@ document.addEventListener("visibilitychange", () => {
   else K.play().catch(() => {
   });
 });
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, known = DEMO || store.get("role") === "passenger", direct = location.hash.length > 1 || new URLSearchParams(location.search).has("stop");
-if (location.hash === "#ride") store.set("role", "passenger");
+const OPEN_FOR = 5, seen = () => {
+  try {
+    const s = sessionStorage.opened;
+    sessionStorage.opened = 1;
+    return s;
+  } catch (e) {
+    return false;
+  }
+};
+let entered = 0, left = OPEN_FOR, ticking = 0;
 function enter() {
+  if (entered) return;
+  entered = Date.now();
+  clearInterval(ticking);
   document.body.classList.add("in");
   $("#gate").remove();
-}
-document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener("click", () => {
-  store.set("role", "passenger");
-  if (!store.get("mute")) sound(true);
-  enter();
   scrollTo({ top: 0, behavior: "instant" });
-}));
-if (known || direct) enter();
-else import(new URL("takht.js?v=51d6fb46", document.baseURI)).then((m) => {
-  if (!$("#scene")) return;
-  if (!m.start($("#scene"), "media/", { still: calm })) throw 0;
-  document.body.classList.add("lit");
-}).catch(() => document.body.classList.add("flat"));
+}
+if (DEMO || location.hash.length > 1 || new URLSearchParams(location.search).has("stop") || store.get("riding") || store.get("pending") || seen()) enter();
+else {
+  const first = !store.get("role"), go = () => {
+    if (first && !store.get("mute")) sound(true);
+    enter();
+  };
+  document.querySelectorAll(".gate [data-lang]").forEach((b) => b.addEventListener("click", go));
+  $("#skip").onclick = go;
+  document.querySelectorAll(".g-do a").forEach((a) => a.addEventListener("click", go));
+  ticking = setInterval(() => {
+    if (document.hidden) return;
+    if (--left <= 0) enter();
+    else $("#left").textContent = left;
+  }, 1e3);
+}
+store.set("role", "passenger");
 document.addEventListener("lang", () => {
   draw();
   drawInfoAgain();
@@ -261,4 +283,4 @@ addEventListener("load", () => {
   drawInfoAgain();
   if (location.hash) setTimeout(() => scrollTo({ top: 0, behavior: "instant" }));
 });
-Install.bar($("#install"), () => document.body.classList.contains("in") && !$("#ride").hidden && typeof quiet === "function" && quiet());
+Install.bar($("#install"), () => entered && Date.now() - entered > 3e3 && !$("#ride").hidden && typeof quiet === "function" && quiet());

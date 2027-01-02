@@ -136,6 +136,8 @@ function drawRides() {
     }
     before[x] = s;
   }
+  const on = mine.some((x) => ["waiting", "offered", "accepted", "arrived", "onboard"].includes(rides[x].status)) || null;
+  if (on !== store.get("riding")) store.set("riding", on);
   document.body.classList.toggle("riding", mine.length > 0 && !showForm);
   $("#more").hidden = !mine.length || showForm;
   $("#form").hidden = mine.length > 0 && !showForm;
