@@ -35,10 +35,16 @@ const live = {
     }
     if (this.want[0] !== key || !this.want[1].length) return;
     el.hidden = false;
+    this.el0 = el;
     if (!this.map) {
-      this.map = L.map(el, { zoomControl: true, attributionControl: true }).setView([points[0].lat, points[0].lng], 15);
+      this.map = L.map(el, { zoomControl: true, attributionControl: true, fadeAnimation: false }).setView([points[0].lat, points[0].lng], 15);
       this.map.attributionControl.setPrefix("");
-      const T = L.tileLayer(CONFIG.tiles, { maxZoom: 19, attribution: CONFIG.tilesCredit, keepBuffer: 4, updateWhenIdle: false }).addTo(this.map);
+      const T = L.tileLayer(CONFIG.tiles, { maxZoom: 19, maxNativeZoom: 16, attribution: CONFIG.tilesCredit, keepBuffer: 4, updateWhenIdle: false }).addTo(this.map);
+      const far = T.getTileUrl;
+      T.getTileUrl = (c) => {
+        const r = OWN[c.z];
+        return r && c.x >= r[0] && c.x <= r[1] && c.y >= r[2] && c.y <= r[3] ? `map/${c.z}/${c.x}/${c.y}.webp` : far.call(T, c);
+      };
       T.on("tileerror", (e) => {
         const k = e.tile, n = k.tries = (k.tries || 0) + 1, u = T.getTileUrl(e.coords);
         if (n < 5) setTimeout(() => {
@@ -46,7 +52,7 @@ const live = {
         }, 900 * n);
       });
       if (window.ResizeObserver) new ResizeObserver(() => {
-        if (!el.offsetHeight) return;
+        if (!el.offsetHeight || this.size === el.offsetWidth + "x" + el.offsetHeight) return;
         this.map.invalidateSize({ animate: false });
         this.fit();
       }).observe(el);
@@ -86,7 +92,21 @@ const live = {
     }
   },
   fit() {
+    var _a, _b;
+    this.size = ((_a = this.el0) == null ? void 0 : _a.offsetWidth) + "x" + ((_b = this.el0) == null ? void 0 : _b.offsetHeight);
     if (this.all && this.map.getSize().y) this.map.fitBounds(L.latLngBounds(this.all.map((p) => [p.lat, p.lng])), { paddingTopLeft: [95, 44], paddingBottomRight: [95, 58], maxZoom: 16, animate: false });
+  },
+  // Fetches the map around a place before it is shown, while the passenger waits for a driver.
+  warm(p) {
+    const k = p.lat + "," + p.lng;
+    if (p.lat == null || this.warmed === k) return;
+    this.warmed = k;
+    this.load().catch(() => {
+    });
+    for (const z of [15, 16]) {
+      const n = 2 ** z, x = Math.floor((p.lng + 180) / 360 * n), y = Math.floor((1 - Math.asinh(Math.tan(p.lat * Math.PI / 180)) / Math.PI) / 2 * n), r = OWN[z];
+      for (let i = x - 1; i <= x + 1; i++) for (let j = y - 1; j <= y + 1; j++) if (i >= r[0] && i <= r[1] && j >= r[2] && j <= r[3]) new Image().src = `map/${z}/${i}/${j}.webp`;
+    }
   },
   // Where the e-rickshaw has already been on this leg.
   track(key, p) {
@@ -115,4 +135,5 @@ const live = {
     el.hidden = true;
   }
 };
+const OWN = { 12: [3015, 3018, 1745, 1747], 13: [6031, 6037, 3491, 3494], 14: [12067, 12073, 6984, 6988], 15: [24134, 24147, 13969, 13976], 16: [48269, 48294, 27938, 27952] };
 const AUTO = '<svg viewBox="0 0 60 50" width="50" height="42"><path d="M7 14Q8 5 17 5H42Q47 5 49 10L52 20" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M4 27H54L57 39H4Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M6 15Q7 5 17 5H42Q47 5 49 11L50 15Z" fill="#f57c00"/><path d="M9 14V30M27 14V30M49 14L54 30" stroke="#141a3a" stroke-width="2.600"/><path d="M4 28H28V33H40L42 28H54L57 38H4Z" fill="#0f7045"/><path d="M4 33.500H57" stroke="#f0b74a" stroke-width="2"/><circle cx="14" cy="40" r="6.500" fill="#141a3a"/><circle cx="14" cy="40" r="2.400" fill="#fff"/><circle cx="48" cy="40" r="6.500" fill="#141a3a"/><circle cx="48" cy="40" r="2.400" fill="#fff"/></svg>';

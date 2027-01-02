@@ -123,7 +123,8 @@ let before = {};
 function drawRides() {
   var _a2;
   if (!info) return;
-  const mine = tokens.filter((x) => rides[x]);
+  const mine = tokens.filter((x) => rides[x]), soon = mine.map((x) => rides[x]).find((b) => ["waiting", "offered"].includes(b.status));
+  if (soon && stop(soon.from)) live.warm(stop(soon.from));
   put($("#rides"), html`${mine.map((x) => card(x, rides[x]))}`);
   for (const x of mine) {
     const s = rides[x].status;

@@ -1,4 +1,4 @@
-const V = "pp-bbdc2f28", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("banner.webp?v=1", "poster.webp?v=3", "poster-s.webp", "vendor/leaflet.css", "vendor/leaflet.js");
+const V = "pp-113e6863", PAGES = ["./", "driver.html"], MORE = ["devanagari-17", "gurmukhi-13", "latin-11"].map((f) => `fonts/anek-${f}.woff2`).concat("banner.webp?v=1", "poster.webp?v=3", "poster-s.webp", "vendor/leaflet.css", "vendor/leaflet.js");
 const keep = async () => {
   const c = await caches.open(V), files = new Set(MORE);
   await Promise.all(PAGES.map(async (u) => {
@@ -15,7 +15,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(keep().catch(() => {
   }));
 });
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V && x !== "pp-map-1").map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 const put = async (name, q, r) => {
   if (r.ok && r.status === 200) (await caches.open(name)).put(q, r.clone()).catch(() => {
   });
@@ -35,6 +35,7 @@ self.addEventListener("fetch", (e) => {
       return Promise.race([net.catch(() => old), new Promise((ok) => setTimeout(() => ok(old), 2500))]);
     })());
   }
+  if (/\/map\//.test(u.pathname)) return e.respondWith(caches.match(q).then((h) => h || fetch(q).then((r) => put("pp-map-1", q, r))));
   if (u.searchParams.has("v") || /\/(vendor|fonts)\//.test(u.pathname)) return e.respondWith(caches.match(q).then((h) => h || fetch(q).then((r) => put(V, q, r))));
   e.respondWith(fetch(q).then((r) => put(V, q, r)).catch(async (x) => {
     const h = await caches.match(q);

@@ -53,7 +53,7 @@
       ]
     },
     {
-      "source": "/(vendor|media|fonts)/(.*)",
+      "source": "/(vendor|media|fonts|map)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

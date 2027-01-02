@@ -4152,3 +4152,6 @@ div.tellbox .btn {
     padding-inline: 8px;
   }
 }
+.map.leaflet-container {
+  background: #f8f1e3;
+}
